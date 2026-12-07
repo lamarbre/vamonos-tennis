@@ -125,6 +125,19 @@ function banniere(ecran){
   document.body.classList.toggle('avec-banniere', v);
 }
 
+/* ───────────── Demande d'avis sur la boutique ─────────────
+   Seulement dans l'application, à un moment heureux (un titre, une belle carrière), au
+   plus trois fois et jamais deux fois en 45 jours. Apple et Google limitent eux-mêmes
+   l'affichage ; on évite simplement de gaspiller ces occasions sur un mauvais moment. */
+function avis(){
+  if (!natif) return;
+  let o = null; try { o = JSON.parse(lire('vamonos_avis') || 'null'); } catch (e){}
+  o = o || { n: 0, t: 0 };
+  if (o.n >= 3 || Date.now() - o.t < 45 * 864e5) return;
+  ecrire('vamonos_avis', JSON.stringify({ n: o.n + 1, t: Date.now() }));
+  setTimeout(() => appel('avis', {}, 5e3), 1500);   // après l'animation de l'écran
+}
+
 /* ───────────── Achat « sans pub » ───────────── */
 function acheter(){
   if (!actif || sansPub) return Promise.resolve(sansPub);
@@ -138,7 +151,10 @@ function restaurer(){
 }
 if (natif) appel('pret', {}, 5e3);   // l'application répond en appelant sansPub() et prix()
 
-return { appel, banniere, interstitiel, recompense, peutRecompense, acheter, restaurer,
+/* Revenir sur son choix de consentement publicitaire (exigé par le RGPD et par Google). */
+function confidentialite(){ return natif ? appel('confidentialite', {}, 300e3) : Promise.resolve({ ok:false }); }
+
+return { appel, avis, banniere, confidentialite, interstitiel, recompense, peutRecompense, acheter, restaurer,
   get actif(){ return actif; }, get test(){ return test; }, get natif(){ return natif; },
   get sansPub(){ return sansPub; }, get restant(){ return restant(); }, get prix(){ return prix; }, PLAFOND };
 })();

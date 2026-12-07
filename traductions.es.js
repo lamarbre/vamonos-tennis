@@ -858,5 +858,6 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "Votre place":"Tu puesto",
 "Aucune carrière terminée ce mois-ci. La première place est libre.":"Ninguna carrera terminada este mes. El primer puesto está libre.",
 "🎬 : carrière aidée par des coups de pouce.":"🎬: carrera ayudada con ayudas.",
+"Choix publicitaires":"Opciones de anuncios",
 "APERÇU DE L'IMAGE":"VISTA PREVIA"
 });

@@ -223,7 +223,13 @@ function menage(){
     run('DELETE FROM comptes WHERE vu_le < ?', limite);
     run('DELETE FROM appareils WHERE compte_id NOT IN (SELECT id FROM comptes)');
     run('DELETE FROM sessions WHERE compte_id NOT IN (SELECT id FROM comptes)');
-  } catch (e){ console.warn('ménage des comptes impossible : ' + e.message); }
+    // Statistiques de jeu : 24 mois sans mise à jour, puis effacées (voir legal.html).
+    run('DELETE FROM parties WHERE COALESCE(maj, debut) < ?', limite);
+    run('DELETE FROM evenements WHERE quand < ?', limite);
+    run('DELETE FROM defis WHERE quand < ?', limite);
+    run(`DELETE FROM joueurs WHERE vu_le < ? AND id NOT IN (SELECT joueur_id FROM parties)
+                                 AND id NOT IN (SELECT joueur_id FROM appareils)`, limite);
+  } catch (e){ console.warn('ménage impossible : ' + e.message); }
 }
 menage(); setInterval(menage, 24 * 3600e3).unref();
 

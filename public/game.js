@@ -152,6 +152,15 @@ function home(){
   document.querySelector('.home-meta').textContent =
     `${badges.length}/${BADGES.length} ${TR('badges')} · ${pan.length} ${pan.length>1?TR('carrières au palmarès'):TR('carrière au palmarès')}`;
   compteAccueil();
+  /* Mentions légales dans la langue du joueur ; dans l'application, de quoi revenir sur
+     son choix de publicité à tout moment. */
+  const lg = (window.I18N && I18N.langue) || 'fr', pageLegale = lg === 'fr' ? 'legal.html' : 'legal-' + lg + '.html';
+  const zl = document.querySelector('.home-legal');
+  if (zl){
+    zl.innerHTML = `<a href="${pageLegale}">${TR('Mentions légales et confidentialité')}</a>`
+      + (Pub.natif ? ` · <a href="#" id="btn-confid">${TR('Choix publicitaires')}</a>` : '');
+    if ($('btn-confid')) $('btn-confid').onclick = e => { e.preventDefault(); Pub.confidentialite(); };
+  }
   const zp = $('home-pub');
   if (zp){
     zp.innerHTML = !Pub.actif ? '' : Pub.sansPub
@@ -1081,6 +1090,7 @@ function exSeasonEnd(r){
   if (c && c.defi && s) return finDefi(c, s);     // un défi = une saison, point.
   if (window.Stats) Stats.voir('bilan-saison');
   if (!s) return exPlan();
+  if (s.titles && s.titles.length && c.seasons.length >= 2) Pub.avis();
   const prev = c.seasons.length > 1 ? c.seasons[c.seasons.length-2] : null;
   const move = prev ? (s.rank < prev.rank
       ? `<span style="color:var(--good)">▲ ${prev.rank - s.rank} ${TR('places')}</span>`
@@ -2268,6 +2278,7 @@ function fxHtml(log){
 /* ══════════════════ BILAN DE SAISON ══════════════════ */
 function seasonScreen(s){
   const c = G.c;
+  if (s && s.titles && s.titles.length && c.seasons.length >= 2) Pub.avis();
   const prev = c.seasons[c.seasons.length-2];
   const move = prev ? (s.rank < prev.rank ? `<span style="color:var(--good)">▲ ${prev.rank-s.rank} ${TR('places')}</span>`
     : s.rank > prev.rank ? `<span style="color:var(--bad)">▼ ${s.rank-prev.rank} ${TR('places')}</span>` : TR('— stable')) : '';
@@ -2323,6 +2334,7 @@ function endCareer(){
   const score = Career.careerScore(c);
   if (window.Stats) Stats.finPartie(c, c.flags && c.flags.ruine ? 'ruine' : 'terminée', score);
   const tier = Career.tierFor(score);
+  if (score >= 75) Pub.avis();
   const pct = Career.percentile(score);
 
   const badges = Store.get('badges', []);
@@ -2750,7 +2762,7 @@ function compteScreen(retour){
     </div>
     <div id="cp-msg" class="p-meta"></div>
     <div class="p-meta">${TR('Deux clics, aucun mot de passe. Nous ne conservons ni votre adresse e-mail, ni votre nom : seulement de quoi reconnaître votre compte. Vous pouvez le supprimer à tout moment depuis cet écran.')}
-      <a href="legal.html">${TR('En savoir plus')}</a></div>`, retour);
+      <a href="${(window.I18N && I18N.langue && I18N.langue !== 'fr') ? 'legal-' + I18N.langue + '.html' : 'legal.html'}">${TR('En savoir plus')}</a></div>`, retour);
   const msg = t => { if ($('cp-msg')) $('cp-msg').textContent = t; };
   const fini = () => { msg(TR('Connexion réussie. Synchronisation…'));
     Compte.synchroniser(choixCarriere).catch(() => {}).then(() => compteScreen(retour)); };
