@@ -115,7 +115,7 @@ function restaurer(){
 }
 if (natif) appel('pret', {}, 5e3);   // l'application répond en appelant sansPub() et prix()
 
-return { interstitiel, recompense, peutRecompense, acheter, restaurer,
+return { appel, interstitiel, recompense, peutRecompense, acheter, restaurer,
   get actif(){ return actif; }, get test(){ return test; }, get natif(){ return natif; },
   get sansPub(){ return sansPub; }, get restant(){ return restant(); }, get prix(){ return prix; }, PLAFOND };
 })();

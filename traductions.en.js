@@ -347,5 +347,12 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "Paiement unique, sans abonnement. Déjà acheté sur un autre appareil ? Touchez « Restaurer un achat ».":"One-time payment, no subscription. Already bought on another device? Tap “Restore purchase”.",
 "Achat non finalisé.":"Purchase not completed.",
 "Aucun achat à restaurer.":"No purchase to restore.",
+"Continuer avec Google":"Continue with Google",
+"Le défi du jour vous attend":"Today's challenge is waiting",
+"Une saison, le même joueur pour tout le monde. Où finirez-vous au classement ?":"One season, the same player for everyone. Where will you finish?",
+"Votre série est en danger":"Your streak is at risk",
+"Jouez aujourd'hui pour garder votre série de jours.":"Play today to keep your daily streak.",
+"Le circuit continue sans vous":"The tour goes on without you",
+"Votre carrière vous attend. Reprenez là où vous vous êtes arrêté.":"Your career is waiting. Pick up where you left off.",
 "APERÇU DE L'IMAGE":"IMAGE PREVIEW"
 });

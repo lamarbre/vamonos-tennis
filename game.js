@@ -203,6 +203,7 @@ function home(){
     };
   }
   if (window.Stats){ Stats.bonjour(); }
+  rappels(se, !!defiFait);
   show('sc-home');
 }
 
@@ -2418,7 +2419,7 @@ function defiScreen(){
   fetch('/api/defi?s=' + encodeURIComponent(sem)).then(r => r.json()).then(d => {
     const rows = d.top || [];
     $('dcl').innerHTML = `<div class="sec">${TR('CLASSEMENT DU JOUR')} · ${d.total || 0} ${TR('participants')}</div>
-      <div class="panel">` + (rows.length ? rows.map((r, i) => `<div class="draw-line${window.Stats && r.joueur === Stats.id ? ' me' : ''}">
+      <div class="panel">` + (rows.length ? rows.map((r, i) => `<div class="draw-line${Compte.estMoi(r.joueur) ? ' me' : ''}">
         <span class="dl-r">${i + 1}</span><span><b>${esc(r.pseudo || '—')}</b>
         <span style="font-size:11px;color:var(--txt2)"> · #${r.rang || '—'} · ${r.titres || 0} ${TR('titres')}</span></span>
         <span class="r-v">${r.score}</span></div>`).join('')
@@ -2489,7 +2490,6 @@ function classementScreen(monScore, retour){
     <div id="cl-corps"><div class="empty">${TR('Chargement…')}</div></div>`, retour);
   fetch('/api/classement').then(r => r.json()).then(d => {
     const rows = d.top || [];
-    const moi = window.Stats ? Stats.id : null;
     let h = '';
     if (monScore != null && d.rangDe != null)
       h += `<div class="panel" style="border-left:3px solid var(--marque-clair)">
@@ -2497,7 +2497,7 @@ function classementScreen(monScore, retour){
         <div class="r-s">${TR('Meilleure que')} <b>${d.pct}%</b> ${TR('des carrières terminées')}
         · ${TR('rang')} <b>#${d.rangDe}</b> ${TR('sur')} ${d.total}</div></div>`;
     h += `<div class="panel">` + (rows.length ? rows.map((r, i) => `
-      <div class="draw-line${r.joueur === moi ? ' me' : ''}">
+      <div class="draw-line${Compte.estMoi(r.joueur) ? ' me' : ''}">
         <span class="dl-r">${i + 1}</span>
         <span><b>${esc(r.pseudo || '—')}</b>
           <span style="color:var(--txt3)"> · ${esc(r.nom || '')} ${r.code ? '<span class=\"natcode\">' + esc(r.code) + '</span>' : ''}</span><br>
@@ -2542,6 +2542,7 @@ function shareScreen(c, retour){
 
   $('sh-go').onclick = async () => {
     if (window.Stats) Stats.evt('partage', 'natif');
+    if (Pub.natif){ Pub.appel('partager', { texte: txt }, 60e3); return; }
     const etat = await Share.partager(c);
     if (etat === 'copié') flash('sh-go', '✅ COPIÉ — collez où vous voulez');
     else if (etat === 'partagé') flash('sh-go', '✅ PARTAGÉ');
@@ -2637,6 +2638,20 @@ function palmaresHtml(){
 
 /* ══════════════════ COMPTE ══════════════════
    Facultatif : on joue sans. Il ne sert qu'à garder la progression en ligne. */
+/* L'application programme les rappels (défi du jour, série en danger). Le jeu lui
+   dit où en est le joueur et fournit les textes, déjà dans sa langue. */
+function rappels(se, defiFait){
+  if (!Pub.natif) return;
+  Pub.appel('rappels', { serie: se.n, faitAujourdhui: !!se.faitAujourdhui, defiFait,
+    textes: {
+      defiTitre: TR('Le défi du jour vous attend'),
+      defiCorps: TR('Une saison, le même joueur pour tout le monde. Où finirez-vous au classement ?'),
+      serieTitre: TR('Votre série est en danger'),
+      serieCorps: TR('Jouez aujourd\'hui pour garder votre série de jours.'),
+      retourTitre: TR('Le circuit continue sans vous'),
+      retourCorps: TR('Votre carrière vous attend. Reprenez là où vous vous êtes arrêté.')
+    } }, 5e3);
+}
 function compteAccueil(){
   const z = $('home-compte'); if (!z || !window.Compte) return;
   const dessine = k => {

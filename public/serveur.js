@@ -85,6 +85,8 @@ db.exec(`
     jeton TEXT PRIMARY KEY, compte_id TEXT, cree_le INTEGER, vu_le INTEGER
   );
   CREATE INDEX IF NOT EXISTS i_sessions_compte ON sessions(compte_id);
+  CREATE TABLE IF NOT EXISTS appareils (joueur_id TEXT PRIMARY KEY, compte_id TEXT);
+  CREATE INDEX IF NOT EXISTS i_appareils_compte ON appareils(compte_id);
   CREATE INDEX IF NOT EXISTS i_parties_joueur ON parties(joueur_id);
   CREATE INDEX IF NOT EXISTS i_parties_debut  ON parties(debut);
   CREATE INDEX IF NOT EXISTS i_evt_type       ON evenements(type, quand);
@@ -188,6 +190,27 @@ function compteDe(jeton){
   }
   return un('SELECT * FROM comptes WHERE id=?', s.compte_id) || null;
 }
+/* Un joueur connecté est le même joueur sur tous ses appareils : chaque appareil
+   où il se connecte est rattaché à son compte, et les classements raisonnent sur
+   le compte quand il existe, sur l'appareil sinon. */
+function identite(joueur){
+  const a = joueur ? un('SELECT compte_id FROM appareils WHERE joueur_id=?', joueur) : null;
+  return a ? a.compte_id : joueur;
+}
+function rattacher(joueur, compte){
+  if (!joueur) return;
+  run(`INSERT INTO appareils (joueur_id,compte_id) VALUES (?,?)
+       ON CONFLICT(joueur_id) DO UPDATE SET compte_id=excluded.compte_id`, joueur, compte);
+  // Les défis déjà joués depuis cet appareil rejoignent le compte ; le meilleur score reste.
+  run(`INSERT INTO defis (joueur_id,semaine,score,nom,rang,titres,pseudo,quand)
+         SELECT ?,semaine,score,nom,rang,titres,pseudo,quand FROM defis WHERE joueur_id=?
+       ON CONFLICT(joueur_id,semaine) DO UPDATE SET
+         nom=CASE WHEN excluded.score > score THEN excluded.nom ELSE nom END,
+         rang=CASE WHEN excluded.score > score THEN excluded.rang ELSE rang END,
+         titres=CASE WHEN excluded.score > score THEN excluded.titres ELSE titres END,
+         score=MAX(score, excluded.score)`, compte, joueur);
+  run('DELETE FROM defis WHERE joueur_id=?', joueur);
+}
 const porteur = req => { const h = req.headers.authorization || ''; return h.startsWith('Bearer ') ? h.slice(7) : ''; };
 const PROFIL_MAX = 150000, SAUVEGARDE_MAX = 700000;
 /* Ce que dit la page légale, appliqué : un compte inutilisé depuis 24 mois disparaît. */
@@ -196,6 +219,7 @@ function menage(){
     const limite = now() - 730 * 864e5;
     run('DELETE FROM sessions WHERE vu_le < ?', now() - SESSION_VIE);
     run('DELETE FROM comptes WHERE vu_le < ?', limite);
+    run('DELETE FROM appareils WHERE compte_id NOT IN (SELECT id FROM comptes)');
     run('DELETE FROM sessions WHERE compte_id NOT IN (SELECT id FROM comptes)');
   } catch (e){ console.warn('ménage des comptes impossible : ' + e.message); }
 }
@@ -212,9 +236,10 @@ async function connexion(d){
     run('INSERT INTO comptes (id,cle,fournisseur,cree_le,vu_le,joueur_id) VALUES (?,?,?,?,?,?)',
         c.id, cle, nom, now(), now(), String(d.joueur || '').slice(0, 40));
   } else run('UPDATE comptes SET vu_le=? WHERE id=?', now(), c.id);
+  rattacher(String(d.joueur || '').slice(0, 40), c.id);
   const jeton = crypto.randomBytes(32).toString('hex');
   run('INSERT INTO sessions (jeton,compte_id,cree_le,vu_le) VALUES (?,?,?,?)', empreinte(jeton), c.id, now(), now());
-  return { ok: true, session: jeton, fournisseur: nom, nouveau };
+  return { ok: true, session: jeton, fournisseur: nom, nouveau, compte: c.id };
 }
 
 /* La sauvegarde voyage compressée et en binaire : elle ne passe pas par api(). */
@@ -309,9 +334,10 @@ function api(req, res, url, corps){
   }
 
   if (url === '/api/classement'){
-    const top = q(`SELECT p.joueur_id joueur, j.pseudo, p.joueur_nom nom, p.nation_code code, p.score,
+    const top = q(`SELECT COALESCE(a.compte_id, p.joueur_id) joueur, j.pseudo, p.joueur_nom nom, p.nation_code code, p.score,
                           p.meilleur_rang best, p.titres, p.chelems, p.saisons
                    FROM parties p LEFT JOIN joueurs j ON j.id=p.joueur_id
+                   LEFT JOIN appareils a ON a.joueur_id=p.joueur_id
                    WHERE p.score IS NOT NULL AND p.statut != 'en cours'
                    ORDER BY p.score DESC, p.meilleur_rang ASC LIMIT 100`);
     const total = un(`SELECT COUNT(*) c FROM parties WHERE score IS NOT NULL AND statut != 'en cours'`).c;
@@ -328,7 +354,7 @@ function api(req, res, url, corps){
     const sem = String(d.semaine || d.s || '').slice(0, 12);
     if (!/^\d{4}-(S\d{2}|\d{2}-\d{2})$/.test(sem)) return json(res, 400, { erreur:'semaine' });
     if (req.method === 'POST' && d.score != null){
-      const j = String(d.joueur || '').slice(0, 40); if (!j) return json(res, 400, { erreur:'joueur' });
+      const j = identite(String(d.joueur || '').slice(0, 40)); if (!j) return json(res, 400, { erreur:'joueur' });
       const sc = Math.max(0, Math.min(99999, Number(d.score) || 0));
       // Une ligne par joueur et par semaine ; seul le meilleur score reste.
       run(`INSERT INTO defis (joueur_id,semaine,score,nom,rang,titres,pseudo,quand) VALUES (?,?,?,?,?,?,?,?)
@@ -359,7 +385,7 @@ function api(req, res, url, corps){
     if (!c) return json(res, 401, { erreur:'session' });
     if (url === '/api/compte'){
       let profil = null; try { profil = JSON.parse(c.profil || 'null'); } catch (e){}
-      return json(res, 200, { ok:true, fournisseur: c.fournisseur, cree: c.cree_le, profil,
+      return json(res, 200, { ok:true, compte: c.id, fournisseur: c.fournisseur, cree: c.cree_le, profil,
                               profilMaj: c.profil_maj || 0, sauvegardeMaj: c.sauvegarde_maj || 0,
                               sauvegardeIci: !!(c.sauvegarde && c.sauvegarde.length) });
     }
@@ -376,6 +402,8 @@ function api(req, res, url, corps){
     /* Suppression à la demande du joueur : le compte, sa progression et ses sessions. */
     if (url === '/api/compte/supprimer'){
       run('DELETE FROM sessions WHERE compte_id=?', c.id);
+      run('DELETE FROM appareils WHERE compte_id=?', c.id);
+      run('DELETE FROM defis WHERE joueur_id=?', c.id);
       run('DELETE FROM comptes WHERE id=?', c.id);
       return json(res, 200, { ok:true });
     }

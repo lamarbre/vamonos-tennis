@@ -347,5 +347,12 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "Paiement unique, sans abonnement. Déjà acheté sur un autre appareil ? Touchez « Restaurer un achat ».":"Pago único, sin suscripción. ¿Ya lo compraste en otro dispositivo? Toca «Restaurar compra».",
 "Achat non finalisé.":"Compra no completada.",
 "Aucun achat à restaurer.":"No hay compra que restaurar.",
+"Continuer avec Google":"Continuar con Google",
+"Le défi du jour vous attend":"El desafío del día te espera",
+"Une saison, le même joueur pour tout le monde. Où finirez-vous au classement ?":"Una temporada, el mismo jugador para todos. ¿En qué puesto acabarás?",
+"Votre série est en danger":"Tu racha está en peligro",
+"Jouez aujourd'hui pour garder votre série de jours.":"Juega hoy para mantener tu racha de días.",
+"Le circuit continue sans vous":"El circuito sigue sin ti",
+"Votre carrière vous attend. Reprenez là où vous vous êtes arrêté.":"Tu carrera te espera. Retoma donde lo dejaste.",
 "APERÇU DE L'IMAGE":"VISTA PREVIA"
 });

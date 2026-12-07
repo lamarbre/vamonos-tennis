@@ -11,7 +11,7 @@
    Hors ligne ou serveur en panne, tout échoue en silence et le jeu continue. */
 const Compte = (() => {
 
-const CLE = 'vamonos_session', CLE_F = 'vamonos_compte_f';
+const CLE = 'vamonos_session', CLE_F = 'vamonos_compte_f', CLE_ID = 'vamonos_compte_id';
 const CLE_SAVE = 'matchpoint_save_v1', CLE_MAJ = 'vamonos_save_maj', CLE_ENV = 'vamonos_save_env';
 const ACTIF = location.protocol === 'http:' || location.protocol === 'https:';
 
@@ -29,7 +29,7 @@ function poste(route, corps){
                         body: JSON.stringify(Object.assign({ session }, corps || {})) })
     .then(r => r.json().then(j => { if (r.status === 401 && route !== '/api/connexion') oublier(); if (!r.ok) throw new Error(j.detail || j.erreur || 'erreur'); return j; }));
 }
-function oublier(){ session = ''; oter(CLE); oter(CLE_F); oter(CLE_ENV); }
+function oublier(){ session = ''; oter(CLE); oter(CLE_F); oter(CLE_ID); oter(CLE_ENV); }
 
 /* Quels boutons proposer : le serveur le dit, selon ce qui est configuré. */
 function charger(){
@@ -50,15 +50,27 @@ const script = src => new Promise((ok, ko) => {
 /* ───────────── Connexion ───────────── */
 function connecter(fournisseur, jeton){
   return poste('/api/connexion', { fournisseur, jeton, joueur: (window.Stats && Stats.id) || '' }).then(r => {
-    session = r.session; ecrire(CLE, session); ecrire(CLE_F, r.fournisseur);
+    session = r.session; ecrire(CLE, session); ecrire(CLE_F, r.fournisseur); if (r.compte) ecrire(CLE_ID, r.compte);
     if (window.Stats) Stats.evt('compte', (r.nouveau ? 'creation:' : 'connexion:') + r.fournisseur);
     return r;
   });
 }
-/* Le bouton Google est dessiné par Google lui-même : c'est la règle de leur service. */
+/* Dans l'application, la connexion passe par le téléphone lui-même (Google refuse
+   de s'afficher dans une page embarquée) : l'application rend le jeton signé. */
+const natif = () => !!(window.ReactNativeWebView && window.Pub && Pub.natif);
+const parAppli = (nom, fini, rate) => Pub.appel('connexion', { fournisseur: nom }, 300e3)
+  .then(r => (r && r.ok && r.jeton) ? connecter(nom, r.jeton).then(fini, rate) : ((r && r.annule) ? null : rate()));
+const LOGO_G = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.600-.2-2.300H12v4.500h6.500c-.3 1.500-1.100 2.700-2.400 3.600v3h3.900c2.200-2.100 3.500-5.200 3.500-8.800z"/><path fill="#34A853" d="M12 24c3.200 0 6-1.100 8-2.900l-3.900-3c-1.100.7-2.500 1.200-4.100 1.200-3.100 0-5.800-2.100-6.700-5H1.300v3.100C3.300 21.300 7.300 24 12 24z"/><path fill="#FBBC05" d="M5.300 14.300c-.2-.7-.4-1.500-.4-2.300s.1-1.600.4-2.300V6.600H1.300C.5 8.200 0 10 0 12s.5 3.800 1.300 5.400l4-3.100z"/><path fill="#EA4335" d="M12 4.800c1.800 0 3.300.6 4.600 1.800l3.400-3.400C17.900 1.200 15.200 0 12 0 7.300 0 3.300 2.700 1.300 6.600l4 3.100c.9-2.900 3.600-4.900 6.700-4.900z"/></svg>';
+
+/* Sur le site, le bouton Google est dessiné par Google lui-même : c'est la règle de leur service. */
 function boutonGoogle(el, fini, rate){
   return charger().then(c => {
     if (!c.google) return false;
+    if (natif()){
+      el.innerHTML = '<button type="button" class="cp-apple cp-g">' + LOGO_G + '<span>' + (window.TR ? TR('Continuer avec Google') : 'Continuer avec Google') + '</span></button>';
+      el.firstChild.onclick = () => parAppli('google', fini, rate);
+      return true;
+    }
     return script('https://accounts.google.com/gsi/client').then(() => {
       google.accounts.id.initialize({ client_id: c.google, auto_select: false, ux_mode: 'popup',
         callback: r => connecter('google', r.credential).then(fini, rate) });
@@ -71,6 +83,12 @@ function boutonGoogle(el, fini, rate){
 function boutonApple(el, fini, rate){
   return charger().then(c => {
     if (!c.apple) return false;
+    if (natif()){
+      // « Se connecter avec Apple » n'existe en natif que sur iPhone.
+      if ((window.__NATIF || {}).plateforme !== 'ios') return false;
+      el.onclick = () => parAppli('apple', fini, rate);
+      return true;
+    }
     const reg = { fr:'fr_FR', es:'es_ES', en:'en_US' }[window.__LANGUE] || 'fr_FR';
     return script('https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/' + reg + '/appleid.auth.js').then(() => {
       // Aucune information demandée (ni nom, ni e-mail) : seulement l'identité.
@@ -163,6 +181,7 @@ function synchroniser(choisir){
   if (!session || !ACTIF) return Promise.resolve(null);
   if (enCours) return enCours;
   enCours = poste('/api/compte').then(d => {
+    if (d.compte) ecrire(CLE_ID, d.compte);
     // 1. le profil
     const local = profilLocal(), uni = fusion(local, d.profil);
     const txt = JSON.stringify(uni);
@@ -209,6 +228,8 @@ return {
   charger, connecter, boutonGoogle, boutonApple, deconnecter, supprimer, synchroniser, veille, fusion,
   get connecte(){ return !!session; },
   get fournisseur(){ return lire(CLE_F) || ''; },
+  /* Dans un classement, « moi » : l'appareil, ou le compte s'il y en a un. */
+  estMoi(j){ return !!j && (j === ((window.Stats && Stats.id) || '') || (!!session && j === lire(CLE_ID))); },
   get derniereSynchro(){ return derniereSynchro; },
   get enAttente(){ return sale(); }
 };
