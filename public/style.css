@@ -646,3 +646,20 @@ body[data-surf] .mh-top{ letter-spacing:.16em; }
   .screen, #tab-body.entre, #tab-body.entre-g, #tab-body.entre-d{ animation:none; }
 }
 button, .opt, .tab{ touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+/* ─────────── Fiche du joueur ─────────── */
+.fiche{ text-align:center; margin-bottom:14px; }
+.fiche-visage{ display:inline-block; line-height:0; margin:10px 0 6px; }
+.fiche-visage svg{ border-radius:50%; box-shadow:0 0 0 3px var(--line); }
+.fiche .champ{ text-align:center; font-size:18px; font-weight:600; margin:8px 0 6px; }
+.fiche-talent{ color:var(--gold); letter-spacing:.08em; }
+.fiche .chips{ justify-content:center; }
+.btn-mini{ display:block; margin:0 auto 6px; padding:7px 14px; border-radius:999px; font:inherit; font-size:12px;
+  background:var(--bg2); color:var(--txt2); border:1px solid var(--line); cursor:pointer; }
+.bascule{ display:flex; gap:8px; margin:8px 0 0; }
+.bascule button{ flex:1; padding:11px 8px; border-radius:10px; font:inherit; font-size:13px; cursor:pointer;
+  background:var(--bg2); color:var(--txt3); border:1px solid var(--line); }
+.bascule button.actif{ color:#08160F; background:var(--marque-clair); border-color:var(--marque-clair); font-weight:600; }
+.fiche-mini{ display:flex; align-items:center; gap:14px; }
+.fiche-mini .fiche-visage{ margin:0; }
+.btn[disabled]{ opacity:.45; pointer-events:none; }

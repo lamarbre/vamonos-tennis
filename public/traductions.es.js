@@ -178,5 +178,17 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "POINT GAGNÉ":"PUNTO GANADO",
 "POINT PERDU":"PUNTO PERDIDO",
 "DOUBLE FAUTE":"DOBLE FALTA",
+/* ── fiche joueur ── */
+"Changer de visage":"Cambiar de cara",
+"Nom du joueur":"Nombre del jugador",
+"Gaucher":"Zurdo",
+"Droitier":"Diestro",
+"revers à une main":"revés a una mano",
+"revers à deux mains":"revés a dos manos",
+"Revers à deux mains":"Revés a dos manos",
+"Revers à une main":"Revés a una mano",
+"COMMENCER LA CARRIÈRE":"EMPEZAR LA CARRERA",
+"Retirer mon talent":"Volver a sortear mi talento",
+"Le talent fixe votre plafond pour toute la carrière. Le visage, la main et le revers sont là pour le plaisir : ils ne changent pas les matchs.":"El talento fija tu techo para toda la carrera. La cara, la mano y el revés son por gusto: no cambian los partidos.",
 "APERÇU DE L'IMAGE":"VISTA PREVIA"
 });

@@ -199,6 +199,7 @@ function home(){
 /* Un pseudo, et rien d'autre. Pas de compte, pas de mot de passe, pas d'adresse :
    juste de quoi apparaître au Panthéon et distinguer deux joueurs. */
 function pickPseudo(){
+  G.retirages = 0; G.lookGarde = null; G.nomGarde = null;
   const actuel = (window.Stats && Stats.pseudo) || '';
   G.back = [];
   fullScreen(`<div class="week-hero">
@@ -341,15 +342,111 @@ function launch(){
   creerMonde(G.draft, c => {
     G.c = c;
     G.c.mode = G.draft.mode || 'full';
-    if (window.Stats) Stats.nouvellePartie(G.c, G.draft);
+    // Un retirage garde le visage et le nom déjà choisis : seul le talent change.
+    if (G.lookGarde) c.look = G.lookGarde; else lookDe(c);
+    if (G.nomGarde) c.me.name = G.nomGarde;
     G.tab = 'week'; G.back = [];
-    autosave(true);
-    if (G.c.mode === 'express'){
-      if (G.draft && G.draft.rapide) return exRapideIntro();
-      return exPlan();
-    }
-    setTab('week');
+    if (G.draft && G.draft.rapide){ demarrerPartie(); return exRapideIntro(); }
+    ficheJoueur();
   });
+}
+/* La partie n'existe — télémétrie et sauvegarde — qu'une fois le joueur validé.
+   Avant, chaque retirage créait une partie fantôme et écrasait la sauvegarde. */
+function demarrerPartie(){
+  if (window.Stats) Stats.nouvellePartie(G.c, G.draft);
+  autosave(true);
+}
+
+/* ══════════════════ VISAGE ET FICHE DU JOUEUR ══════════════════ */
+const PEAUX   = ['#F6D3B3', '#EBC09A', '#D9A57B', '#B98058', '#8E5B3C', '#5E3B26'];
+const CHEVEUX = ['#1E1A17', '#3D2A1C', '#6B4526', '#A8742F', '#D9B45A', '#B9432A', '#8C8C8C'];
+const BANDEAUX = ['#E8433A', '#F5D76E', '#EAF2F7', '#2E7BE6', '#43A65A'];
+function lookAlea(gender){
+  const r = n => Math.floor(Math.random() * n);
+  const coupes = gender === 'w' ? [2, 3, 4, 0, 2, 3] : [0, 1, 4, 5, 0, 2];
+  return { p:r(PEAUX.length), c:coupes[r(coupes.length)], t:r(CHEVEUX.length),
+           b: Math.random() < 0.4 ? r(BANDEAUX.length) : -1,
+           main: Math.random() < 0.12 ? 'G' : 'D', revers: Math.random() < 0.2 ? 1 : 2 };
+}
+/* Une carrière d'avant cette version n'a pas de visage : on lui en donne un. */
+function lookDe(c){ if (!c.look) c.look = lookAlea(c.me.gender); return c.look; }
+function visageSvg(lk, taille){
+  const peau = PEAUX[lk.p] || PEAUX[0], ch = CHEVEUX[lk.t] || CHEVEUX[0];
+  const coupe = [
+    `<path d="M29 46 Q27 19 50 19 Q73 19 71 46 Q65 31 50 31 Q35 31 29 46Z" fill="${ch}"/>`,
+    `<path d="M30 44 Q29 22 50 22 Q71 22 70 44 Q64 29 50 29 Q36 29 30 44Z" fill="${ch}" opacity=".55"/>`,
+    `<path d="M27 47 Q24 17 50 17 Q76 17 73 47 L75 76 Q68 79 66 71 L66 45 Q60 31 50 31 Q40 31 34 45 L34 71 Q32 79 25 76Z" fill="${ch}"/>`,
+    `<circle cx="77" cy="36" r="9" fill="${ch}"/><path d="M29 46 Q27 19 50 19 Q73 19 71 46 Q65 31 50 31 Q35 31 29 46Z" fill="${ch}"/>`,
+    `<g fill="${ch}"><circle cx="33" cy="33" r="8"/><circle cx="42" cy="25" r="9"/><circle cx="54" cy="23" r="9"/><circle cx="65" cy="28" r="9"/><circle cx="69" cy="38" r="7"/><circle cx="30" cy="42" r="6"/></g>`,
+    ``
+  ][lk.c] || '';
+  const bandeau = lk.b >= 0 ? `<rect x="30" y="33" width="40" height="5.5" rx="2.5" fill="${BANDEAUX[lk.b]}"/>` : '';
+  return `<svg viewBox="0 0 100 100" width="${taille}" height="${taille}" aria-hidden="true">
+    <circle cx="50" cy="50" r="50" fill="#16303F"/>
+    <path d="M18 100 Q20 76 50 74 Q80 76 82 100Z" fill="#EAF2F7"/>
+    <rect x="43" y="64" width="14" height="14" rx="5" fill="${peau}"/>
+    <ellipse cx="29.5" cy="48" rx="3.5" ry="5" fill="${peau}"/><ellipse cx="70.5" cy="48" rx="3.5" ry="5" fill="${peau}"/>
+    <ellipse cx="50" cy="46" rx="20" ry="24" fill="${peau}"/>
+    ${coupe}${bandeau}
+    <circle cx="42" cy="47" r="2.3" fill="#1B1B1B"/><circle cx="58" cy="47" r="2.3" fill="#1B1B1B"/>
+    <path d="M43.5 58 Q50 63.5 56.5 58" stroke="#1B1B1B" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+function mainTexte(lk){
+  return (lk.main === 'G' ? TR('Gaucher') : TR('Droitier')) + ' · ' + (lk.revers === 1 ? TR('revers à une main') : TR('revers à deux mains'));
+}
+
+function ficheJoueur(){
+  const c = G.c, me = c.me, lk = lookDe(c);
+  if (window.Stats) Stats.voir('fiche-joueur');
+  const reste = Math.max(0, 3 - (G.retirages || 0));
+  const forts = ATTRS.slice().sort((a, b) => me.attrs[b.k] - me.attrs[a.k]).slice(0, 3);
+  fullScreen(`<div class="fiche">
+      <div class="week-when">${TR('VOTRE JOUEUR')}</div>
+      <div class="fiche-visage" id="fv">${visageSvg(lk, 116)}</div>
+      <button class="btn-mini" id="fvis" type="button">🎲 ${TR('Changer de visage')}</button>
+      <input id="fnom" class="champ" type="text" maxlength="24" value="${esc(me.name)}" aria-label="${TR('Nom du joueur')}">
+      <div class="week-why">${me.nation.flag} ${esc(me.nation.name)} · ${me.age} ${TR('ans')} · ${esc(me.style.name)}<br>
+        ${TR('Talent')} <b class="fiche-talent">${potStars(me.pot)}</b> · #${me.rank} ${TR('mondial')}</div>
+      <div class="chips">${forts.map(a => `<span class="chip">${esc(a.name)} ${Math.round(me.attrs[a.k])}</span>`).join('')}</div>
+      <div class="bascule" id="bmain">
+        <button type="button" data-v="D">${TR('Droitier')}</button><button type="button" data-v="G">${TR('Gaucher')}</button></div>
+      <div class="bascule" id="brev">
+        <button type="button" data-v="2">${TR('Revers à deux mains')}</button><button type="button" data-v="1">${TR('Revers à une main')}</button></div>
+    </div>
+    <button class="btn btn-primary" id="fgo">🎾 ${TR('COMMENCER LA CARRIÈRE')}</button>
+    <button class="btn btn-ghost" id="fre"${reste ? '' : ' disabled'}>🎲 ${TR('Retirer mon talent')} (${reste})</button>
+    <p class="p-meta" style="margin-top:12px">${TR('Le talent fixe votre plafond pour toute la carrière. Le visage, la main et le revers sont là pour le plaisir : ils ne changent pas les matchs.')}</p>`, home);
+
+  const marque = () => {
+    document.querySelectorAll('#bmain button').forEach(b => b.classList.toggle('actif', b.dataset.v === lk.main));
+    document.querySelectorAll('#brev button').forEach(b => b.classList.toggle('actif', Number(b.dataset.v) === lk.revers));
+  };
+  marque();
+  document.querySelectorAll('#bmain button').forEach(b => b.onclick = () => { lk.main = b.dataset.v; marque(); });
+  document.querySelectorAll('#brev button').forEach(b => b.onclick = () => { lk.revers = Number(b.dataset.v); marque(); });
+  $('fvis').onclick = () => {
+    const n = lookAlea(me.gender); n.main = lk.main; n.revers = lk.revers;
+    Object.assign(lk, n);
+    $('fv').innerHTML = visageSvg(lk, 116);
+  };
+  const origine = me.name;
+  const nomSaisi = () => { const v = ($('fnom').value || '').trim().slice(0, 24); return v || origine; };
+  $('fgo').onclick = () => {
+    me.name = nomSaisi();
+    G.lookGarde = null; G.nomGarde = null;
+    demarrerPartie();
+    if (c.mode === 'express') return exPlan();
+    setTab('week');
+  };
+  $('fre').onclick = () => {
+    if (reste <= 0) return;
+    G.retirages = (G.retirages || 0) + 1;
+    G.lookGarde = lk;
+    if (nomSaisi() !== origine) G.nomGarde = nomSaisi();   // sinon on garde le nom déjà choisi
+    if (window.Stats) Stats.evt('retirage', String(G.retirages));
+    launch();
+  };
 }
 
 /* Le circuit se construit dans un Web Worker (monde.js) pour que l'écran reste
@@ -385,8 +482,9 @@ function creerMonde(draft, fini){
 function exRapideIntro(){
   const c = G.c, me = c.me;
   if (window.Stats) Stats.voir('depart-rapide');
-  fullScreen(`<div class="week-hero">
+  fullScreen(`<div class="week-hero" style="text-align:center">
       <div class="week-when">${TR('VOTRE JOUEUR')}</div>
+      <div class="fiche-visage">${visageSvg(lookDe(c), 88)}</div>
       <div class="week-what">${esc(me.name)} ${me.nation.flag}</div>
       <div class="week-why">${me.age} ${TR('ans')} · ${esc(me.style.name)} · ${esc(me.origin ? me.origin.name : '')}<br>
         ${TR('Talent')} ${potStars(me.pot)} · #${me.rank} ${TR('mondial')}</div>
@@ -1301,7 +1399,10 @@ function tabMe(){
 
   const h2h = Object.values(c.h2h).sort((a,b)=>(b.w+b.l)-(a.w+a.l)).slice(0,6);
 
-  body(`<div class="sec">ATTRIBUTS</div><div class="panel">${ATTRS.map(bar).join('')}
+  body(`<div class="panel fiche-mini"><div class="fiche-visage">${visageSvg(lookDe(c), 64)}</div>
+      <div><div class="r-t">${esc(me.name)} ${me.nation.flag}</div>
+      <div class="r-s">${me.age} ${TR('ans')} · ${esc(me.style.name)}<br>${mainTexte(lookDe(c))}</div></div></div>
+    <div class="sec">ATTRIBUTS</div><div class="panel">${ATTRS.map(bar).join('')}
     <div class="p-meta">Niveau général <b>${Math.round(me._lvl)}</b> ·
       talent <b>${potStars(me.pot)}</b> (${me.pot}) ·
       plafond avec votre équipe <b>${Career.effPot(c)}</b></div></div>

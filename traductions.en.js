@@ -178,5 +178,17 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "POINT GAGNÉ":"POINT WON",
 "POINT PERDU":"POINT LOST",
 "DOUBLE FAUTE":"DOUBLE FAULT",
+/* ── fiche joueur ── */
+"Changer de visage":"Change face",
+"Nom du joueur":"Player name",
+"Gaucher":"Left-handed",
+"Droitier":"Right-handed",
+"revers à une main":"one-handed backhand",
+"revers à deux mains":"two-handed backhand",
+"Revers à deux mains":"Two-handed backhand",
+"Revers à une main":"One-handed backhand",
+"COMMENCER LA CARRIÈRE":"START THE CAREER",
+"Retirer mon talent":"Reroll my talent",
+"Le talent fixe votre plafond pour toute la carrière. Le visage, la main et le revers sont là pour le plaisir : ils ne changent pas les matchs.":"Talent sets your ceiling for the whole career. Face, hand and backhand are just for fun: they don't change the matches.",
 "APERÇU DE L'IMAGE":"IMAGE PREVIEW"
 });
