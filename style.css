@@ -847,3 +847,16 @@ body{
 @keyframes fondu{ from{ opacity:0 } to{ opacity:1 } }
 
 .row .r-main > .r-t, .row .r-main > .r-s{ display:block; }
+
+/* ─────────── Icônes dessinées (remplacent les emojis) ─────────── */
+.ic{ display:inline-block; width:1.15em; height:1.15em; vertical-align:-.2em; flex:none;
+  stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.opt-name .ic, .r-t .ic, .sec .ic, .panel-b .ic, .inbox-item .it .ic, .cr-o .ic, .draw-line .ic{ color:var(--marque-clair); }
+.cr-o.actif .ic, .btn-primary .ic{ color:inherit; }
+.opt-name .ic{ margin-right:2px; }
+.btn .ic{ margin-right:4px; }
+.badge .bi .ic{ width:26px; height:26px; color:var(--gold); }
+.badge.locked .bi .ic{ color:var(--txt3); }
+.card-cat .ic{ color:inherit; }
+.pt-surf{ display:inline-block; width:.72em; height:.72em; border-radius:50%; vertical-align:.02em; }
+.pt-surf.clay{ background:var(--clay); } .pt-surf.hard{ background:var(--hard); } .pt-surf.grass{ background:var(--grass); }
