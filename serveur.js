@@ -233,6 +233,28 @@ function menage(){
 }
 menage(); setInterval(menage, 24 * 3600e3).unref();
 
+/* ───────────── Sauvegardes de la base ─────────────
+   L'hébergeur ne sauvegarde pas le volume dans la formule actuelle. Deux filets :
+   - chaque jour, une copie cohérente (VACUUM INTO) à côté de la base, sept jours gardés :
+     protège d'une fausse manœuvre ou d'une corruption, pas de la perte du volume ;
+   - /admin/sauvegarde (mot de passe d'administration) télécharge une copie fraîche, à
+     garder ailleurs : c'est elle qui protège de la perte du volume. */
+const DOSSIER_SAUV = path.join(path.dirname(DB_PATH), 'sauvegardes');
+function copieBase(fichier){
+  try { fs.unlinkSync(fichier); } catch (e){}
+  db.exec(`VACUUM INTO '${fichier.replace(/'/g, "''")}'`);
+  return fichier;
+}
+function sauvegardeDuJour(){
+  try {
+    fs.mkdirSync(DOSSIER_SAUV, { recursive: true });
+    copieBase(path.join(DOSSIER_SAUV, 'vamonos-' + jour(now()) + '.db'));
+    fs.readdirSync(DOSSIER_SAUV).filter(f => /^vamonos-\d{4}-\d{2}-\d{2}\.db$/.test(f)).sort().reverse()
+      .slice(7).forEach(f => { try { fs.unlinkSync(path.join(DOSSIER_SAUV, f)); } catch (e){} });
+  } catch (e){ console.warn('sauvegarde impossible : ' + e.message); }
+}
+if (DB_PATH !== ':memory:'){ setTimeout(sauvegardeDuJour, 60e3).unref(); setInterval(sauvegardeDuJour, 24 * 3600e3).unref(); }
+
 async function connexion(d){
   const nom = String(d.fournisseur || '');
   const sujet = await verifierJeton(nom, d.jeton);
@@ -564,6 +586,7 @@ tr:hover td{background:#102419}
 .ok{color:#4AC878} .no{color:#E06B5B}
 </style></head><body>
 <h1>Vamonos Tennis — administration</h1>
+<p><a href="/admin/sauvegarde" style="color:#4AC878">Télécharger une sauvegarde de la base</a> — à faire de temps en temps et à garder hors du serveur.</p>
 <div class="sub">Données au ${new Date().toLocaleString('fr-FR')} · base ${path.basename(DB_PATH)}</div>
 
 <div class="grid">
@@ -686,6 +709,19 @@ http.createServer((req, res) => {
     return;
   }
 
+  if (url === '/admin/sauvegarde'){
+    if (!ADMIN_MDP || !autorise(req)){
+      res.writeHead(401, { 'WWW-Authenticate':'Basic realm="Vamonos Tennis"' });
+      return res.end('Accès réservé');
+    }
+    try {
+      fs.mkdirSync(DOSSIER_SAUV, { recursive: true });
+      const f = copieBase(path.join(DOSSIER_SAUV, 'telechargement.db'));
+      res.writeHead(200, { 'Content-Type':'application/octet-stream', 'Cache-Control':'no-store',
+        'Content-Disposition':'attachment; filename="vamonos-' + jour(now()) + '.db"' });
+      return fs.createReadStream(f).pipe(res);
+    } catch (e){ return json(res, 500, { erreur: e.message }); }
+  }
   if (url === '/admin' || url === '/admin/'){
     if (!ADMIN_MDP){
       res.writeHead(503, { 'Content-Type':'text/plain; charset=utf-8' });
@@ -704,7 +740,9 @@ http.createServer((req, res) => {
   let rel = url === '/' || url === '' ? '/index.html' : url;
   const f = path.join(DIR, path.normalize(rel).replace(/^([.][.][/\\])+/, ''));
   if (!f.startsWith(DIR)) { res.writeHead(403).end('Interdit'); return; }
-  if (path.basename(f) === path.basename(DB_PATH)) { res.writeHead(403).end('Interdit'); return; }
+  // Jamais de base ni de sauvegarde servie comme un fichier du site.
+  if (path.basename(f) === path.basename(DB_PATH) || /\.db(-wal|-shm)?$/i.test(f)
+      || f.startsWith(DOSSIER_SAUV + path.sep)) { res.writeHead(403).end('Interdit'); return; }
 
   fs.readFile(f, (err, data) => {
     if (err){ res.writeHead(404, { 'Content-Type':'text/plain; charset=utf-8' })
