@@ -153,7 +153,7 @@ function home(){
       inp.click();
     };
   }
-  if (window.Stats){ Stats.bonjour(); setTimeout(() => Stats.sponsorVu(), 250); }
+  if (window.Stats){ Stats.bonjour(); }
   show('sc-home');
 }
 
@@ -733,12 +733,10 @@ function exSeasonEnd(r){
     <button class="btn btn-ghost" id="detail">📊 ${TR('VOIR MA PROGRESSION')}</button>
     <button class="btn btn-ghost" id="exshare">📣 ${TR('PARTAGER MA SAISON')}</button>
     ${modeSwitchBtn()}
-    ${pr?`<button class="btn btn-ghost" id="stop">🎾 ${TR('RACCROCHER LA RAQUETTE')}</button>`:''}
-    ${partenaireHtml()}`;
+    ${pr?`<button class="btn btn-ghost" id="stop">🎾 ${TR('RACCROCHER LA RAQUETTE')}</button>`:''}`;
   fullScreen(h);
   setSurface('');
   wireModeSwitch();
-  brancherPartenaire();
 
   // id distinct de celui du match : le bouton « CONTINUER » de l'écran de match reste
   // dans le DOM, et comme sc-match précède sc-full, getElementById('next') tombait sur
@@ -1867,9 +1865,7 @@ function endCareer(){
     <button class="btn btn-primary" id="share">📣 ${TR('PARTAGER CETTE CARRIÈRE')}</button>
     <button class="btn btn-ghost" id="mondial">🌍 ${TR('CLASSEMENT DES VRAIS JOUEURS')}</button>
     <button class="btn btn-ghost" id="again">${TR('NOUVELLE CARRIÈRE')}</button>
-    <button class="btn btn-ghost" id="hm">${TR('MENU PRINCIPAL')}</button>
-    ${partenaireHtml()}`);
-  brancherPartenaire();
+    <button class="btn btn-ghost" id="hm">${TR('MENU PRINCIPAL')}</button>`);
   $('mondial').onclick = () => classementScreen(score, endCareer);
   $('share').onclick = () => shareScreen(c, endCareer);
   $('again').onclick = pickNation;
@@ -1995,22 +1991,6 @@ function classementScreen(monScore, retour){
       <div class="p-meta">${TR('Seules les carrières suivies de bout en bout comptent. Mis à jour en continu.')}</div>`;
     $('cl-corps').innerHTML = h;
   }).catch(() => { $('cl-corps').innerHTML = `<div class="empty">${TR('Classement indisponible.')}</div>`; });
-}
-
-/* ══════════════════ PARTENAIRE ══════════════════
-   Le même bloc que sur l'accueil, réutilisable sur les écrans où passent les
-   joueurs engagés (bilan de saison, fin de carrière). Toujours identifié comme
-   publicité, toujours avec la mention 18+ : c'est ce qui vous protège. */
-function partenaireHtml(){
-  const src = document.querySelector('#sc-home .pt-bloc');
-  if (!src) return '';
-  return '<aside class="pt-bloc pt-encart" aria-label="Notre partenaire">' + src.innerHTML + '</aside>';
-}
-function brancherPartenaire(){
-  document.querySelectorAll('#full-body .pt-lien').forEach(a => {
-    a.addEventListener('click', () => { if (window.Stats) Stats.evt('sponsor_clic', 'encart'); });
-  });
-  if (window.Stats) Stats.evt('sponsor_vu', 'encart');
 }
 
 /* ══════════════════ PARTAGE ══════════════════
