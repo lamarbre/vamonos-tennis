@@ -506,12 +506,8 @@ body[data-surf] .mh-top{ letter-spacing:.16em; }
    la compression de la source rend toute reteinte sale — on le pose sur une
    plaque claire, comme le ferait n'importe quelle marque sur un fond sombre. */
 .home-mark{
-  background:#FBFBF9;
-  border-radius:18px;
-  padding:18px 22px;
-  margin:0 auto 4px;
-  max-width:330px;
-  box-shadow:0 10px 34px rgba(0,0,0,.34), 0 0 0 1px rgba(255,255,255,.06);
+  margin:6px auto 10px;
+  max-width:320px;
 }
 .home-mark img{ display:block; width:100%; height:auto; }
 
@@ -684,3 +680,12 @@ button, .opt, .tab{ touch-action: manipulation; -webkit-tap-highlight-color: tra
 .tuto-c{ width:100%; max-width:440px; background:#16242F; border:1px solid var(--line); border-radius:16px; padding:18px; }
 .tuto-c .btn{ margin-top:14px; }
 .tuto-c .btn-mini{ margin-top:10px; }
+
+/* ─────────── Création : nom, nations repliées ─────────── */
+.cr-g.plie{ display:none; }
+.cr-pli{ display:flex; justify-content:space-between; align-items:center; width:100%; min-height:46px; padding:10px 14px;
+  border-radius:10px; font:inherit; font-size:14.5px; font-weight:600; cursor:pointer;
+  color:#08160F; background:var(--marque-clair); border:1px solid var(--marque-clair); margin-bottom:8px; }
+.cr-pli i{ font-style:normal; font-weight:500; font-size:12.5px; opacity:.75; }
+#crnom{ font-size:16px; }
+.fiche-lab{ display:block; font-size:12px; color:var(--txt3); margin-top:8px; }

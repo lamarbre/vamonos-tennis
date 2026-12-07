@@ -265,5 +265,9 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "Pas de prime, et des conversations difficiles en perspective.":"Sin prima, y con conversaciones difíciles a la vista.",
 "Bilan {a}":"Balance {a}",
 "Vous terminez la saison #{r} mondial avec {p} points. {w} victoires, {l} défaites, {t} titre(s). {m} de gains en tournoi.":"Terminas la temporada como n.º {r} del mundo con {p} puntos. {w} victorias, {l} derrotas, {t} título(s). {m} en premios.",
+"VOTRE NOM":"TU NOMBRE",
+"Prénom Nom — vide : le jeu en tire un":"Nombre Apellido — vacío: el juego elige uno",
+"Changer":"Cambiar",
+"Simulation en accéléré — touchez pour passer":"Simulación acelerada — toca para saltar",
 "APERÇU DE L'IMAGE":"VISTA PREVIA"
 });

@@ -448,9 +448,13 @@ function creation(){
       det:i => `${tDiff[i][0]}<br><b>${tDiff[i][1]}</b>` }
   ];
   fullScreen(`<div class="week-hero"><div class="week-when">${TR('CRÉEZ VOTRE JOUEUR')}</div>
-      <div class="week-why">${TR('Tout est déjà réglé : changez ce que vous voulez, puis lancez.')}</div></div>`
+      <div class="week-why">${TR('Tout est déjà réglé : changez ce que vous voulez, puis lancez.')}</div></div>
+      <div class="sec">${TR('VOTRE NOM')}</div>
+      <input id="crnom" class="champ" type="text" maxlength="24" autocomplete="off"
+             placeholder="${TR('Prénom Nom — vide : le jeu en tire un')}">`
     + GR.map((gr, gi) => `<div class="sec">${gr.t}</div>
-      <div class="cr-g${gr.serre ? ' serre' : ''}" data-g="${gi}">${gr.items.map((it, i) =>
+      ${gr.serre ? `<button type="button" class="cr-pli" id="crpli-${gi}"><span>${gr.lab(d[gr.k])}</span><i>${TR('Changer')} ▾</i></button>` : ''}
+      <div class="cr-g${gr.serre ? ' serre plie' : ''}" data-g="${gi}">${gr.items.map((it, i) =>
         `<button type="button" class="cr-o${d[gr.k] === it ? ' actif' : ''}" data-i="${i}">${gr.lab(it)}</button>`).join('')}</div>
       <div class="cr-d" id="crd-${gi}">${gr.det(d[gr.k])}</div>`).join('')
     + `<div class="cr-bas"><button class="btn btn-primary" id="crgo">🎾 ${TR('CRÉER MON JOUEUR')}</button></div>`, home);
@@ -460,9 +464,17 @@ function creation(){
       d[gr.k] = gr.items[Number(b.dataset.i)];
       zone.querySelectorAll('.cr-o').forEach(o => o.classList.toggle('actif', o === b));
       $('crd-' + zone.dataset.g).innerHTML = gr.det(d[gr.k]);
+      const pli = $('crpli-' + zone.dataset.g);
+      if (pli){ pli.querySelector('span').innerHTML = gr.lab(d[gr.k]); zone.classList.add('plie'); }
     });
+    const pli = $('crpli-' + zone.dataset.g);
+    if (pli) pli.onclick = () => zone.classList.toggle('plie');
   });
-  $('crgo').onclick = launch;
+  $('crgo').onclick = () => {
+    const nom = ($('crnom').value || '').trim().slice(0, 24);
+    G.nomGarde = nom || null;            // repris à la construction du joueur
+    launch();
+  };
 }
 
 function visageSvg(lk, taille){
@@ -500,7 +512,8 @@ function ficheJoueur(){
       <div class="week-when">${TR('VOTRE JOUEUR')}</div>
       <div class="fiche-visage" id="fv">${visageSvg(lk, 116)}</div>
       <button class="btn-mini" id="fvis" type="button">🎲 ${TR('Changer de visage')}</button>
-      <input id="fnom" class="champ" type="text" maxlength="24" value="${esc(me.name)}" aria-label="${TR('Nom du joueur')}">
+      <label class="fiche-lab" for="fnom">✏️ ${TR('Nom du joueur')}</label>
+      <input id="fnom" class="champ" type="text" maxlength="24" value="${esc(me.name)}">
       <div class="week-why">${me.nation.flag} ${esc(me.nation.name)} · ${me.age} ${TR('ans')} · ${esc(me.style.name)}<br>
         ${TR('Talent')} <b class="fiche-talent">${potStars(me.pot)}</b> · #${me.rank} ${TR('mondial')}</div>
       <div class="chips">${forts.map(a => `<span class="chip">${esc(a.name)} ${Math.round(me.attrs[a.k])}</span>`).join('')}</div>
@@ -1952,6 +1965,29 @@ function pointAnime(m, srv, fini){
   minuteries.push(setTimeout(finir, t + 750));
 }
 
+/* Simuler n'est plus un saut : le fil du match défile jeu après jeu, en
+   accéléré, jusqu'à la fin du set, au prochain point décisif ou à la fin du
+   match. Un appui termine d'un coup. */
+function simuleVite(m, finDuSet){
+  const calme = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sets0 = m.sets.length;
+  const fini = () => m.over || m.moment || (finDuSet && m.sets.length > sets0);
+  let tm = null;
+  const clore = () => { clearTimeout(tm); G.simu = false; G.simuPasser = null; renderMatch(); };
+  const dUnCoup = () => { clearTimeout(tm); if (finDuSet) MatchEngine.playSet(m); else MatchEngine.playAll(m); clore(); };
+  if (calme) return dUnCoup();
+  G.simu = true; G.simuPasser = dUnCoup;
+  const pas = () => {
+    if (G.match !== m) { clearTimeout(tm); G.simu = false; return; }
+    MatchEngine.playGame(m);
+    if (fini()) return clore();
+    Son.jouer('frappe');
+    renderMatch();
+    tm = setTimeout(pas, 130);
+  };
+  pas();
+}
+
 function renderMatch(){
   const m = G.match, c = G.c;
   tutoMatch();
@@ -2051,6 +2087,9 @@ function renderMatch(){
       if (G.davisMatch){ G.davisMatch = false; return davisScreen(); }
       drawScreen();
     };
+  } else if (G.simu){
+    ctrl.innerHTML = `<button class="btn btn-ghost" id="gskip">⏩ ${TR('Simulation en accéléré — touchez pour passer')}</button>`;
+    $('gskip').onclick = () => { if (G.simuPasser) G.simuPasser(); };
   } else {
     ctrl.innerHTML = `<div class="ctrl-row">
       <button class="btn btn-primary" id="g1">${G.exMatch ? TR('POINT SUIVANT QUI COMPTE') : TR('JEU SUIVANT')}</button>
@@ -2059,12 +2098,12 @@ function renderMatch(){
       <div class="chips"><span class="chip">Fatigue vous ${Math.round(m.fatigue[0])} · lui ${Math.round(m.fatigue[1])}</span>
       <span class="chip" id="tacnow">Plan : ${TACTICS.find(t=>t.id===m.tac[0]).name}</span></div>`;
     $('g1').onclick = () => {
-      if (G.exMatch) MatchEngine.playAll(m);   // on file au prochain point décisif
-      else MatchEngine.playGame(m);
+      if (G.exMatch) return simuleVite(m, false);   // on file au prochain point décisif
+      MatchEngine.playGame(m);
       renderMatch();
     };
-    $('gs').onclick = () => { MatchEngine.playSet(m); renderMatch(); };
-    $('ga').onclick = () => { MatchEngine.playAll(m); renderMatch(); };
+    $('gs').onclick = () => simuleVite(m, true);
+    $('ga').onclick = () => simuleVite(m, false);
     $('tacnow').style.cursor = 'pointer';
     $('tacnow').onclick = () => {
       const i = TACTICS.findIndex(t => t.id === m.tac[0]);
