@@ -295,7 +295,7 @@ const BANDEAUX = ['#E8433A', '#F5D76E', '#EAF2F7', '#2E7BE6', '#43A65A'];
 function lookAlea(gender){
   const r = n => Math.floor(Math.random() * n);
   const coupes = gender === 'w' ? [2, 3, 4, 0, 2, 3] : [0, 1, 4, 5, 0, 2];
-  return { p:r(PEAUX.length), c:coupes[r(coupes.length)], t:r(CHEVEUX.length),
+  return { p:r(PEAUX.length), c:coupes[r(coupes.length)], t:r(CHEVEUX.length - 1),
            b: Math.random() < 0.4 ? r(BANDEAUX.length) : -1,
            main: Math.random() < 0.12 ? 'G' : 'D', revers: Math.random() < 0.2 ? 1 : 2 };
 }
@@ -311,7 +311,7 @@ function lookPnj(p){
   for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
   const r = n => { h = (Math.imul(h ^ (h >>> 15), 2246822507) + 0x9E3779B9) >>> 0; return h % n; };
   const coupes = (G.c && G.c.me.gender === 'w') ? [2, 3, 4, 0, 2, 3] : [0, 1, 4, 5, 0, 2];
-  return p._look = { p:r(PEAUX.length), c:coupes[r(coupes.length)], t:r(CHEVEUX.length), b: r(10) < 4 ? r(BANDEAUX.length) : -1 };
+  return p._look = { p:r(PEAUX.length), c:coupes[r(coupes.length)], t:r(CHEVEUX.length - 1), b: r(10) < 4 ? r(BANDEAUX.length) : -1 };
 }
 function lookPour(p){ return (G.c && p === G.c.me) ? lookDe(G.c) : lookPnj(p); }
 
