@@ -292,18 +292,22 @@ function exportFile(c){
 }
 
 /* Renvoie la carrière lue, ou une chaîne expliquant le refus. */
+function T_(fr, v){
+  let s = (typeof TR === 'function') ? TR(fr) : fr;
+  if (v) Object.keys(v).forEach(k => { s = s.split('{' + k + '}').join(v[k]); });
+  return s;
+}
 function importText(txt){
   let d;
   try { d = JSON.parse(txt); }
-  catch (e){ return 'Ce fichier n\'est pas une sauvegarde VAMONOS TENNIS.'; }
-  if (!d || d.v == null) return 'Ce fichier n\'est pas une sauvegarde VAMONOS TENNIS.';
-  if (d.v !== VERSION) return 'Cette sauvegarde vient d\'une version différente du jeu (v'
-                            + d.v + ' contre v' + VERSION + ').';
+  catch (e){ return T_('Ce fichier n\'est pas une sauvegarde VAMONOS TENNIS.'); }
+  if (!d || d.v == null) return T_('Ce fichier n\'est pas une sauvegarde VAMONOS TENNIS.');
+  if (d.v !== VERSION) return T_('Cette sauvegarde vient d\'une version différente du jeu (v{a} contre v{b}).', { a: d.v, b: VERSION });
   let c;
-  try { c = hydrate(d); } catch (e){ return 'Sauvegarde illisible : ' + e.message; }
-  if (!c || !c.me) return 'Sauvegarde incomplète.';
+  try { c = hydrate(d); } catch (e){ return T_('Sauvegarde illisible :') + ' ' + e.message; }
+  if (!c || !c.me) return T_('Sauvegarde incomplète.');
   try { localStorage.setItem(KEY, JSON.stringify(d)); dater(); }
-  catch (e){ return 'Impossible d\'écrire dans ce navigateur (espace insuffisant).'; }
+  catch (e){ return T_('Impossible d\'écrire dans ce navigateur (espace insuffisant).'); }
   return c;
 }
 

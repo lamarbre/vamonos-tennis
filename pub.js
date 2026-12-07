@@ -29,7 +29,8 @@ const test = !natif && lire('vamonos_pub_test') === '1';
 const actif = natif || test;
 
 const PLAFOND = 6, ECART = 120e3, PRIX = '5,99 €';
-let sansPub = lire('vamonos_sanspub') === '1';
+// L'application connaît l'achat avant même le chargement de la page (window.__NATIF).
+let sansPub = lire('vamonos_sanspub') === '1' || !!(window.__NATIF && window.__NATIF.sansPub);
 let prix = PRIX, dernier = 0, enCours = false;
 
 /* ───────────── Dialogue avec l'application ───────────── */

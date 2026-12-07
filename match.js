@@ -9,6 +9,12 @@ const MatchEngine = (() => {
 const clamp = (v,a,b) => v<a?a:v>b?b:v;
 const R = () => (typeof Alea !== 'undefined' ? Alea.R() : Math.random());
 const ri = (a,b) => Math.floor(a + R()*(b-a+1));
+/* Traduction, quand un dictionnaire est chargé (page ou worker). En français : identité. */
+const T_ = (fr, v) => {
+  let s = (typeof TR === 'function') ? TR(fr) : fr;
+  if (v) Object.keys(v).forEach(k => { s = s.split('{' + k + '}').join(v[k]); });
+  return s;
+};
 
 /* ───────────── Indices de jeu dérivés des attributs ───────────── */
 function idx(p){
@@ -66,7 +72,7 @@ function create(a, b, opt){
     g_: null
   };
   m.feed.push({ t:'head', txt:`${a.name} — ${b.name}`, sub:`${opt.round||''}${opt.tournament?' · '+opt.tournament:''}` });
-  m.feed.push({ t:'info', txt:`${m.p[m.server].name} au service pour commencer.` });
+  m.feed.push({ t:'info', txt:T_('{x} au service pour commencer.', { x:m.p[m.server].name }) });
   return m;
 }
 
@@ -302,10 +308,11 @@ function resolveMoment(m, optId){
     : { df:'Double faute. Au pire moment possible.',
         rally:'Le pari ne passe pas.',
         ace:'' }[kind] || 'Le pari ne passe pas.';
+  txt = T_(txt);
 
   m.momentLog.push({ kind: mom.kind, choice: opt.label, won: iWin, pct: opt.pct });
   m.feed.push({ t: iWin ? 'moment-win' : 'moment-lose',
-                txt: `${mom.title} — ${opt.label} : ${txt}`,
+                txt: `${T_(mom.title)} — ${T_(opt.label)}${T_(' : ')}${txt}`, kind,
                 score: pointLabel(m) });
 
   // On inscrit le point comme n'importe quel autre.
@@ -331,8 +338,8 @@ function scorePoint(m, res){
     m.momentum = clamp(m.momentum + (w === 0 ? 1 : -1) * (broke ? 0.34 : 0.10), -1, 1);
     const line = {
       t: broke ? 'break' : 'hold', server: g.server, winner: w,
-      txt: broke ? `BREAK — ${m.p[w].name} prend le service de ${m.p[g.server].name}`
-                 : `Jeu ${m.p[w].name}`,
+      txt: broke ? T_('BREAK — {a} prend le service de {b}', { a:m.p[w].name, b:m.p[g.server].name })
+                 : T_('Jeu {x}', { x:m.p[w].name }),
       score: `${m.g[0]}-${m.g[1]}`,
       bp: g.bp, saved: g.saved,
       aces: m.stats[g.server].aces - g.aces[g.server],
@@ -427,7 +434,7 @@ function finish(m, w){
   m.over = true; m.winner = w;
   m.minutes = Math.round(m.minutes);
   m.feed.push({ t:'end', winner:w,
-    txt:`${m.p[w].name} s'impose`,
+    txt:T_('{x} s\'impose', { x:m.p[w].name }),
     score: scoreLine(m, w) });
 }
 

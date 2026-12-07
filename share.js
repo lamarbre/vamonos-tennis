@@ -34,7 +34,7 @@ function resume(c){
     .map(k => { const r = surf[k] || { w:0, l:0 }; const t = r.w + r.l;
                 return { k, t, pct: t ? Math.round(r.w / t * 100) : 0 }; })
     .filter(x => x.t >= 15).sort((a, b) => b.pct - a.pct)[0];
-  const SN = { clay:'terre battue', hard:'dur', grass:'gazon' };
+  const SN = { clay:TR('terre battue'), hard:TR('dur'), grass:TR('gazon') };
   return {
     nom: me.name,
     nation: (me.nation && me.nation.name) || '',
@@ -64,17 +64,18 @@ function resume(c){
 /* ───────────── La phrase d'accroche ───────────── */
 function accroche(r){
   const n = r.nom;
-  if (r.best === 1)        return `${n} a fini n°1 mondial. Il a commencé ${r.annees} ans plus tôt, ${r.de === r.a ? 'la même année' : 'au-delà du 800e rang'}.`;
-  if (r.chelems >= 3)      return `${r.chelems} Grands Chelems pour ${n}. Le circuit s'en remettra.`;
-  if (r.chelems === 1)     return `${n} a gagné un Grand Chelem. Un seul. C'est déjà un de plus que presque tout le monde.`;
-  if (r.or)                return `${n} est champion olympique. Le reste de sa carrière est un détail.`;
-  if (r.best <= 10)        return `${n} a atteint le top 10 mondial et y a survécu ${r.annees} saisons.`;
-  if (r.best <= 50)        return `Meilleur classement de ${n} : #${r.best}. De quoi vivre du tennis, pas d'en faire un film.`;
-  if (r.semBlesse >= 60)   return `${r.semBlesse} semaines à l'infirmerie. ${n} a passé plus de temps chez le kiné que sur le court.`;
-  if (r.titres === 0 && r.gains > 1) return `${n} : ${M(r.gains)} de gains, aucun titre. Le tennis paie aussi les seconds rôles.`;
-  if (r.titres === 1)      return `Un titre en ${r.annees} ans. ${n} le raconte encore.`;
-  if (r.best <= 200)       return `${n} a fini #${r.best} mondial. Personne ne s'en souviendra, sauf lui.`;
-  return `${r.annees} saisons sur le circuit pour ${n}, et un meilleur classement de #${r.best}. Le tennis ne doit rien à personne.`;
+  const v = { n, a:r.annees, b:r.best, c:r.chelems, s:r.semBlesse };
+  if (r.best === 1)        return TX('{n} a fini n°1 mondial. Il a commencé {a} ans plus tôt, {o}.', Object.assign({ o: r.de === r.a ? TR('la même année') : TR('au-delà du 800e rang') }, v));
+  if (r.chelems >= 3)      return TX('{c} Grands Chelems pour {n}. Le circuit s\'en remettra.', v);
+  if (r.chelems === 1)     return TX('{n} a gagné un Grand Chelem. Un seul. C\'est déjà un de plus que presque tout le monde.', v);
+  if (r.or)                return TX('{n} est champion olympique. Le reste de sa carrière est un détail.', v);
+  if (r.best <= 10)        return TX('{n} a atteint le top 10 mondial et y a survécu {a} saisons.', v);
+  if (r.best <= 50)        return TX('Meilleur classement de {n} : #{b}. De quoi vivre du tennis, pas d\'en faire un film.', v);
+  if (r.semBlesse >= 60)   return TX('{s} semaines à l\'infirmerie. {n} a passé plus de temps chez le kiné que sur le court.', v);
+  if (r.titres === 0 && r.gains > 1) return TX('{n} : {m} de gains, aucun titre. Le tennis paie aussi les seconds rôles.', Object.assign({ m:M(r.gains) }, v));
+  if (r.titres === 1)      return TX('Un titre en {a} ans. {n} le raconte encore.', v);
+  if (r.best <= 200)       return TX('{n} a fini #{b} mondial. Personne ne s\'en souviendra, sauf lui.', v);
+  return TX('{a} saisons sur le circuit pour {n}, et un meilleur classement de #{b}. Le tennis ne doit rien à personne.', v);
 }
 
 /* ───────────── Le bloc à copier ───────────── */
@@ -83,18 +84,18 @@ function bloc(c, url){
   const cases = r.rangs.map(x => bandeDe(x).emoji).join('');
   const L = [];
   L.push(`🎾 VAMONOS TENNIS — ${r.nom}${r.code ? ' · ' + r.code : ''}`);
-  L.push(`${r.de} → ${r.a} · meilleur classement #${r.best}`);
+  L.push(`${r.de} → ${r.a} · ${TR('meilleur classement')} #${r.best}`);
   L.push('');
   if (cases) L.push(cases);
   L.push('');
   const st = [];
-  if (r.chelems) st.push(`🏆 ${r.chelems} Grand${r.chelems > 1 ? 's' : ''} Chelem${r.chelems > 1 ? 's' : ''}`);
-  if (r.or)      st.push(`🥇 champion olympique`);
-  if (r.davis)   st.push(`🇺🇳 ${r.davis} Coupe${r.davis > 1 ? 's' : ''} Davis`);
-  st.push(`🎯 ${r.titres} titre${r.titres > 1 ? 's' : ''}`);
+  if (r.chelems) st.push(`🏆 ${r.chelems} ${r.chelems > 1 ? TR('Grands Chelems') : TR('Grand Chelem')}`);
+  if (r.or)      st.push(`🥇 ${TR('champion olympique')}`);
+  if (r.davis)   st.push(`🇺🇳 ${r.davis} ${r.davis > 1 ? TR('Coupes Davis') : TR('Coupe Davis')}`);
+  st.push(`🎯 ${r.titres} ${r.titres > 1 ? TR('titres') : TR('titre')}`);
   st.push(`📊 ${r.v}–${r.d}`);
   if (r.surface) st.push(`🎾 ${r.surface} ${r.surfacePct} %`);
-  if (r.semBlesse) st.push(`🩹 ${r.semBlesse} sem. blessé`);
+  if (r.semBlesse) st.push(`🩹 ${r.semBlesse} ${TR('sem. blessé')}`);
   st.push(`💰 ${M(r.gains)}`);
   L.push(st.join('\n'));
   L.push('');
@@ -131,10 +132,10 @@ function carte(c){
   T('VAMONOS', 72, 108, 30, '#4AC878', 800);
   T('TENNIS', 218, 108, 30, 'rgba(255,255,255,.45)', 700);
   T(r.nom, 72, 196, 66, '#FFFFFF', 700);
-  T(`${r.nation}${r.nation ? ' · ' : ''}${r.de} → ${r.a} · ${r.annees} saison${r.annees > 1 ? 's' : ''}`,
+  T(`${r.nation}${r.nation ? ' · ' : ''}${r.de} → ${r.a} · ${r.annees} ${r.annees > 1 ? TR('saisons') : TR('saison')}`,
     72, 246, 30, 'rgba(255,255,255,.55)');
 
-  T('MEILLEUR CLASSEMENT', 72, 336, 26, 'rgba(255,255,255,.45)', 600);
+  T(TR('MEILLEUR CLASSEMENT'), 72, 336, 26, 'rgba(255,255,255,.45)', 600);
   T('#' + r.best, 72, 430, 108, teinte, 700);
 
   /* Le classement, saison par saison. L'échelle s'ajuste à la carrière du joueur :
@@ -154,19 +155,19 @@ function carte(c){
       x.fillRect(bx + i * pas, by + bh - h, larg, h);
     });
     x.globalAlpha = 1;
-    T(`une saison par barre · de #${Math.max(...r.rangs)} à #${Math.min(...r.rangs)}`,
+    T(TX('une saison par barre · de #{a} à #{b}', { a:Math.max(...r.rangs), b:Math.min(...r.rangs) }),
       bx, by + bh + 38, 24, 'rgba(255,255,255,.38)');
   }
 
   /* Les chiffres qui comptent */
   const cases = [];
-  if (r.chelems) cases.push(['GRANDS CHELEMS', String(r.chelems)]);
-  if (r.or)      cases.push(['JEUX OLYMPIQUES', 'OR']);
-  cases.push(['TITRES', String(r.titres)]);
-  cases.push(['BILAN', `${r.v}–${r.d}`]);
+  if (r.chelems) cases.push([TR('GRANDS CHELEMS'), String(r.chelems)]);
+  if (r.or)      cases.push([TR('JEUX OLYMPIQUES'), TR('OR')]);
+  cases.push([TR('TITRES'), String(r.titres)]);
+  cases.push([TR('BILAN'), `${r.v}–${r.d}`]);
   if (r.surface) cases.push([r.surface.toUpperCase(), r.surfacePct + ' %']);
-  cases.push(['GAINS', M(r.gains)]);
-  if (r.semBlesse) cases.push(['SEM. BLESSÉ', String(r.semBlesse)]);
+  cases.push([TR('GAINS'), M(r.gains)]);
+  if (r.semBlesse) cases.push([TR('SEM. BLESSÉ'), String(r.semBlesse)]);
 
   const cy = 800, cols = 3, cw = (W - 144) / cols;
   cases.slice(0, 6).forEach((cc, i) => {

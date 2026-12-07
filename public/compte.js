@@ -67,6 +67,7 @@ function boutonGoogle(el, fini, rate){
   return charger().then(c => {
     if (!c.google) return false;
     if (natif()){
+      if ((window.__NATIF || {}).google === false) return false;
       el.innerHTML = '<button type="button" class="cp-apple cp-g">' + LOGO_G + '<span>' + (window.TR ? TR('Continuer avec Google') : 'Continuer avec Google') + '</span></button>';
       el.firstChild.onclick = () => parAppli('google', fini, rate);
       return true;
@@ -85,7 +86,7 @@ function boutonApple(el, fini, rate){
     if (!c.apple) return false;
     if (natif()){
       // « Se connecter avec Apple » n'existe en natif que sur iPhone.
-      if ((window.__NATIF || {}).plateforme !== 'ios') return false;
+      if ((window.__NATIF || {}).plateforme !== 'ios' || (window.__NATIF || {}).apple === false) return false;
       el.onclick = () => parAppli('apple', fini, rate);
       return true;
     }

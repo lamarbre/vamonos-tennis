@@ -203,6 +203,17 @@ function olympicHost(y){ return OLYMPIC_HOSTS[((y - OLYMPIC_START) / OLYMPIC_EVE
 function olympicSurface(y){ return ['hard','clay','hard','grass'][((y - OLYMPIC_START) / OLYMPIC_EVERY) % 4]; }
 
 
+/* Nom d'un tournoi dans la langue du joueur. Les noms enregistrés restent en
+   français — identifiants, palmarès et Grand Chelem en carrière en dépendent :
+   on ne traduit qu'à l'affichage. En français, ou sans dictionnaire : identité. */
+function nomTournoi(nom){
+  if (typeof TR !== 'function' || typeof nom !== 'string') return nom;
+  const jo = 'Jeux Olympiques — ';
+  if (nom.indexOf(jo) === 0) return TR('Jeux Olympiques') + ' — ' + nomTournoi(nom.slice(jo.length));
+  const m = nom.match(/^(.*) (II|III|IV|V|VI|VII|VIII|IX|X)$/);
+  return m ? TR(m[1]) + ' ' + m[2] : TR(nom);
+}
+
 /* Villes utilisées pour générer le circuit secondaire. */
 const CITY_POOL = {
   clay: ['Barletta','Todi','Perugia','Séville','Oeiras','Cordenons','Trieste','Vicence','Girone',

@@ -10,6 +10,12 @@ const clamp = (v,a,b) => v<a?a:v>b?b:v;
 const R = () => (typeof Alea !== 'undefined' ? Alea.R() : Math.random());
 const ri = (a,b) => Math.floor(a + R()*(b-a+1));
 const rand = (a,b) => a + R()*(b-a);
+/* Traduction, quand un dictionnaire est chargé (page ou worker). En français : identité. */
+const T_ = (fr, v) => {
+  let s = (typeof TR === 'function') ? TR(fr) : fr;
+  if (v) Object.keys(v).forEach(k => { s = s.split('{' + k + '}').join(v[k]); });
+  return s;
+};
 const pick = a => a[Math.floor(R()*a.length)];
 const W = BAL.weeksPerYear;
 
@@ -427,15 +433,15 @@ function retirementLine(p){
   const t = p.titles;
   const atp = t.m1000 + t.atp500 + t.atp250 + t.finals;
   let pal;
-  if (t.slam >= 2)      pal = `${t.slam} titres du Grand Chelem`;
-  else if (t.slam === 1)pal = `un titre du Grand Chelem`;
-  else if (atp >= 2)    pal = `${atp} titres sur le circuit principal`;
-  else if (atp === 1)   pal = `un titre sur le circuit principal`;
-  else if (t.ch + t.itf >= 1) pal = `une carrière passée dans l'ombre du circuit secondaire`;
-  else                  pal = `une carrière sans trophée`;
-  const verbe = t.slam >= 3 ? 'met un terme à une immense carrière'
-              : t.slam >= 1 ? 'raccroche' : 'prend sa retraite';
-  return `${p.name} (${p.nation.name}) ${verbe} à ${p.age} ans : ${pal}.`;
+  if (t.slam >= 2)      pal = T_('{n} titres du Grand Chelem', { n: t.slam });
+  else if (t.slam === 1)pal = T_('un titre du Grand Chelem');
+  else if (atp >= 2)    pal = T_('{n} titres sur le circuit principal', { n: atp });
+  else if (atp === 1)   pal = T_('un titre sur le circuit principal');
+  else if (t.ch + t.itf >= 1) pal = T_('une carrière passée dans l\'ombre du circuit secondaire');
+  else                  pal = T_('une carrière sans trophée');
+  const verbe = t.slam >= 3 ? T_('met un terme à une immense carrière')
+              : t.slam >= 1 ? T_('raccroche') : T_('prend sa retraite');
+  return T_('{x} ({p}) {v} à {a} ans : {pal}.', { x: p.name, p: T_(p.nation.name), v: verbe, a: p.age, pal });
 }
 
 function yearTick(w){
@@ -608,23 +614,23 @@ function weekNews(w, results, prevNo1){
     if (!r.t || !r.champ || !r.t.major) return;
     const tier = TIERS[r.t.tier];
     const nm = r.champ.name || r.champ;
-    if (r.t.tier === 'davis') pushNews(w, `${nm} remporte la Coupe Davis.`, 'big');
-    else if (tier.prio >= 8) pushNews(w, `${nm} remporte ${r.t.name} (${tier.name}).`, 'big');
-    else if (tier.prio >= 5) pushNews(w, `${nm} s'impose à ${r.t.name}.`, 'info');
+    if (r.t.tier === 'davis') pushNews(w, T_('{x} remporte la Coupe Davis.', { x: T_(nm) }), 'big');
+    else if (tier.prio >= 8) pushNews(w, T_('{x} remporte {t} ({c}).', { x: nm, t: nomTournoi(r.t.name), c: T_(tier.name) }), 'big');
+    else if (tier.prio >= 5) pushNews(w, T_('{x} s\'impose à {t}.', { x: nm, t: nomTournoi(r.t.name) }), 'info');
   });
 
   const no1 = w.ranking[0];
   if (no1 && prevNo1 && no1.id !== prevNo1.id)
-    pushNews(w, `${no1.name} (${no1.nation.name}) devient numéro un mondial.`, 'big');
+    pushNews(w, T_('{x} ({p}) devient numéro un mondial.', { x: no1.name, p: T_(no1.nation.name) }), 'big');
 
   // Une percée : un jeune qui entre dans le top 100 cette semaine.
   const jump = w.ranking.slice(0, 100).find(p =>
     !p.isHuman && p.age <= 21 && p.prevRank > 100 && p.rank <= 100);
-  if (jump) pushNews(w, `${jump.name}, ${jump.age} ans, entre dans le top 100.`, 'good');
+  if (jump) pushNews(w, T_('{x}, {a} ans, entre dans le top 100.', { x: jump.name, a: jump.age }), 'good');
 
   // Une retraite marquante, en fin de saison.
   if (w.week === W && typeof WORLD_NEWS !== 'undefined' && R() < 0.5)
-    pushNews(w, pick(WORLD_NEWS), 'info');
+    pushNews(w, T_(pick(WORLD_NEWS)), 'info');
 }
 
 function advance(w){

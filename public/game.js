@@ -133,7 +133,7 @@ function home(){
       ${sv.age} ${TR('ans')} · #${sv.rank} ${TR('mondial')} · ${TR('semaine')} ${sv.week} · ${sv.year}</span>`;
     bc.onclick = () => {
       const c = Save.read();
-      if (!c){ alert('Sauvegarde illisible.'); Save.clear(); return home(); }
+      if (!c){ alert(TR('Sauvegarde illisible.')); Save.clear(); return home(); }
       G.c = c; G.tab = 'week'; G.back = [];
       Serie.marquer();
       // Un plan de saison ne vaut que pour son année : reprendre une sauvegarde faite
@@ -147,7 +147,7 @@ function home(){
     };
   } else bc.classList.add('hidden');
   document.querySelector('.home-meta').textContent =
-    `${badges.length}/${BADGES.length} badges · ${pan.length} ${pan.length>1?TR('carrières au palmarès'):TR('carrière au palmarès')}`;
+    `${badges.length}/${BADGES.length} ${TR('badges')} · ${pan.length} ${pan.length>1?TR('carrières au palmarès'):TR('carrière au palmarès')}`;
   compteAccueil();
   const zp = $('home-pub');
   if (zp){
@@ -180,12 +180,11 @@ function home(){
   const zone = $('home-io');
   if (zone){
     zone.innerHTML = Save.storageOk()
-      ? `<button class="btn btn-ghost" id="btn-import">📂 REPRENDRE DEPUIS UN FICHIER</button>`
+      ? `<button class="btn btn-ghost" id="btn-import">📂 ${TR('REPRENDRE DEPUIS UN FICHIER')}</button>`
       : `<div class="panel" style="border-left:3px solid var(--bad)">
-           <div class="r-t">⚠️ Ce navigateur ne peut pas enregistrer votre partie</div>
-           <div class="r-s">Navigation privée, stockage désactivé, ou page ouverte depuis un
-             fichier local. Vous pouvez jouer, mais rien ne sera conservé en fermant l'onglet.</div></div>
-         <button class="btn btn-ghost" id="btn-import">📂 REPRENDRE DEPUIS UN FICHIER</button>`;
+           <div class="r-t">⚠️ ${TR('Ce navigateur ne peut pas enregistrer votre partie')}</div>
+           <div class="r-s">${TR('Navigation privée, stockage désactivé, ou page ouverte depuis un fichier local. Vous pouvez jouer, mais rien ne sera conservé en fermant l\'onglet.')}</div></div>
+         <button class="btn btn-ghost" id="btn-import">📂 ${TR('REPRENDRE DEPUIS UN FICHIER')}</button>`;
     $('btn-import').onclick = () => {
       const inp = document.createElement('input');
       inp.type = 'file'; inp.accept = '.mpsave,application/json,.json';
@@ -431,8 +430,8 @@ function creation(){
   G.back = [];
   if (window.Stats) Stats.voir('creation:unique');
   const fxVie = l => Object.entries(l.fx).map(([k, v]) => {
-      const nm = { disc:'Discipline', form:'Fraîcheur', body:'Corps', rep:'Notoriété', mor:'Moral' }[k] || k;
-      return `${nm} ${v > 0 ? '+' : ''}${v}`; }).join(' · ') + (l.potBonus ? ` · potentiel ${l.potBonus > 0 ? '+' : ''}${l.potBonus}` : '');
+      const nm = { disc:TR('Discipline'), form:TR('Fraîcheur'), body:TR('Corps'), rep:TR('Notoriété'), mor:TR('Moral') }[k] || k;
+      return `${nm} ${v > 0 ? '+' : ''}${v}`; }).join(' · ') + (l.potBonus ? ` · ${TR('potentiel')} ${l.potBonus > 0 ? '+' : ''}${l.potBonus}` : '');
   const tDiff = [
     [TR('Le circuit tel qu\'il est. Le bon choix pour une première carrière.'), TR('Score normal')],
     [TR('Vos adversaires vous résistent davantage. Le top 10 se mérite.'), TR('Score ×1,3 au classement des vrais joueurs')],
@@ -612,8 +611,8 @@ function exRapideIntro(){
       <div class="week-what">${esc(me.name)} ${me.nation.flag}</div>
       <div class="week-why">${me.age} ${TR('ans')} · ${esc(me.style.name)} · ${esc(me.origin ? me.origin.name : '')}<br>
         ${TR('Talent')} ${potStars(me.pot)} · #${me.rank} ${TR('mondial')}</div>
-      <div class="chips"><span class="chip">${TR('Plan')} : ${esc(SEASON_PLANS[0].name)}</span>
-        <span class="chip">${TR('Travail')} : ${esc((TRAIN_AXES.find(a => a.id === 'faible') || TRAIN_AXES[0]).name)}</span></div></div>
+      <div class="chips"><span class="chip">${TR('Plan')}${TR(' : ')}${esc(SEASON_PLANS[0].name)}</span>
+        <span class="chip">${TR('Travail')}${TR(' : ')}${esc((TRAIN_AXES.find(a => a.id === 'faible') || TRAIN_AXES[0]).name)}</span></div></div>
     <div class="panel"><div class="r-s">${TR('Le circuit va dérouler votre première saison. Vous reprendrez la main sur les matchs qui comptent — et vous pourrez tout régler ensuite, du plan à l\'équipe.')}</div></div>
     <button class="btn btn-primary" id="rgo">🎾 ${TR('C\'EST PARTI')}</button>
     <button class="btn btn-ghost" id="rplan">${TR('Je préfère choisir mon plan')}</button>`);
@@ -657,12 +656,12 @@ function modeSwitchBtn(){
 function wireModeSwitch(){
   const a = $('tofull'), b = $('toexp');
   if (a) a.onclick = () => {
-    if (confirm('Passer en carrière complète ?\n\nVous reprendrez la main sur chaque semaine et chaque match. '
-      + 'Votre classement, votre équipe et votre saison en cours sont conservés.')) switchMode('full');
+    if (confirm(TR('Passer en carrière complète ?\n\nVous reprendrez la main sur chaque semaine et chaque match.') + ' '
+      + TR('Votre classement, votre équipe et votre saison en cours sont conservés.'))) switchMode('full');
   };
   if (b) b.onclick = () => {
-    if (confirm('Passer en carrière express ?\n\nVous fixerez un plan pour l\'année et ne reprendrez la main '
-      + 'que sur les matchs décisifs. Votre classement, votre équipe et votre saison en cours sont conservés.')) switchMode('express');
+    if (confirm(TR('Passer en carrière express ?\n\nVous fixerez un plan pour l\'année et ne reprendrez la main que sur les matchs décisifs.') + ' '
+      + TR('Votre classement, votre équipe et votre saison en cours sont conservés.'))) switchMode('express');
   };
 }
 
@@ -670,7 +669,7 @@ function wireModeSwitch(){
 function topbar(){
   const c = G.c, me = c.me, w = c.world;
   $('tb-name').innerHTML = `<span class="tb-vis">${visageSvg(lookDe(c), 26)}</span>` + esc(me.name) + ' ' + me.nation.flag;
-  $('tb-sub').textContent = `${me.age} ans · ${me.style.short} · sem. ${w.week}/${World.W} ${w.year}`;
+  $('tb-sub').textContent = `${me.age} ${TR('ans')} · ${me.style.short} · ${TR('sem.')} ${w.week}/${World.W} ${w.year}`;
   $('tb-rank').textContent = '#' + me.rank;
   const mo = $('tb-money');
   mo.textContent = M$(c.money);
@@ -791,11 +790,11 @@ function tabWeek(){
     setSurface('');
     body(`<div class="week-hero">
       <div class="week-when">${TR('SEMAINE')} ${w.week} · ${w.year}</div>
-      <div class="week-what">🩹 ${c.me.injury ? c.me.injury.name : 'Blessé'}</div>
-      <div class="week-why">${c.me.injury ? c.me.injury.label : 'Indisponible'} —
-        encore <b>${wk.weeks} semaine${wk.weeks>1?'s':''}</b> avant le retour à la compétition.</div>
-      <div class="chips"><span class="chip bad">Aucun tournoi possible</span>
-        ${def ? `<span class="chip warn">${def} pts perdus cette semaine</span>` : ''}</div>
+      <div class="week-what">🩹 ${c.me.injury ? c.me.injury.name : TR('Blessé')}</div>
+      <div class="week-why">${c.me.injury ? c.me.injury.label : TR('Indisponible')} —
+        ${TR('encore')} <b>${wk.weeks} ${wk.weeks>1?TR('semaines'):TR('semaine')}</b> ${TR('avant le retour à la compétition.')}</div>
+      <div class="chips"><span class="chip bad">${TR('Aucun tournoi possible')}</span>
+        ${def ? `<span class="chip warn">${def} ${TR('pts perdus cette semaine')}</span>` : ''}</div>
     </div>
     <button class="btn btn-primary" id="go">${TR('PASSER LA SEMAINE EN RÉÉDUCATION')}</button>
     <button class="btn btn-ghost" id="ff">⏩ ${TR('PASSER PLUSIEURS SEMAINES')}</button>
@@ -811,16 +810,16 @@ function tabWeek(){
     setSurface(t.surf);
     body(`<div class="week-hero surf-${t.surf}">
       <div class="hero-court">${courtSvg(t.surf, { h:52 })}</div>
-      <div class="week-when">SEMAINE ${w.week} · ${w.year}</div>
-      <div class="week-what">${t.name}</div>
-      <div class="week-why">${tier.name} · tableau de ${t.draw}${
-        (t.span||1) > 1 ? ` · ${t.span} semaines` : ''} · dotation ${M$(tier.prize[tier.prize.length-1])} au vainqueur</div>
+      <div class="week-when">${TR('SEMAINE')} ${w.week} · ${w.year}</div>
+      <div class="week-what">${nomTournoi(t.name)}</div>
+      <div class="week-why">${tier.name} · ${TR('tableau de')} ${t.draw}${
+        (t.span||1) > 1 ? ` · ${t.span} ${TR('semaines')}` : ''} · ${TR('dotation')} ${M$(tier.prize[tier.prize.length-1])} ${TR('au vainqueur')}</div>
       <div class="chips">
         <span class="chip ${t.surf}">${SURFACES[t.surf].icon} ${SURFACES[t.surf].name}</span>
-        <span class="chip">${tier.pts[tier.pts.length-1]} pts au vainqueur</span>
-        <span class="chip ${wk.status==='direct'?'good':'warn'}">${wk.status==='direct'?'Entrée directe':'Qualifications'}</span>
-        ${def ? `<span class="chip warn">${def} pts à défendre</span>` : ''}
-        ${c.fitness < 45 ? `<span class="chip bad">Fraîcheur ${Math.round(c.fitness)} %</span>` : ''}
+        <span class="chip">${tier.pts[tier.pts.length-1]} ${TR('pts au vainqueur')}</span>
+        <span class="chip ${wk.status==='direct'?'good':'warn'}">${wk.status==='direct'?TR('Entrée directe'):TR('Qualifications')}</span>
+        ${def ? `<span class="chip warn">${def} ${TR('pts à défendre')}</span>` : ''}
+        ${c.fitness < 45 ? `<span class="chip bad">${TR('Fraîcheur')} ${Math.round(c.fitness)} %</span>` : ''}
       </div></div>
       <button class="btn btn-primary" id="go">${TR('DISPUTER LE TOURNOI')}</button>
       <button class="btn btn-ghost" id="skip">${TR('Renoncer et travailler cette semaine')}</button>
@@ -835,20 +834,19 @@ function tabWeek(){
   const best = Career.bestFit(c, w.week);
   setSurface('');
   body(`<div class="week-hero">
-    <div class="week-when">SEMAINE ${w.week} · ${w.year}</div>
-    <div class="week-what">Semaine libre</div>
-    <div class="week-why">Aucun tournoi au programme. C'est le moment de travailler, de récupérer,
-      ou de gagner un peu d'argent.</div>
+    <div class="week-when">${TR('SEMAINE')} ${w.week} · ${w.year}</div>
+    <div class="week-what">${TR('Semaine libre')}</div>
+    <div class="week-why">${TR('Aucun tournoi au programme. C\'est le moment de travailler, de récupérer, ou de gagner un peu d\'argent.')}</div>
     <div class="chips">
-      ${def ? `<span class="chip warn">${def} pts à défendre — non défendus</span>` : ''}
-      <span class="chip">Fraîcheur ${Math.round(c.fitness)} %</span>
-      <span class="chip ${c.money<0?'bad':''}">Trésorerie ${M$(c.money)}</span>
+      ${def ? `<span class="chip warn">${def} ${TR('pts à défendre — non défendus')}</span>` : ''}
+      <span class="chip">${TR('Fraîcheur')} ${Math.round(c.fitness)} %</span>
+      <span class="chip ${c.money<0?'bad':''}">${TR('Trésorerie')} ${M$(c.money)}</span>
     </div></div>
-    ${best ? `<button class="btn btn-accent" id="ins">S'INSCRIRE À ${esc(best.t.name.toUpperCase())}</button>` : ''}
+    ${best ? `<button class="btn btn-accent" id="ins">${TR('S\'INSCRIRE À')} ${esc(nomTournoi(best.t.name).toUpperCase())}</button>` : ''}
     <button class="btn btn-primary" id="work">${TR('CHOISIR LE TRAVAIL DE LA SEMAINE')}</button>
-    <button class="btn btn-ghost" id="ff">⏩ AVANCE RAPIDE</button>
+    <button class="btn btn-ghost" id="ff">⏩ ${TR('AVANCE RAPIDE')}</button>
     ${objectiveHtml()}${feedHtml(5)}
-    <div class="sec">BOÎTE DE RÉCEPTION</div>${inboxHtml(3)}`);
+    <div class="sec">${TR('BOÎTE DE RÉCEPTION')}</div>${inboxHtml(3)}`);
   if (best) $('ins').onclick = () => { Career.enter(c, w.week, best.t.id); setTab('week'); };
   $('work').onclick = () => setTab('train');
   $('ff').onclick = ffScreen;
@@ -871,20 +869,20 @@ function exPlan(){
       <div class="week-when">${TR('SAISON')} ${c.world.year} · ${c.me.age} ${TR('ANS')}</div>
       <div class="week-what">${TR('Votre plan pour l\'année')}</div>
       <div class="week-why">${TR('Vous fixez une ligne, le circuit s\'occupe du reste.')}</div>
-      <div class="chips"><span class="chip">#${c.me.rank} mondial</span>
-        <span class="chip">Fraîcheur ${Math.round(c.fitness)} %</span>
-        <span class="chip">Corps ${Math.round(Career.bodyAvg(c))} %</span>
+      <div class="chips"><span class="chip">#${c.me.rank} ${TR('mondial')}</span>
+        <span class="chip">${TR('Fraîcheur')} ${Math.round(c.fitness)} %</span>
+        <span class="chip">${TR('Corps')} ${Math.round(Career.bodyAvg(c))} %</span>
         <span class="chip ${c.money<0?'bad':''}">${M$(c.money)}</span></div></div>
     ${ob ? `<div class="panel" style="border-left:3px solid var(--warn)">
       <div class="r-t">🎯 ${esc(ob.label)}</div>
-      <div class="r-s">Prime de ${M$(ob.reward)} si vous y arrivez.</div></div>` : ''}
+      <div class="r-s">${TX('Prime de {m} si vous y arrivez.', { m:M$(ob.reward) })}</div></div>` : ''}
     <div class="sec">${TR('OÙ JOUER CETTE ANNÉE')}</div><div id="explans"></div>
     <div class="sec">${TR('QUOI TRAVAILLER')}</div><div id="extr"></div>
-    <div class="sec">VOTRE ÉQUIPE</div>
+    <div class="sec">${TR('VOTRE ÉQUIPE')}</div>
     <div class="panel"><div class="r-s">${STAFF_ROLES.map(r => {
         const s = Career.staffOf(c, r.k);
         return `${r.icon} ${esc(s.name)}`;
-      }).join(' · ')}<br><span style="color:var(--txt3)">Charges ${M$(Career.weeklyCost(c))} par semaine.</span></div></div>
+      }).join(' · ')}<br><span style="color:var(--txt3)">${TX('Charges {m} par semaine.', { m:M$(Career.weeklyCost(c)) })}</span></div></div>
     <button class="btn btn-ghost" id="exteam">🧢 ${TR('CHANGER MON ÉQUIPE')}</button>
     <button class="btn btn-primary" id="exgo">${TR('LANCER LA SAISON')}</button>
     ${modeSwitchBtn()}
@@ -924,22 +922,20 @@ function exPlan(){
 function exTeam(){
   const c = G.c;
   fullScreen(`<div class="week-hero">
-      <div class="week-when">VOTRE ÉQUIPE · ${c.world.year}</div>
-      <div class="week-what">Qui travaille avec vous</div>
-      <div class="week-why">Un entraîneur fait progresser votre jeu semaine après semaine.
-        Un préparateur physique vous évite les blessures, un kiné vous remet debout plus vite.
-        Tout cela se paie chaque semaine, jouée ou non.</div>
-      <div class="chips"><span class="chip ${c.money<0?'bad':''}">${M$(c.money)} en caisse</span>
-        <span class="chip">Charges ${M$(Career.weeklyCost(c))}/sem.</span>
-        <span class="chip">#${c.me.rank} mondial</span></div>
-      <div class="week-why" style="margin-top:8px">Talent brut <b>${c.me.pot}</b> ·
-        plafond atteignable avec cette équipe <b style="color:var(--gold)">${Career.effPot(c)}</b>
-        <span style="color:var(--txt3)">— il faut 80 pour le top 100, 91 pour le top 10.</span></div></div>
+      <div class="week-when">${TR('VOTRE ÉQUIPE')} · ${c.world.year}</div>
+      <div class="week-what">${TR('Qui travaille avec vous')}</div>
+      <div class="week-why">${TR('Un entraîneur fait progresser votre jeu semaine après semaine. Un préparateur physique vous évite les blessures, un kiné vous remet debout plus vite. Tout cela se paie chaque semaine, jouée ou non.')}</div>
+      <div class="chips"><span class="chip ${c.money<0?'bad':''}">${M$(c.money)} ${TR('en caisse')}</span>
+        <span class="chip">${TR('Charges')} ${M$(Career.weeklyCost(c))}${TR('/sem.')}</span>
+        <span class="chip">#${c.me.rank} ${TR('mondial')}</span></div>
+      <div class="week-why" style="margin-top:8px">${TR('Talent brut')} <b>${c.me.pot}</b> ·
+        ${TR('plafond atteignable avec cette équipe')} <b style="color:var(--gold)">${Career.effPot(c)}</b>
+        <span style="color:var(--txt3)">${TR('— il faut 80 pour le top 100, 91 pour le top 10.')}</span></div></div>
     ${staffPackHtml(c)}
-    ${G.ui.staffDetail ? `<div class="sec">POSTE PAR POSTE</div>${staffPickHtml(c)}` : ''}
+    ${G.ui.staffDetail ? `<div class="sec">${TR('POSTE PAR POSTE')}</div>${staffPickHtml(c)}` : ''}
     <button class="btn btn-ghost" id="exteam-det">${G.ui.staffDetail
-      ? '▲ Masquer le détail' : '⚙️ Ajuster poste par poste'}</button>
-    <button class="btn btn-primary" id="exteam-ok">REVENIR AU PLAN DE SAISON</button>`);
+      ? TR('▲ Masquer le détail') : TR('⚙️ Ajuster poste par poste')}</button>
+    <button class="btn btn-primary" id="exteam-ok">${TR('REVENIR AU PLAN DE SAISON')}</button>`);
   wireStaffPicks(c, exTeam);
   $('exteam-det').onclick = () => { G.ui.staffDetail = !G.ui.staffDetail; exTeam(); };
   $('exteam-ok').onclick = exPlan;
@@ -959,8 +955,8 @@ function staffPackHtml(c){
       <span class="r-main"><span class="pr-t">${p.icon} ${esc(p.name)}</span>
       <span class="pr-d">${esc(p.desc)}</span>
       <span class="pr-d" style="opacity:.65">${noms.map(esc).join(' · ')}</span></span>
-      <span class="pr-r">${cout > BAL.weeklyBase ? M$(cout)+'/sem.' : 'gratuit'}<br>
-        <b style="color:var(--gold)">plafond ${cap}</b></span></button>`;
+      <span class="pr-r">${cout > BAL.weeklyBase ? M$(cout)+TR('/sem.') : TR('gratuit')}<br>
+        <b style="color:var(--gold)">${TR('plafond')} ${cap}</b></span></button>`;
   }).join('');
 }
 
@@ -1006,15 +1002,15 @@ function exRun(){
 function exCrash(err){
   const c = G.c;
   console.error('[VAMONOS TENNIS] blocage en saison', c && c.world ? c.world.year : '?', err);
-  fullScreen(`<div class="card"><div class="card-cat">⚠️ LA SAISON N'A PAS PU AVANCER</div>
-    <div class="card-txt">Le circuit s'est arrêté en <b>${c.world.year}</b>, semaine ${c.world.week}.
-      Votre carrière est intacte — c'est le déroulé de la saison qui a buté.</div>
+  fullScreen(`<div class="card"><div class="card-cat">⚠️ ${TR('LA SAISON N\'A PAS PU AVANCER')}</div>
+    <div class="card-txt">${TX('Le circuit s\'est arrêté en <b>{a}</b>, semaine {s}.', { a:c.world.year, s:c.world.week })}
+      ${TR('Votre carrière est intacte — c\'est le déroulé de la saison qui a buté.')}</div>
     <div class="p-meta" style="margin-top:10px;font-family:monospace;font-size:11px;
       word-break:break-word;opacity:.75">${esc(String(err && err.message || err))}</div>
     <div class="card-opts">
-      <button class="btn btn-primary" id="ex-retry">RÉESSAYER</button>
-      <button class="btn btn-ghost" id="ex-plan">REVENIR AU PLAN DE SAISON</button>
-      <button class="btn btn-ghost" id="ex-full">PASSER EN CARRIÈRE COMPLÈTE</button>
+      <button class="btn btn-primary" id="ex-retry">${TR('RÉESSAYER')}</button>
+      <button class="btn btn-ghost" id="ex-plan">${TR('REVENIR AU PLAN DE SAISON')}</button>
+      <button class="btn btn-ghost" id="ex-full">${TR('PASSER EN CARRIÈRE COMPLÈTE')}</button>
     </div></div>`);
   $('ex-retry').onclick = exRun;
   $('ex-plan').onclick  = () => { c.express = null; exPlan(); };
@@ -1025,20 +1021,20 @@ function exCrash(err){
 function exKeyMatch(r){
   const c = G.c, st = r.st, opp = r.opp;
   const tier = TIERS[r.t.tier];
-  const round = st.davis ? 'Finale de Coupe Davis' : Career.roundName(st, st.round);
+  const round = st.davis ? TR('Finale de Coupe Davis') : Career.roundName(st, st.round);
   const sc = st.davis ? null : Career.scout(c, opp, r.t.surf);
   setSurface(r.t.surf);
 
   fullScreen(`<div class="mh surf-${r.t.surf}">
       <div class="mh-court">${courtSvg(r.t.surf, { h:58 })}</div>
-      <div class="mh-top">${esc(tier.name.toUpperCase())} · ${esc(r.t.name.toUpperCase())}</div>
+      <div class="mh-top">${esc(tier.name.toUpperCase())} · ${esc(nomTournoi(r.t.name).toUpperCase())}</div>
       <div class="week-what" style="margin-top:4px">${esc(round)}</div>
-      <div class="week-why">Le match de votre saison. Vous n'en jouerez que les points décisifs.</div>
+      <div class="week-why">${TR('Le match de votre saison. Vous n\'en jouerez que les points décisifs.')}</div>
     </div>
     <div class="week-hero">
-      <div class="week-when">FACE À VOUS</div>
+      <div class="week-when">${TR('FACE À VOUS')}</div>
       <div class="week-what">${esc(opp.name)} ${opp.nation.flag}</div>
-      <div class="week-why">#${opp.rank} mondial · ${opp.age} ans · ${opp.style.name}</div>
+      <div class="week-why">#${opp.rank} ${TR('mondial')} · ${opp.age} ${TR('ans')} · ${opp.style.name}</div>
     </div>
     ${sc ? scoutHtml(sc) : ''}
     <div class="sec">${TR('VOTRE PLAN DE JEU')}</div><div id="tacbox"></div>
@@ -1059,7 +1055,7 @@ function exKeyMatch(r){
       surface: r.t.surf,
       // Sur le circuit féminin, tout se joue en deux sets gagnants — Chelems compris.
       bo5: c.me.gender === 'w' ? false : (st.davis ? true : !!tier.bo5),
-      tournament: r.t.name, round,
+      tournament: nomTournoi(r.t.name), round,
       tacticA: G.ui.tactic || 'balanced',
       fatigueA: Math.max(0, 100 - c.fitness), fatigueB: opp.fatigue || 0,
       clutchBonus: Career.clutchAgainst(c, opp)
@@ -1081,14 +1077,14 @@ function exSeasonEnd(r){
   if (!s) return exPlan();
   const prev = c.seasons.length > 1 ? c.seasons[c.seasons.length-2] : null;
   const move = prev ? (s.rank < prev.rank
-      ? `<span style="color:var(--good)">▲ ${prev.rank - s.rank} places</span>`
-      : s.rank > prev.rank ? `<span style="color:var(--bad)">▼ ${s.rank - prev.rank} places</span>`
-      : '— stable') : '';
+      ? `<span style="color:var(--good)">▲ ${prev.rank - s.rank} ${TR('places')}</span>`
+      : s.rank > prev.rank ? `<span style="color:var(--bad)">▼ ${s.rank - prev.rank} ${TR('places')}</span>`
+      : TR('— stable')) : '';
   const forts = log.filter(x => x.good).slice(-8);
 
   let h = `<div class="week-hero">
       <div class="week-when">${TR('SAISON')} ${s.year} · ${s.age} ${TR('ANS')}</div>
-      <div class="week-what">#${s.rank} mondial</div>
+      <div class="week-what">#${s.rank} ${TR('mondial')}</div>
       <div class="week-why">${move}</div>
       ${s.headline?`<div class="week-why" style="font-style:italic;color:var(--gold);margin-top:6px">📰 ${esc(s.headline)}</div>`:''}
       ${(s.awards&&s.awards.length)?`<div class="chips">${s.awards.map(k=>
@@ -1102,12 +1098,12 @@ function exSeasonEnd(r){
     </div>
     ${s.objective?`<div class="panel" style="border-left:3px solid ${s.objective.ok?'var(--good)':'var(--bad)'}">
       <div class="r-t">${s.objective.ok?'✔':'✘'} ${esc(s.objective.label)}</div>
-      <div class="r-s">${s.objective.ok?'Objectif atteint — prime versée':'Objectif manqué'}</div></div>`:''}
+      <div class="r-s">${s.objective.ok?TR('Objectif atteint — prime versée'):TR('Objectif manqué')}</div></div>`:''}
     ${forts.length?`<div class="sec">${TR('LES MOMENTS DE LA SAISON')}</div><div class="panel">${
       forts.map(x => `<div class="draw-line"><span class="dl-r">${x.tier||''}</span>
-        <span><span class="dot ${x.surf}"></span> ${esc(x.name)}</span>
-        <span class="r-v ${x.res==='VAINQUEUR'?'dl-w':''}">${esc(x.res)}</span></div>`).join('')}</div>`:''}
-    ${s.injWeeks?`<div class="panel"><div class="r-s">🩹 ${s.injWeeks} semaines d'indisponibilité cette saison.</div></div>`:''}
+        <span><span class="dot ${x.surf}"></span> ${esc(nomTournoi(x.name))}</span>
+        <span class="r-v ${x.res==='VAINQUEUR'?'dl-w':''}">${esc(TR(x.res))}</span></div>`).join('')}</div>`:''}
+    ${s.injWeeks?`<div class="panel"><div class="r-s">🩹 ${s.injWeeks} ${TR('semaines d\'indisponibilité cette saison.')}</div></div>`:''}
     ${s.rivalNews?`<div class="panel"><div class="r-t" style="font-weight:400">⚔️ ${esc(s.rivalNews)}</div></div>`:''}
     ${feedHtml(3)}`;
 
@@ -1131,34 +1127,34 @@ function exSeasonEnd(r){
   $('exnext').onclick = () => Pub.interstitiel('saison').then(() => (c.me.age > BAL.ageMax || c.flags.wants_retire) ? endCareer() : exPlan());
   $('detail').onclick = () => { G.exReturn = () => exSeasonEnd(r); setTab('prog'); };
   $('exshare').onclick = () => shareScreen(c, () => exSeasonEnd(r));
-  if ($('stop')) $('stop').onclick = () => { if (confirm('Mettre un terme à votre carrière ?')) endCareer(); };
+  if ($('stop')) $('stop').onclick = () => { if (confirm(TR('Mettre un terme à votre carrière ?'))) endCareer(); };
 }
 
 /* ══════════════════ AVANCE RAPIDE ══════════════════ */
 const FF_WEEKS = [
-  { n:1,  label:'1 semaine' },
-  { n:2,  label:'2 semaines' },
-  { n:4,  label:'1 mois' },
-  { n:8,  label:'2 mois' },
-  { n:99, label:'Jusqu\'à la fin de la saison' }
+  { n:1,  label:TR('1 semaine') },
+  { n:2,  label:TR('2 semaines') },
+  { n:4,  label:TR('1 mois') },
+  { n:8,  label:TR('2 mois') },
+  { n:99, label:TR('Jusqu\'à la fin de la saison') }
 ];
 const FF_MODES = [
-  { id:'all',    label:'Tous les tournois',        desc:'On s\'arrête à chaque tournoi pour que vous le jouiez vous-même.' },
-  { id:'big',    label:'Masters 1000 et Chelems',  desc:'Les petits tournois sont simulés, les grands rendez-vous vous attendent.' },
-  { id:'majors', label:'Grands Chelems seulement', desc:'Toute la saison est simulée sauf les quatre semaines qui comptent.' },
-  { id:'none',   label:'Tout simuler',             desc:'Aucun arrêt pour un tournoi. On ne s\'arrête que sur blessure ou événement.' }
+  { id:'all',    label:TR('Tous les tournois'),        desc:TR('On s\'arrête à chaque tournoi pour que vous le jouiez vous-même.') },
+  { id:'big',    label:TR('Masters 1000 et Chelems'),  desc:TR('Les petits tournois sont simulés, les grands rendez-vous vous attendent.') },
+  { id:'majors', label:TR('Grands Chelems seulement'), desc:TR('Toute la saison est simulée sauf les quatre semaines qui comptent.') },
+  { id:'none',   label:TR('Tout simuler'),             desc:TR('Aucun arrêt pour un tournoi. On ne s\'arrête que sur blessure ou événement.') }
 ];
 
 function ffScreen(){
   const c = G.c;
   G.ui.ffMode = G.ui.ffMode || 'big';
   G.ui.ffTrain = G.ui.ffTrain || 'ground';
-  let h = `<button class="btn-back" id="ffback">← Retour</button>
-    <h2 class="pick-title">AVANCE RAPIDE</h2>
-    <p class="pick-sub">Le circuit continue de tourner. Vous reprenez la main quand quelque chose l'exige.</p>
-    <div class="sec">S'ARRÊTER POUR</div><div id="ffmodes"></div>
-    <div class="sec">TRAVAIL DES SEMAINES LIBRES</div><div class="chips" id="fftr"></div>
-    <div class="sec">AVANCER DE</div><div id="ffgo"></div>`;
+  let h = `<button class="btn-back" id="ffback">${TR('← Retour')}</button>
+    <h2 class="pick-title">${TR('AVANCE RAPIDE')}</h2>
+    <p class="pick-sub">${TR('Le circuit continue de tourner. Vous reprenez la main quand quelque chose l\'exige.')}</p>
+    <div class="sec">${TR('S\'ARRÊTER POUR')}</div><div id="ffmodes"></div>
+    <div class="sec">${TR('TRAVAIL DES SEMAINES LIBRES')}</div><div class="chips" id="fftr"></div>
+    <div class="sec">${TR('AVANCER DE')}</div><div id="ffgo"></div>`;
   fullScreen(h);
   $('ffback').onclick = () => setTab('week');
 
@@ -1177,7 +1173,7 @@ function ffScreen(){
   FF_WEEKS.forEach(w => {
     const n = w.n === 99 ? (World.W - c.world.week + 1) : w.n;
     const b = el('button','btn btn-primary', w.label.toUpperCase() +
-      (w.n === 99 ? ` (${n} SEM.)` : ''));
+      (w.n === 99 ? ` (${n} ${TR('SEM.')})` : ''));
     b.onclick = () => runFF(n);
     $('ffgo').appendChild(b);
   });
@@ -1186,8 +1182,8 @@ function ffScreen(){
 function runFF(weeks){
   const c = G.c;
   fullScreen(`<div class="card" style="text-align:center;padding:34px 18px">
-    <div class="week-what">SIMULATION EN COURS</div>
-    <p class="week-why" style="margin-top:8px">Le circuit joue ses ${weeks} semaines…</p></div>`);
+    <div class="week-what">${TR('SIMULATION EN COURS')}</div>
+    <p class="week-why" style="margin-top:8px">${TX('Le circuit joue ses {n} semaines…', { n:weeks })}</p></div>`);
   setTimeout(() => {
     const r = Career.fastForward(c, weeks, {
       stopAt: G.ui.ffMode, training: G.ui.ffTrain, intensity: G.ui.intensity || 'normal'
@@ -1200,31 +1196,31 @@ function runFF(weeks){
 function ffRecap(r){
   const c = G.c;
   const why = {
-    tournament: r.t ? `Vous êtes attendu à <b>${esc(r.t.name)}</b>.` : '',
-    injury: `<b style="color:var(--bad)">Blessure.</b> Le calendrier s'arrête là.`,
-    event: `Quelque chose demande votre attention.`,
-    season: `<b>Fin de saison ${r.season ? r.season.year : ''}.</b>`
-  }[r.stop] || `${r.done} semaine${r.done>1?'s':''} passée${r.done>1?'s':''}.`;
+    tournament: r.t ? TX('Vous êtes attendu à <b>{x}</b>.', { x:esc(nomTournoi(r.t.name)) }) : '',
+    injury: `<b style="color:var(--bad)">${TR('Blessure.')}</b> ${TR('Le calendrier s\'arrête là.')}`,
+    event: TR('Quelque chose demande votre attention.'),
+    season: `<b>${TR('Fin de saison')} ${r.season ? r.season.year : ''}.</b>`
+  }[r.stop] || `${r.done} ${r.done>1?TR('semaines passées'):TR('semaine passée')}.`;
 
   let h = `<div class="week-hero">
-    <div class="week-when">AVANCE RAPIDE · ${r.done} SEMAINE${r.done>1?'S':''}</div>
-    <div class="week-what">Semaine ${c.world.week} · ${c.world.year}</div>
+    <div class="week-when">${TR('AVANCE RAPIDE')} · ${r.done} ${r.done>1?TR('SEMAINES'):TR('SEMAINE')}</div>
+    <div class="week-what">${TR('Semaine')} ${c.world.week} · ${c.world.year}</div>
     <div class="week-why">${why}</div>
-    <div class="chips"><span class="chip">#${c.me.rank} mondial</span>
+    <div class="chips"><span class="chip">#${c.me.rank} ${TR('mondial')}</span>
       <span class="chip">${c.me.points} pts</span>
       <span class="chip ${c.money<0?'bad':''}">${M$(c.money)}</span>
-      <span class="chip">Fraîcheur ${Math.round(c.fitness)} %</span></div></div>`;
+      <span class="chip">${TR('Fraîcheur')} ${Math.round(c.fitness)} %</span></div></div>`;
 
   const jour = r.log.filter(l => l.pts !== undefined || /—/.test(l.txt));
   if (jour.length){
-    h += `<div class="sec">CE QUI S'EST PASSÉ</div><div class="panel">` +
+    h += `<div class="sec">${TR('CE QUI S\'EST PASSÉ')}</div><div class="panel">` +
       jour.slice(-14).map(l => `<div class="row"><span class="r-main">
         <span class="r-t">${esc(l.txt)}</span>
-        <span class="r-s">semaine ${l.week}</span></span>
+        <span class="r-s">${TR('semaine')} ${l.week}</span></span>
         <span class="r-v" style="color:${l.good?'var(--good)':'var(--txt3)'}">${l.pts?('+'+l.pts+' pts'):''}</span></div>`).join('') +
       `</div>`;
   }
-  h += `<button class="btn btn-primary" id="ok">CONTINUER</button>`;
+  h += `<button class="btn btn-primary" id="ok">${TR('CONTINUER')}</button>`;
   fullScreen(h);
   $('ok').onclick = () => {
     if (r.stop === 'event' && r.event) return eventScreen(r.event, () => setTab('week'));
@@ -1239,11 +1235,11 @@ function objectiveHtml(){
   const c = G.c, ob = c.objective;
   if (!ob) return '';
   const ok = Career.objectiveDone(c);
-  return `<div class="sec">OBJECTIF ${ob.year}</div>
+  return `<div class="sec">${TR('OBJECTIF')} ${ob.year}</div>
     <div class="panel" style="border-left:3px solid ${ok?'var(--good)':'var(--warn)'}">
       <div class="row"><span class="r-main">
         <span class="r-t">${esc(ob.label)}</span>
-        <span class="r-s">${ok ? 'Atteint pour l\'instant' : 'Pas encore atteint'} · prime ${M$(ob.reward)}</span></span>
+        <span class="r-s">${ok ? TR('Atteint pour l\'instant') : TR('Pas encore atteint')} · ${TR('prime')} ${M$(ob.reward)}</span></span>
         <span class="r-v" style="color:${ok?'var(--good)':'var(--warn)'}">${ok?'✔':'…'}</span></div></div>`;
 }
 
@@ -1251,33 +1247,33 @@ function objectiveHtml(){
 function feedHtml(n){
   const f = (G.c.world.feed || []).slice(0, n);
   if (!f.length) return '';
-  return `<div class="sec">SUR LE CIRCUIT</div><div class="panel">` +
+  return `<div class="sec">${TR('SUR LE CIRCUIT')}</div><div class="panel">` +
     f.map(x => `<div class="row"><span class="r-main">
       <span class="r-t" style="font-weight:400;color:${
         x.kind==='big'?'var(--gold)':x.kind==='good'?'var(--good)':'var(--txt2)'}">${esc(x.txt)}</span>
-      <span class="r-s">semaine ${x.week} · ${x.year}</span></span></div>`).join('') + `</div>`;
+      <span class="r-s">${TR('semaine')} ${x.week} · ${x.year}</span></span></div>`).join('') + `</div>`;
 }
 
 /* ══════════════════ ONGLET CALENDRIER ══════════════════ */
 function tabCal(){
   const c = G.c, w = c.world;
-  let h = `<div class="sec">LES SIX PROCHAINES SEMAINES</div>`;
+  let h = `<div class="sec">${TR('LES SIX PROCHAINES SEMAINES')}</div>`;
   for (let k = 0; k < 6; k++){
     const week = w.week + k;
     if (week > World.W) break;
     const list = Career.eligibleTournaments(c, week);
     const cur = Career.entryFor(c, week);
     const def = c.me.pts52[week-1] || 0;
-    h += `<div class="sec" style="margin-top:14px">SEMAINE ${week}${def?` · ${def} PTS À DÉFENDRE`:''}</div>`;
-    if (!list.length){ h += `<div class="empty">Aucun tournoi accessible avec votre classement.</div>`; continue; }
+    h += `<div class="sec" style="margin-top:14px">${TR('SEMAINE')} ${week}${def?` · ${def} ${TR('PTS À DÉFENDRE')}`:''}</div>`;
+    if (!list.length){ h += `<div class="empty">${TR('Aucun tournoi accessible avec votre classement.')}</div>`; continue; }
     list.slice(0, 6).forEach(x => {
       const tier = TIERS[x.t.tier], sel = cur === x.t.id;
-      const fitTxt = { ideal:'À votre niveau', ambitieux:'Au-dessus de vous', facile:'Sous votre niveau' }[x.fit];
+      const fitTxt = { ideal:TR('À votre niveau'), ambitieux:TR('Au-dessus de vous'), facile:TR('Sous votre niveau') }[x.fit];
       h += `<button class="pick-row${sel?' sel':''}" data-w="${week}" data-t="${x.t.id}">
-        <span class="r-main"><span class="pr-t">${esc(x.t.name)}
+        <span class="r-main"><span class="pr-t">${esc(nomTournoi(x.t.name))}
           <span class="chip ${x.t.surf}" style="padding:1px 7px;font-size:10px">${SURFACES[x.t.surf].short}</span></span>
         <span class="pr-d">${tier.name} · ${tier.pts[tier.pts.length-1]} pts · ${M$(tier.prize[tier.prize.length-1])}</span></span>
-        <span class="pr-r">${x.status==='direct'?'<b style="color:var(--good)">Direct</b>':'<b style="color:var(--warn)">Qualifs</b>'}<br>${fitTxt}</span>
+        <span class="pr-r">${x.status==='direct'?'<b style="color:var(--good)">' + TR('Direct') + '</b>':'<b style="color:var(--warn)">' + TR('Qualifs') + '</b>'}<br>${fitTxt}</span>
       </button>`;
     });
   }
@@ -1293,28 +1289,28 @@ function tabCal(){
 function tabTrain(){
   const c = G.c;
   if (Career.entryFor(c, c.world.week)){
-    body(`<div class="empty">Vous êtes inscrit à un tournoi cette semaine.<br>
-      Annulez l'inscription depuis l'onglet Semaine pour travailler à la place.</div>`);
+    body(`<div class="empty">${TR('Vous êtes inscrit à un tournoi cette semaine.')}<br>
+      ${TR('Annulez l\'inscription depuis l\'onglet Semaine pour travailler à la place.')}</div>`);
     return;
   }
   const lvlT = Math.round(World.refreshLevel(c.me)), capT = Career.effPot(c);
   const dAge = c.me.age - (c.me.peak || 26);
-  const phase = dAge < -2 ? 'Vos années de construction : chaque bloc paie.'
-    : dAge <= 0 ? 'Approche du pic : les gains ralentissent, la précision compte.'
-    : dAge <= 2 ? 'Au pic. On affine, on n\'empile plus.'
-    : 'Après le pic : l\'entraînement freine le déclin, il ne construit plus.';
-  let h = `<div class="panel"><div class="r-s">Niveau <b>${lvlT}</b> · plafond avec votre équipe
-      <b style="color:var(--gold)">${capT}</b> · ${c.me.age} ans — ${phase}</div></div>
-    <div class="sec">LE TRAVAIL DE LA SEMAINE</div>`;
+  const phase = dAge < -2 ? TR('Vos années de construction : chaque bloc paie.')
+    : dAge <= 0 ? TR('Approche du pic : les gains ralentissent, la précision compte.')
+    : dAge <= 2 ? TR('Au pic. On affine, on n\'empile plus.')
+    : TR('Après le pic : l\'entraînement freine le déclin, il ne construit plus.');
+  let h = `<div class="panel"><div class="r-s">${TR('Niveau')} <b>${lvlT}</b> · ${TR('plafond avec votre équipe')}
+      <b style="color:var(--gold)">${capT}</b> · ${c.me.age} ${TR('ans')} — ${phase}</div></div>
+    <div class="sec">${TR('LE TRAVAIL DE LA SEMAINE')}</div>`;
   TRAININGS.forEach(t => {
-    const load = t.load > 1 ? 'Charge forte' : t.load > 0.5 ? 'Charge moyenne' : t.load > 0 ? 'Charge légère' : 'Récupération';
+    const load = t.load > 1 ? TR('Charge forte') : t.load > 0.5 ? TR('Charge moyenne') : t.load > 0 ? TR('Charge légère') : TR('Récupération');
     h += `<button class="pick-row" data-tr="${t.id}">
       <span class="r-main"><span class="pr-t">${t.icon} ${t.name}</span>
       <span class="pr-d">${t.desc}</span></span>
       <span class="pr-r">${load}${t.attrs.length?'<br>'+t.attrs.map(k=>ATTRS.find(a=>a.k===k).name).join(', '):''}</span>
     </button>`;
   });
-  h += `<div class="sec">INTENSITÉ</div><div class="chips" id="ints"></div>`;
+  h += `<div class="sec">${TR('INTENSITÉ')}</div><div class="chips" id="ints"></div>`;
   body(h);
   const box = $('ints');
   INTENSITIES.forEach(i => {
@@ -1333,41 +1329,41 @@ function tabTrain(){
 function tabTeam(){
   const c = G.c;
   const cost = Career.weeklyCost(c);
-  let h = `<div class="sec">FINANCES</div>
-    <div class="panel"><div class="row"><span class="r-main"><span class="r-t">Trésorerie</span></span>
+  let h = `<div class="sec">${TR('FINANCES')}</div>
+    <div class="panel"><div class="row"><span class="r-main"><span class="r-t">${TR('Trésorerie')}</span></span>
       <span class="r-v" style="color:${c.money<0?'var(--bad)':'var(--good)'}">${M$(c.money)}</span></div>
-      <div class="row"><span class="r-main"><span class="r-t">Charges hebdomadaires</span>
-        <span class="r-s">staff, voyages, hôtels, cordages</span></span><span class="r-v">${M$(cost)}</span></div>
-      <div class="row"><span class="r-main"><span class="r-t">Sur une saison</span></span>
+      <div class="row"><span class="r-main"><span class="r-t">${TR('Charges hebdomadaires')}</span>
+        <span class="r-s">${TR('staff, voyages, hôtels, cordages')}</span></span><span class="r-v">${M$(cost)}</span></div>
+      <div class="row"><span class="r-main"><span class="r-t">${TR('Sur une saison')}</span></span>
         <span class="r-v">${M$(cost*World.W)}</span></div>
-      <div class="row"><span class="r-main"><span class="r-t">Gains en carrière</span></span>
+      <div class="row"><span class="r-main"><span class="r-t">${TR('Gains en carrière')}</span></span>
         <span class="r-v">${M$(c.earned)}</span></div></div>`;
 
   if (c.pendingSponsor){
     const s = c.pendingSponsor;
-    h += `<div class="sec">OFFRE EN ATTENTE</div>
+    h += `<div class="sec">${TR('OFFRE EN ATTENTE')}</div>
       <div class="inbox-item good"><div class="it">${s.icon} ${s.name}</div>
-      <div class="ib">${M$(s.annual)} par an pendant ${s.years} ans.</div>
+      <div class="ib">${TX('{m} par an pendant {n} ans.', { m:M$(s.annual), n:s.years })}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px">
-        <button class="btn btn-primary" id="sp-yes" style="margin:0;font-size:13px;padding:9px">Accepter</button>
-        <button class="btn btn-ghost" id="sp-no" style="margin:0;font-size:13px;padding:9px">Refuser</button>
+        <button class="btn btn-primary" id="sp-yes" style="margin:0;font-size:13px;padding:9px">${TR('Accepter')}</button>
+        <button class="btn btn-ghost" id="sp-no" style="margin:0;font-size:13px;padding:9px">${TR('Refuser')}</button>
       </div></div>`;
   }
   if (c.sponsors.length){
-    h += `<div class="sec">SPONSORS</div><div class="panel">` +
+    h += `<div class="sec">${TR('SPONSORS')}</div><div class="panel">` +
       c.sponsors.map(s => `<div class="row"><span class="r-main"><span class="r-t">${s.icon} ${s.name}</span>
-        <span class="r-s">encore ${s.years} an${s.years>1?'s':''}</span></span>
-        <span class="r-v">${M$(s.annual)}/an</span></div>`).join('') + `</div>`;
+        <span class="r-s">${TR('encore')} ${s.years} ${s.years>1?TR('ans'):TR('an')}</span></span>
+        <span class="r-v">${M$(s.annual)}${TR('/an')}</span></div>`).join('') + `</div>`;
   }
 
-  h += `<div class="sec">VOTRE ÉQUIPE</div>
-    <div class="panel"><div class="r-s">Talent brut <b>${c.me.pot}</b> ·
-      plafond atteignable avec cette équipe <b style="color:var(--gold)">${Career.effPot(c)}</b>
-      <span style="color:var(--txt3)">— il faut 80 pour le top 100, 91 pour le top 10.</span></div></div>
+  h += `<div class="sec">${TR('VOTRE ÉQUIPE')}</div>
+    <div class="panel"><div class="r-s">${TR('Talent brut')} <b>${c.me.pot}</b> ·
+      ${TR('plafond atteignable avec cette équipe')} <b style="color:var(--gold)">${Career.effPot(c)}</b>
+      <span style="color:var(--txt3)">${TR('— il faut 80 pour le top 100, 91 pour le top 10.')}</span></div></div>
     ${staffPackHtml(c)}
-    ${G.ui.staffDetail ? `<div class="sec">POSTE PAR POSTE</div>${staffPickHtml(c)}` : ''}
+    ${G.ui.staffDetail ? `<div class="sec">${TR('POSTE PAR POSTE')}</div>${staffPickHtml(c)}` : ''}
     <button class="btn btn-ghost" id="team-det">${G.ui.staffDetail
-      ? '▲ Masquer le détail' : '⚙️ Ajuster poste par poste'}</button>`;
+      ? TR('▲ Masquer le détail') : TR('⚙️ Ajuster poste par poste')}</button>`;
   body(h);
   wireStaffPicks(c, () => setTab('team'), 'tab-body');
   $('team-det').onclick = () => { G.ui.staffDetail = !G.ui.staffDetail; setTab('team'); };
@@ -1393,7 +1389,7 @@ function staffPickHtml(c){
         ${block?'disabled style="opacity:.45"':''}>
         <span class="r-main"><span class="pr-t">${s.name}</span>
         <span class="pr-d">${esc(s.desc)}</span></span>
-        <span class="pr-r">${s.cost?M$(s.cost)+'/sem.':'gratuit'}<br>${isCur?'<b style="color:var(--gold)">En poste</b>':(block||'Recruter')}</span>
+        <span class="pr-r">${s.cost?M$(s.cost)+TR('/sem.'):TR('gratuit')}<br>${isCur?'<b style="color:var(--gold)">' + TR('En poste') + '</b>':(block||TR('Recruter'))}</span>
       </button>`;
     });
   });
@@ -1409,13 +1405,13 @@ function tabRank(){
     return `<div class="draw-line${isMe?' me':''}">
       <span class="dl-r">#${p.rank}</span>
       <span style="min-width:0"><span class="rg-nom">${p.nation.flag} ${esc(p.name)}${isRival?' <span class="seed">rival</span>':''}</span>
-        <span class="rg-meta">${p.age} ans · ${p.style.short}</span></span>
+        <span class="rg-meta">${p.age} ${TR('ans')} · ${p.style.short}</span></span>
       <span class="r-v">${p.points}</span></div>`;
   };
   const around = w.ranking.slice(Math.max(0, me-4), me+4);
-  body(`<div class="sec">TOP 30 MONDIAL</div><div class="panel">${w.ranking.slice(0,30).map(line).join('')}</div>
-    ${me > 34 ? `<div class="sec">AUTOUR DE VOUS</div><div class="panel">${around.map(line).join('')}</div>` : ''}
-    <div class="sec">VOTRE RIVAL</div>${rivalHtml(c)}`);
+  body(`<div class="sec">${TR('TOP 30 MONDIAL')}</div><div class="panel">${w.ranking.slice(0,30).map(line).join('')}</div>
+    ${me > 34 ? `<div class="sec">${TR('AUTOUR DE VOUS')}</div><div class="panel">${around.map(line).join('')}</div>` : ''}
+    <div class="sec">${TR('VOTRE RIVAL')}</div>${rivalHtml(c)}`);
 }
 
 /* ══════════════════ ONGLET PROGRÈS ══════════════════
@@ -1425,7 +1421,7 @@ function tabRank(){
 function curve(vals, opt){
   opt = opt || {};
   const n = vals.length;
-  if (n < 2) return `<div class="empty">Il faut au moins deux saisons pour tracer une courbe.</div>`;
+  if (n < 2) return `<div class="empty">${TR('Il faut au moins deux saisons pour tracer une courbe.')}</div>`;
   const W = 320, H = opt.h || 90, P = 6;
   const raw = vals.map(v => opt.log ? Math.log(Math.max(1, v)) : v);
   let lo = Math.min(...raw), hi = Math.max(...raw);
@@ -1463,7 +1459,7 @@ function recRow(label, r, col){
 function tabProg(){
   const c = G.c, S = c.seasons;
   if (!S.length){
-    body(`<div class="empty">Vos courbes apparaîtront à la fin de votre première saison.</div>`);
+    body(`<div class="empty">${TR('Vos courbes apparaîtront à la fin de votre première saison.')}</div>`);
     return;
   }
   const first = S[0], last = S[S.length-1];
@@ -1481,30 +1477,30 @@ function tabProg(){
   const tiers = c.recTier || {};
   const ORDER = ['slam','finals','m1000','atp500','atp250','ch125','ch75','itf25','itf15','davis','olympics'];
 
-  let h = `<div class="sec">CLASSEMENT MONDIAL</div>
+  let h = `<div class="sec">${TR('CLASSEMENT MONDIAL')}</div>
     <div class="panel">
       ${curve(ranks, { log:true, invert:true, color:'var(--gold)', h:100 })}
       <div class="chart-x"><span>${first.year}</span>
-        <span>meilleur #${c.me.bestRank}</span><span>${last.year}</span></div>
+        <span>${TR('meilleur')} #${c.me.bestRank}</span><span>${last.year}</span></div>
     </div>
 
-    <div class="sec">NIVEAU DE JEU</div>
+    <div class="sec">${TR('NIVEAU DE JEU')}</div>
     <div class="panel">
       ${curve(levels, { color:'var(--hard)', ref:Career.effPot(c), min:40,
                         max:Math.max(Career.effPot(c)+2, ...levels) })}
       <div class="chart-x"><span>${Math.round(levels[0])}</span>
-        <span style="color:var(--gold)">plafond ${Career.effPot(c)}</span>
+        <span style="color:var(--gold)">${TR('plafond')} ${Career.effPot(c)}</span>
         <span>${Math.round(levels[levels.length-1])}</span></div>
-      <div class="p-meta">Talent brut ${c.me.pot}${(() => {
+      <div class="p-meta">${TR('Talent brut')} ${c.me.pot}${(() => {
         const d = Career.effPot(c) - c.me.pot;
-        return d === 0 ? ', que votre équipe ne modifie pas.'
-          : d > 0 ? `, porté à <b>${Career.effPot(c)}</b> par votre encadrement (+${d}).`
-                  : `, ramené à <b>${Career.effPot(c)}</b> faute d'encadrement (${d}).`;
+        return d === 0 ? TR(', que votre équipe ne modifie pas.')
+          : d > 0 ? TX(', porté à <b>{x}</b> par votre encadrement (+{d}).', { x:Career.effPot(c), d })
+                  : TX(', ramené à <b>{x}</b> faute d\'encadrement ({d}).', { x:Career.effPot(c), d });
       })()}</div>
     </div>`;
 
   if (a0){
-    h += `<div class="sec">ATTRIBUTS — DEPUIS ${withAttrs[0].year}</div><div class="panel">`;
+    h += `<div class="sec">${TR('ATTRIBUTS — DEPUIS')} ${withAttrs[0].year}</div><div class="panel">`;
     h += ATTRS.map(a => {
       const v0 = Math.round(a0[a.k]), v1 = Math.round(aN[a.k]), d = v1 - v0;
       const col = d > 0 ? 'var(--good)' : d < 0 ? 'var(--bad)' : 'var(--txt3)';
@@ -1515,10 +1511,10 @@ function tabProg(){
           <i class="at-new" style="width:${v1}%"></i></span>
         <span class="at-v">${v1}</span>
         <span class="at-d" style="color:${col}">${d>0?'+':''}${d}</span></div>`;
-    }).join('') + `<div class="p-meta">Barre claire : votre niveau en ${withAttrs[0].year}. Barre pleine : aujourd'hui.</div></div>`;
+    }).join('') + `<div class="p-meta">${TX('Barre claire : votre niveau en {a}. Barre pleine : aujourd\'hui.', { a:withAttrs[0].year })}</div></div>`;
   }
 
-  h += `<div class="sec">BILAN PAR SURFACE</div><div class="panel">
+  h += `<div class="sec">${TR('BILAN PAR SURFACE')}</div><div class="panel">
     ${recRow(SURFACES.clay.name,  surf.clay,  'var(--clay)')}
     ${recRow(SURFACES.hard.name,  surf.hard,  'var(--hard)')}
     ${recRow(SURFACES.grass.name, surf.grass, 'var(--grass)')}
@@ -1526,33 +1522,33 @@ function tabProg(){
       const best = ['clay','hard','grass']
         .map(k => ({ k, t:surf[k].w+surf[k].l, p:(surf[k].w+surf[k].l)?surf[k].w/(surf[k].w+surf[k].l):0 }))
         .filter(x => x.t >= 10).sort((a,b) => b.p - a.p)[0];
-      return best ? `Votre meilleure surface en résultats : <b>${SURFACES[best.k].name.toLowerCase()}</b>.`
-                  : 'Pas encore assez de matchs pour conclure.'; })()}</div></div>`;
+      return best ? `${TR('Votre meilleure surface en résultats :')} <b>${SURFACES[best.k].name.toLowerCase()}</b>.`
+                  : TR('Pas encore assez de matchs pour conclure.'); })()}</div></div>`;
 
   const tRows = ORDER.filter(k => tiers[k]).map(k =>
     recRow(TIERS[k] ? TIERS[k].name : k, tiers[k], 'var(--txt2)')).join('');
-  if (tRows) h += `<div class="sec">BILAN PAR CATÉGORIE</div><div class="panel">${tRows}</div>`;
+  if (tRows) h += `<div class="sec">${TR('BILAN PAR CATÉGORIE')}</div><div class="panel">${tRows}</div>`;
 
   if (bodies.length > 1)
-    h += `<div class="sec">ÉTAT DU CORPS</div><div class="panel">
+    h += `<div class="sec">${TR('ÉTAT DU CORPS')}</div><div class="panel">
       ${curve(bodies, { color:'var(--bad)', min:0, max:100, h:70 })}
-      <div class="chart-x"><span>${bodies[0]}</span><span>usure cumulée</span><span>${bodies[bodies.length-1]}</span></div></div>`;
+      <div class="chart-x"><span>${bodies[0]}</span><span>${TR('usure cumulée')}</span><span>${bodies[bodies.length-1]}</span></div></div>`;
 
   if (reps.length > 1)
-    h += `<div class="sec">NOTORIÉTÉ</div><div class="panel">
+    h += `<div class="sec">${TR('NOTORIÉTÉ')}</div><div class="panel">
       ${curve(reps, { color:'var(--grass)', min:0, max:100, h:70 })}
-      <div class="chart-x"><span>${reps[0]}</span><span>ce que le circuit sait de vous</span><span>${reps[reps.length-1]}</span></div></div>`;
+      <div class="chart-x"><span>${reps[0]}</span><span>${TR('ce que le circuit sait de vous')}</span><span>${reps[reps.length-1]}</span></div></div>`;
 
   if (cash.some(v => v > 0))
-    h += `<div class="sec">GAINS EN TOURNOI PAR SAISON</div><div class="panel">
+    h += `<div class="sec">${TR('GAINS EN TOURNOI PAR SAISON')}</div><div class="panel">
       ${curve(cash, { color:'var(--gold)', min:0, h:70 })}
       <div class="chart-x"><span>${first.year}</span><span>total ${M$(c.careerPrize)}</span><span>${last.year}</span></div></div>`;
 
   h += `<div class="sec">${TR('SAISON PAR SAISON')}</div><div class="panel">` +
     S.slice().reverse().map(s => `<div class="draw-line">
       <span class="dl-r">${s.year}</span>
-      <span>${s.w}V–${s.l}D${s.titles.length?' · '+esc(s.titles.slice(0,2).join(', ')):''}
-        ${s.injWeeks?`<span class="seed">🩹 ${s.injWeeks} sem.</span>`:''}</span>
+      <span>${TX('{w}V–{l}D', { w:s.w, l:s.l })}${s.titles.length?' · '+esc(s.titles.slice(0,2).map(x => nomTournoi(x)).join(', ')):''}
+        ${s.injWeeks?`<span class="seed">🩹 ${s.injWeeks} ${TR('sem.')}</span>`:''}</span>
       <span class="r-v">#${s.rank}</span></div>`).join('') + `</div>`;
 
   body(h);
@@ -1568,7 +1564,7 @@ function tabMe(){
       <i>${Math.round(v)}</i></div>`;
   };
   const t = me.titles;
-  const pal = [['Grands Chelems',t.slam],['Masters',t.finals],['Masters 1000',t.m1000],
+  const pal = [[TR('Grands Chelems'),t.slam],[TR('Masters'),t.finals],['Masters 1000',t.m1000],
                ['ATP 500',t.atp500],['ATP 250',t.atp250],['Challengers',t.ch],['ITF',t.itf]]
     .filter(x=>x[1]>0);
 
@@ -1577,79 +1573,75 @@ function tabMe(){
   body(`<div class="panel fiche-mini"><div class="fiche-visage">${visageSvg(lookDe(c), 64)}</div>
       <div><div class="r-t">${esc(me.name)} ${me.nation.flag}</div>
       <div class="r-s">${me.age} ${TR('ans')} · ${esc(me.style.name)}<br>${mainTexte(lookDe(c))}</div></div></div>
-    <div class="sec">VOTRE RIVAL</div>${rivalHtml(c)}
-    <div class="sec">ATTRIBUTS</div><div class="panel">${ATTRS.map(bar).join('')}
-    <div class="p-meta">Niveau général <b>${Math.round(me._lvl)}</b> ·
-      talent <b>${potStars(me.pot)}</b> (${me.pot}) ·
-      plafond avec votre équipe <b>${Career.effPot(c)}</b></div></div>
+    <div class="sec">${TR('VOTRE RIVAL')}</div>${rivalHtml(c)}
+    <div class="sec">${TR('ATTRIBUTS')}</div><div class="panel">${ATTRS.map(bar).join('')}
+    <div class="p-meta">${TR('Niveau général')} <b>${Math.round(me._lvl)}</b> ·
+      ${TR('talent')} <b>${potStars(me.pot)}</b> (${me.pot}) ·
+      ${TR('plafond avec votre équipe')} <b>${Career.effPot(c)}</b></div></div>
 
-    <div class="sec">SURFACES</div><div class="panel"><div class="surf-row">
+    <div class="sec">${TR('SURFACES')}</div><div class="panel"><div class="surf-row">
       ${['clay','hard','grass'].map(k=>`<div class="surf ${k}"><b>${me.surf[k]>0?'+':''}${me.surf[k]}</b>${SURFACES[k].short}</div>`).join('')}
-    </div><div class="p-meta">Une affinité positive vaut environ un point de niveau par unité sur cette surface.</div></div>
+    </div><div class="p-meta">${TR('Une affinité positive vaut environ un point de niveau par unité sur cette surface.')}</div></div>
 
-    <div class="sec">ÉTAT DU CORPS</div>${bodyHtml()}
+    <div class="sec">${TR('ÉTAT DU CORPS')}</div>${bodyHtml()}
 
-    <div class="sec">CARRIÈRE</div><div class="panel">
-      <div class="row"><span class="r-main"><span class="r-t">Bilan</span></span><span class="r-v">${me.wins}V – ${me.losses}D</span></div>
-      <div class="row"><span class="r-main"><span class="r-t">Meilleur classement</span></span><span class="r-v">#${me.bestRank||'—'}</span></div>
-      <div class="row"><span class="r-main"><span class="r-t">Points actuels</span></span><span class="r-v">${me.points}</span></div>
-      <div class="row"><span class="r-main"><span class="r-t">Gains en carrière</span>
-        <span class="r-s">${M$(c.careerPrize)} en tournoi · ${M$(c.careerSponsor)} de sponsors</span></span>
+    <div class="sec">${TR('CARRIÈRE')}</div><div class="panel">
+      <div class="row"><span class="r-main"><span class="r-t">${TR('Bilan')}</span></span><span class="r-v">${TX('{w}V – {l}D', { w:me.wins, l:me.losses })}</span></div>
+      <div class="row"><span class="r-main"><span class="r-t">${TR('Meilleur classement')}</span></span><span class="r-v">#${me.bestRank||'—'}</span></div>
+      <div class="row"><span class="r-main"><span class="r-t">${TR('Points actuels')}</span></span><span class="r-v">${me.points}</span></div>
+      <div class="row"><span class="r-main"><span class="r-t">${TR('Gains en carrière')}</span>
+        <span class="r-s">${M$(c.careerPrize)} ${TR('en tournoi')} · ${M$(c.careerSponsor)} ${TR('de sponsors')}</span></span>
         <span class="r-v">${M$(c.earned)}</span></div>
-      <div class="row"><span class="r-main"><span class="r-t">Dépenses cumulées</span></span><span class="r-v">${M$(c.spent)}</span></div>
-      <div class="row"><span class="r-main"><span class="r-t">Discipline</span></span><span class="r-v">${Math.round(c.disc)}</span></div>
-      ${c.slamFinals?`<div class="row"><span class="r-main"><span class="r-t">Finales de Grand Chelem</span></span><span class="r-v">${c.slamFinals}</span></div>`:''}
-      ${Object.keys(c.awards||{}).length?`<div class="row"><span class="r-main"><span class="r-t">Distinctions</span>
+      <div class="row"><span class="r-main"><span class="r-t">${TR('Dépenses cumulées')}</span></span><span class="r-v">${M$(c.spent)}</span></div>
+      <div class="row"><span class="r-main"><span class="r-t">${TR('Discipline')}</span></span><span class="r-v">${Math.round(c.disc)}</span></div>
+      ${c.slamFinals?`<div class="row"><span class="r-main"><span class="r-t">${TR('Finales de Grand Chelem')}</span></span><span class="r-v">${c.slamFinals}</span></div>`:''}
+      ${Object.keys(c.awards||{}).length?`<div class="row"><span class="r-main"><span class="r-t">${TR('Distinctions')}</span>
         <span class="r-s">${Object.keys(c.awards).map(k=>AWARDS[k].icon+' '+AWARDS[k].name+(c.awards[k]>1?' ×'+c.awards[k]:'')).join(' · ')}</span></span>
         <span class="r-v">${Object.values(c.awards).reduce((a,b)=>a+b,0)}</span></div>`:''}
     </div>
 
     ${pal.length?`<div class="sec">${TR('PALMARÈS')}</div><div class="panel">${pal.map(p=>
       `<div class="row"><span class="r-main"><span class="r-t">${p[0]}</span></span><span class="r-v">${p[1]}</span></div>`).join('')}
-      ${me.slams.length?`<div class="p-meta">${me.slams.map(s=>s.name+' '+s.year).join(' · ')}</div>`:''}</div>`:''}
+      ${me.slams.length?`<div class="p-meta">${me.slams.map(s=>nomTournoi(s.name)+' '+s.year).join(' · ')}</div>`:''}</div>`:''}
 
-    ${c.traits.length?`<div class="sec">TRAITS</div><div class="panel"><div class="traits">
+    ${c.traits.length?`<div class="sec">${TR('TRAITS')}</div><div class="panel"><div class="traits">
       ${c.traits.map(x=>`<span class="trait">${TRAITS[x].icon} ${TRAITS[x].name}</span>`).join('')}</div></div>`:''}
 
-    ${h2h.length?`<div class="sec">CONFRONTATIONS</div><div class="panel">${h2h.map(x=>
+    ${h2h.length?`<div class="sec">${TR('CONFRONTATIONS')}</div><div class="panel">${h2h.map(x=>
       `<div class="row"><span class="r-main"><span class="r-t">${esc(x.name)}</span></span>
        <span class="r-v" style="color:${x.w>x.l?'var(--good)':x.w<x.l?'var(--bad)':'var(--txt2)'}">${x.w}–${x.l}</span></div>`).join('')}</div>`:''}
 
-    <div class="sec">BOÎTE DE RÉCEPTION</div>${inboxHtml(14)}
+    <div class="sec">${TR('BOÎTE DE RÉCEPTION')}</div>${inboxHtml(14)}
 
-    <div class="sec">RYTHME DE JEU</div>
-    <div class="panel"><div class="r-s">Vous jouez actuellement en <b>carrière complète</b> :
-      chaque semaine, chaque match. Le mode express déroule la saison à votre place et ne vous
-      rend la main que sur les rencontres décisives. Rien n'est perdu en changeant.</div></div>
+    <div class="sec">${TR('RYTHME DE JEU')}</div>
+    <div class="panel"><div class="r-s">${TR('Vous jouez actuellement en <b>carrière complète</b> : chaque semaine, chaque match. Le mode express déroule la saison à votre place et ne vous rend la main que sur les rencontres décisives. Rien n\'est perdu en changeant.')}</div></div>
     ${modeSwitchBtn()}
 
-    <div class="sec">PARTIE</div>
-    <button class="btn btn-ghost" id="share">📣 PARTAGER MA CARRIÈRE</button>
-    <button class="btn btn-ghost" id="savenow">💾 SAUVEGARDER MAINTENANT</button>
-    <button class="btn btn-ghost" id="export">⬇️ EXPORTER MA CARRIÈRE (FICHIER)</button>
-    <div class="panel"><div class="r-s">La sauvegarde vit dans ce navigateur, sur cet appareil.
-      Elle disparaît si vous videz l'historique, changez de téléphone, ou naviguez en privé.
-      Le fichier exporté est le seul moyen de l'emporter ailleurs.</div></div>
-    <button class="btn btn-ghost" id="quit">↩ SAUVEGARDER ET REVENIR AU MENU</button>
-    <div class="sec">FIN DE CARRIÈRE</div>
-    <button class="btn btn-ghost" id="retire">RACCROCHER LA RAQUETTE</button>`);
+    <div class="sec">${TR('PARTIE')}</div>
+    <button class="btn btn-ghost" id="share">📣 ${TR('PARTAGER MA CARRIÈRE')}</button>
+    <button class="btn btn-ghost" id="savenow">💾 ${TR('SAUVEGARDER MAINTENANT')}</button>
+    <button class="btn btn-ghost" id="export">⬇️ ${TR('EXPORTER MA CARRIÈRE (FICHIER)')}</button>
+    <div class="panel"><div class="r-s">${TR('La sauvegarde vit dans ce navigateur, sur cet appareil. Elle disparaît si vous videz l\'historique, changez de téléphone, ou naviguez en privé. Le fichier exporté est le seul moyen de l\'emporter ailleurs.')}</div></div>
+    <button class="btn btn-ghost" id="quit">↩ ${TR('SAUVEGARDER ET REVENIR AU MENU')}</button>
+    <div class="sec">${TR('FIN DE CARRIÈRE')}</div>
+    <button class="btn btn-ghost" id="retire">${TR('RACCROCHER LA RAQUETTE')}</button>`);
 
   wireModeSwitch();
 
   $('share').onclick = () => shareScreen(c, () => setTab('me'));
   $('savenow').onclick = e => {
     const ok = Save.write(c);
-    e.target.textContent = ok ? '✅ SAUVEGARDÉ' : '⚠️ ESPACE DISQUE INSUFFISANT';
-    setTimeout(() => { e.target.textContent = '💾 SAUVEGARDER MAINTENANT'; }, 1800);
+    e.target.textContent = ok ? '✅ ' + TR('SAUVEGARDÉ') : '⚠️ ' + TR('ESPACE DISQUE INSUFFISANT');
+    setTimeout(() => { e.target.textContent = '💾 ' + TR('SAUVEGARDER MAINTENANT'); }, 1800);
   };
   $('export').onclick = e => {
     const nom = Save.exportFile(c);
     e.target.textContent = '✅ ' + nom;
-    setTimeout(() => { e.target.textContent = '⬇️ EXPORTER MA CARRIÈRE (FICHIER)'; }, 2600);
+    setTimeout(() => { e.target.textContent = '⬇️ ' + TR('EXPORTER MA CARRIÈRE (FICHIER)'); }, 2600);
   };
   $('quit').onclick = () => { Save.write(c); home(); };
 
-  $('retire').onclick = () => { if (confirm('Mettre un terme à votre carrière maintenant ?')) endCareer(); };
+  $('retire').onclick = () => { if (confirm(TR('Mettre un terme à votre carrière maintenant ?'))) endCareer(); };
 }
 
 function potStars(p){
@@ -1668,10 +1660,10 @@ function bodyHtml(){
 }
 function inboxHtml(n){
   const c = G.c;
-  if (!c.inbox.length) return `<div class="empty">Rien de neuf.</div>`;
+  if (!c.inbox.length) return `<div class="empty">${TR('Rien de neuf.')}</div>`;
   return c.inbox.slice(0,n).map(m => `<div class="inbox-item ${m.kind}">
     <div class="it">${esc(m.title)}</div><div class="ib">${esc(m.body)}</div>
-    <div class="iw">semaine ${m.week} · ${m.year}</div></div>`).join('');
+    <div class="iw">${TR('semaine')} ${m.week} · ${m.year}</div></div>`).join('');
 }
 
 /* ══════════════════ TOURNOI ══════════════════ */
@@ -1698,38 +1690,38 @@ function davisScreen(){
   setSurface(st.t.surf);
   let h = `<div class="mh surf-${st.t.surf}">
     <div class="mh-court">${courtSvg(st.t.surf, { h:58 })}</div>
-    <div class="mh-top">COUPE DAVIS · ${st.stage === 'final' ? 'PHASE FINALE' : 'PHASE DE GROUPES'}</div>
+    <div class="mh-top">${TR('COUPE DAVIS')} · ${st.stage === 'final' ? TR('PHASE FINALE') : TR('PHASE DE GROUPES')}</div>
     <div class="week-what" style="margin-top:4px">${c.me.nation.flag} ${esc(c.me.nation.name)}
-      <span style="color:var(--txt3)">contre</span> ${st.tie ? st.tie.opp.nation.flag + ' ' + esc(st.tie.opp.nation.name) : ''}</div>
-    <div class="week-why">Trois points à jouer : deux simples et un double. Le premier à deux l'emporte.</div></div>`;
+      <span style="color:var(--txt3)">${TR('contre')}</span> ${st.tie ? st.tie.opp.nation.flag + ' ' + esc(st.tie.opp.nation.name) : ''}</div>
+    <div class="week-why">${TR('Trois points à jouer : deux simples et un double. Le premier à deux l\'emporte.')}</div></div>`;
 
   if (st.done){
-    h += `<div class="week-hero"><div class="week-what">${st.out ? 'ÉLIMINÉS' :
-      (st.stage === 'final' ? 'COUPE DAVIS REMPORTÉE' : 'QUALIFIÉS POUR LA PHASE FINALE')}</div>
+    h += `<div class="week-hero"><div class="week-what">${st.out ? TR('ÉLIMINÉS') :
+      (st.stage === 'final' ? TR('COUPE DAVIS REMPORTÉE') : TR('QUALIFIÉS POUR LA PHASE FINALE'))}</div>
       <div class="chips">${st.prize?`<span class="chip good">${M$(st.prize)}</span>`:''}</div></div>
       <button class="btn btn-primary" id="close">${TR('TERMINER LA SEMAINE')}</button>`;
   } else if (opp){
     const my = MatchEngine.effLevel(c.me, st.t.surf), his = MatchEngine.effLevel(opp, st.t.surf);
     const p = Math.max(1, Math.min(99, Math.round(100 / (1 + Math.pow(10, (his-my)/9)))));
     h += `<div class="week-hero">
-      <div class="week-when">VOTRE SIMPLE</div>
+      <div class="week-when">${TR('VOTRE SIMPLE')}</div>
       <div class="week-what">${esc(opp.name)} ${opp.nation.flag}</div>
-      <div class="week-why">#${opp.rank} mondial · ${opp.age} ans · ${opp.style.name}</div>
-      <div class="chips"><span class="chip ${p>=55?'good':p>=40?'warn':'bad'}">${p} % estimés</span>
-        <span class="chip">Trois sets gagnants</span>
-        <span class="chip">Aucun point ATP en jeu</span></div></div>
-      <div class="sec">VOTRE ÉQUIPE</div><div class="panel">${
+      <div class="week-why">#${opp.rank} ${TR('mondial')} · ${opp.age} ${TR('ans')} · ${opp.style.name}</div>
+      <div class="chips"><span class="chip ${p>=55?'good':p>=40?'warn':'bad'}">${p} ${TR('% estimés')}</span>
+        <span class="chip">${TR('Trois sets gagnants')}</span>
+        <span class="chip">${TR('Aucun point ATP en jeu')}</span></div></div>
+      <div class="sec">${TR('VOTRE ÉQUIPE')}</div><div class="panel">${
         st.mine.squad.map((pl,i) => `<div class="draw-line${pl.isHuman?' me':''}">
           <span class="dl-r">${i===0?'N°1':'N°'+(i+1)}</span>
           <span>${pl.nation.flag} ${esc(pl.name)}</span><span class="r-v">#${pl.rank}</span></div>`).join('')}</div>
-      <button class="btn btn-primary" id="play">ENTRER SUR LE COURT</button>`;
+      <button class="btn btn-primary" id="play">${TR('ENTRER SUR LE COURT')}</button>`;
   }
 
   if (st.ties.length){
-    h += `<div class="sec">RENCONTRES DISPUTÉES</div><div class="panel">` +
+    h += `<div class="sec">${TR('RENCONTRES DISPUTÉES')}</div><div class="panel">` +
       st.ties.map(t => `<div class="row"><span class="r-main">
         <span class="r-t">${t.opp.flag} ${esc(t.opp.name)}</span>
-        <span class="r-s">${t.lines.map(l => l.label + ' : ' + (l.won?'gagné':'perdu')).join(' · ')}</span></span>
+        <span class="r-s">${t.lines.map(l => l.label + TR(' : ') + (l.won?TR('gagné'):TR('perdu'))).join(' · ')}</span></span>
         <span class="r-v" style="color:${t.won?'var(--good)':'var(--bad)'}">${t.score[0]}–${t.score[1]}</span></div>`).join('') +
       `</div>`;
   }
@@ -1749,20 +1741,20 @@ function drawScreen(){
   let h = `<div class="mh surf-${t.surf}">
     <div class="mh-court">${courtSvg(t.surf, { h:58 })}</div>
     <div class="mh-top">${tier.name.toUpperCase()} · ${SURFACES[t.surf].name.toUpperCase()}</div>
-    <div class="week-what" style="margin-top:4px">${esc(t.name)}</div>
+    <div class="week-what" style="margin-top:4px">${esc(nomTournoi(t.name))}</div>
     <div class="week-why">${st.phase==='quali'
-      ? `Qualifications — tour ${st.quali.round+1} sur ${st.quali.total}. Le tableau final se ferme au #${st.quali.cut}.`
-      : `Tableau principal de ${t.draw} joueurs.`}</div></div>`;
+      ? TX('Qualifications — tour {a} sur {b}. Le tableau final se ferme au #{c}.', { a:st.quali.round+1, b:st.quali.total, c:st.quali.cut })
+      : TX('Tableau principal de {n} joueurs.', { n:t.draw })}</div></div>`;
 
   if (st.done){
     const res = st.out
-      ? (st.phase==='quali' ? 'Éliminé en qualifications' : `Éliminé — ${Career.roundName(st, st.round-1)}`)
+      ? (st.phase==='quali' ? TR('Éliminé en qualifications') : `${TR('Éliminé')} — ${Career.roundName(st, st.round-1)}`)
       : TR('VAINQUEUR DU TOURNOI');
     h += `<div class="week-hero"><div class="week-what">${res}</div>
-      <div class="chips"><span class="chip good">${st.pts} points</span>
+      <div class="chips"><span class="chip good">${st.pts} ${TR('points')}</span>
       <span class="chip good">${M$(st.prize)}</span>
-      ${st.winner && st.winner.id!==c.me.id ? `<span class="chip">Titre : ${esc(st.winner.name)}</span>`:''}</div></div>
-      <button class="btn btn-primary" id="close">TERMINER LA SEMAINE</button>`;
+      ${st.winner && st.winner.id!==c.me.id ? `<span class="chip">${TR('Titre :')} ${esc(st.winner.name)}</span>`:''}</div></div>
+      <button class="btn btn-primary" id="close">${TR('TERMINER LA SEMAINE')}</button>`;
     if (st.slots.length) h += pathHtml(st) + drawHtml(st);
     fullScreen(h);
     bindDraw();
@@ -1777,29 +1769,28 @@ function drawScreen(){
     const rec = c.h2h[opp.id];
     const oppSeed = Career.seedOf(st, opp), mySeed = Career.seedOf(st, c.me);
     h += `<div class="week-hero">
-      <div class="week-when">${st.phase==='quali' ? 'QUALIFICATIONS' : Career.roundName(st, st.round).toUpperCase()}${
-        mySeed ? ` · VOUS ÊTES TÊTE DE SÉRIE N°${mySeed}` : ''}</div>
+      <div class="week-when">${st.phase==='quali' ? TR('QUALIFICATIONS') : Career.roundName(st, st.round).toUpperCase()}${
+        mySeed ? ` · ${TX('VOUS ÊTES TÊTE DE SÉRIE N°{n}', { n:mySeed })}` : ''}</div>
       <div class="week-what">${esc(opp.name)} ${opp.nation.flag}${
-        oppSeed ? ` <span style="color:var(--gold);font-size:15px">TS ${oppSeed}</span>` : ''}</div>
-      <div class="week-why">#${opp.rank} mondial · ${opp.age} ans · ${opp.style.name} · ${opp.hand==='G'?'gaucher':'droitier'}</div>
+        oppSeed ? ` <span style="color:var(--gold);font-size:15px">${TX('TS {n}', { n:oppSeed })}</span>` : ''}</div>
+      <div class="week-why">#${opp.rank} ${TR('mondial')} · ${opp.age} ${TR('ans')} · ${opp.style.name} · ${opp.hand==='G'?TR('gaucher'):TR('droitier')}</div>
       <div class="chips">
-        <span class="chip ${p>=55?'good':p>=40?'warn':'bad'}">${p} % de chances estimées</span>
-        <span class="chip">Sa forme ${Math.round(opp.form)}</span>
-        ${rec?`<span class="chip">Face à face ${rec.w}–${rec.l}</span>`:''}
-        ${c.fitness<50?`<span class="chip bad">Votre fraîcheur ${Math.round(c.fitness)} %</span>`:''}
+        <span class="chip ${p>=55?'good':p>=40?'warn':'bad'}">${p} ${TR('% de chances estimées')}</span>
+        <span class="chip">${TR('Sa forme')} ${Math.round(opp.form)}</span>
+        ${rec?`<span class="chip">${TR('Face à face')} ${rec.w}–${rec.l}</span>`:''}
+        ${c.fitness<50?`<span class="chip bad">${TR('Votre fraîcheur')} ${Math.round(c.fitness)} %</span>`:''}
       </div></div>
       ${scoutHtml(Career.scout(c, opp, t.surf))}
-      <div class="sec">VOTRE PLAN DE JEU</div><div id="tacbox"></div>
-      <button class="btn btn-primary" id="play">ENTRER SUR LE COURT</button>`;
+      <div class="sec">${TR('VOTRE PLAN DE JEU')}</div><div id="tacbox"></div>
+      <button class="btn btn-primary" id="play">${TR('ENTRER SUR LE COURT')}</button>`;
   } else if (!st.done){
     /* Tête de série exemptée : sans ce bouton, l'écran était un cul-de-sac —
        le tableau s'affichait et plus rien ne bougeait. Le moteur sait déjà
        traiter l'exemption : le mode Express passe par le même resolveRound. */
     h += `<div class="week-hero">
-      <div class="week-when">${st.phase==='quali' ? 'QUALIFICATIONS' : Career.roundName(st, st.round).toUpperCase()}</div>
+      <div class="week-when">${st.phase==='quali' ? TR('QUALIFICATIONS') : Career.roundName(st, st.round).toUpperCase()}</div>
       <div class="week-what">${TR('Exempté de ce tour')}</div>
-      <div class="week-why">Votre classement vous dispense de ce tour : vous entrerez
-        directement au tour suivant, pendant que les autres se fatiguent.</div></div>
+      <div class="week-why">${TR('Votre classement vous dispense de ce tour : vous entrerez directement au tour suivant, pendant que les autres se fatiguent.')}</div></div>
       <button class="btn btn-primary" id="bye">${TR('PASSER AU TOUR SUIVANT')}</button>`;
   }
   if (st.slots.length) h += pathHtml(st) + drawHtml(st);
@@ -1840,12 +1831,12 @@ function pathHtml(st){
     const sd = Career.seedOf(st, opp);
     h += `<div class="draw-line me"><span class="dl-r">${Career.roundName(st, r)}</span>
       <span>${opp ? opp.nation.flag + ' ' + esc(opp.name)
-        + (sd ? ' <span class="seed" style="color:var(--gold)">TS ' + sd + '</span>' : '')
-        + ' <span class="seed">#' + opp.rank + '</span>' : 'exempt'}</span>
+        + (sd ? ' <span class="seed" style="color:var(--gold)">' + TX('TS {n}', { n:sd }) + '</span>' : '')
+        + ' <span class="seed">#' + opp.rank + '</span>' : TR('exempt')}</span>
       <span class="r-v ${won===true?'dl-w':won===false?'dl-l':''}">${
-        won===true?'gagné':won===false?'perdu':'à jouer'}</span></div>`;
+        won===true?TR('gagné'):won===false?TR('perdu'):TR('à jouer')}</span></div>`;
   }
-  if (!any) h += `<div class="empty">Vous n'êtes pas encore dans le tableau.</div>`;
+  if (!any) h += `<div class="empty">${TR('Vous n\'êtes pas encore dans le tableau.')}</div>`;
   return h + `</div>`;
 }
 
@@ -1866,12 +1857,12 @@ function drawHtml(st){
     Math.floor(st.slots[0].findIndex(p => p && p.id === c.rival.id) / qSize) === myQ;
 
   let h = (rivalIn ? `<div class="panel" style="border-left:3px solid var(--clay)">
-      <div class="r-t">⚔️ ${esc(c.rival.name)} est dans le tableau${
-        rivalNear ? ' — et dans votre partie de tableau' : ''}.</div></div>` : '') +
+      <div class="r-t">⚔️ ${esc(c.rival.name)} ${TR('est dans le tableau')}${
+        rivalNear ? TR(' — et dans votre partie de tableau') : ''}.</div></div>` : '') +
     `<div class="sec" style="display:flex;justify-content:space-between;align-items:center">
-      <span>TABLEAU</span>
+      <span>${TR('TABLEAU')}</span>
       <button id="drawtog" class="chip" style="cursor:pointer">${
-        full ? 'Voir ma partie de tableau' : 'Voir tout le tableau'}</button>
+        full ? TR('Voir ma partie de tableau') : TR('Voir tout le tableau')}</button>
     </div>`;
 
   for (let r = 0; r < st.slots.length; r++){
@@ -1886,7 +1877,7 @@ function drawHtml(st){
       const nxt = st.slots[r+1];
       const winner = nxt ? nxt[i/2] : null;
       const nm = pl => {
-        if (!pl) return '<span style="color:var(--txt3)">exempt</span>';
+        if (!pl) return '<span style="color:var(--txt3)">' + TR('exempt') + '</span>';
         const sd = Career.seedOf(st, pl);
         const isMe = pl.id === c.me.id;
         const w = winner && winner.id === pl.id;
@@ -1901,7 +1892,7 @@ function drawHtml(st){
     }
     if (!lines.length) continue;
     h += `<div class="panel"><div class="panel-h">${Career.roundName(st, r).toUpperCase()}${
-      !full && cur.length >= 8 ? ' · VOTRE QUART' : ''}</div>${lines.join('')}</div>`;
+      !full && cur.length >= 8 ? ' · ' + TR('VOTRE QUART') : ''}</div>${lines.join('')}</div>`;
   }
   return h;
 }
@@ -1926,18 +1917,18 @@ function scoutHtml(sc){
       <span class="sc-b him"><i style="width:${w2}%"></i></span></div>`;
   }).join('');
 
-  return `<div class="sec">FICHE ADVERSAIRE</div>
+  return `<div class="sec">${TR('FICHE ADVERSAIRE')}</div>
     <div class="panel">
       <div class="chips" style="margin-bottom:9px">
-        <span class="chip ${sc.edge>3?'good':sc.edge<-3?'bad':''}">Écart de niveau ${sc.edge>0?'+':''}${sc.edge}</span>
-        <span class="chip">Sa surface ${sc.surfHim>0?'+':''}${sc.surfHim} · vous ${sc.surfMe>0?'+':''}${sc.surfMe}</span>
-        ${sc.h2h?`<span class="chip">Face à face ${sc.h2h.w}–${sc.h2h.l}</span>`:''}
+        <span class="chip ${sc.edge>3?'good':sc.edge<-3?'bad':''}">${TR('Écart de niveau')} ${sc.edge>0?'+':''}${sc.edge}</span>
+        <span class="chip">${TR('Sa surface')} ${sc.surfHim>0?'+':''}${sc.surfHim} · ${TR('vous')} ${sc.surfMe>0?'+':''}${sc.surfMe}</span>
+        ${sc.h2h?`<span class="chip">${TR('Face à face')} ${sc.h2h.w}–${sc.h2h.l}</span>`:''}
       </div>
-      <div class="scgrid"><span class="sc-head">vous</span><span class="sc-head him">lui</span></div>
+      <div class="scgrid"><span class="sc-head">${TR('vous')}</span><span class="sc-head him">${TR('lui')}</span></div>
       ${bars}
       ${sc.notes.length?`<div class="scnotes">${sc.notes.map(n =>
         `<div class="scnote ${n.good===true?'good':n.good===false?'bad':''}">${esc(n.txt)}</div>`).join('')}</div>`:''}
-      <div class="p-meta" style="margin-top:9px">Plan recommandé par le staff : <b style="color:var(--gold)">${tac.icon} ${tac.name}</b></div>
+      <div class="p-meta" style="margin-top:9px">${TR('Plan recommandé par le staff :')} <b style="color:var(--gold)">${tac.icon} ${tac.name}</b></div>
     </div>`;
 }
 
@@ -1950,10 +1941,10 @@ function startMatch(opp, isDavis){
   const m = creeMatch(c.me, opp, {
     surface: t.surf,
     bo5: c.me.gender === 'w' ? false : (isDavis ? true : (!!TIERS[t.tier].bo5 && st.phase === 'main')),
-    tournament: t.name,
-    round: isDavis ? 'Simple de Coupe Davis'
-         : st.phase==='quali' ? 'Qualifications'
-         : Career.roundName(st, st.round) + (seed ? ` · tête de série n°${seed}` : ''),
+    tournament: nomTournoi(t.name),
+    round: isDavis ? TR('Simple de Coupe Davis')
+         : st.phase==='quali' ? TR('Qualifications')
+         : Career.roundName(st, st.round) + (seed ? ' · ' + TX('tête de série n°{n}', { n:seed }) : ''),
     tacticA: G.ui.tactic || 'balanced',
     tacticB: MatchEngine.idx(opp).srv > MatchEngine.idx(opp).ret + 6 ? 'serve' : 'balanced',
     fatigueA: Math.max(0, 100 - c.fitness), fatigueB: opp.fatigue || 0,
@@ -1975,7 +1966,7 @@ function pointAnime(m, srv, fini){
   const won = !!(log && log.won);
   let dernier = null;
   for (let i = m.feed.length - 1; i >= 0 && !dernier; i--) if (/^moment-/.test(m.feed[i].t)) dernier = m.feed[i];
-  const ace = !!dernier && /ACE\./.test(dernier.txt), df = !!dernier && /Double faute/.test(dernier.txt);
+  const ace = !!dernier && (dernier.kind === 'ace' || /ACE\./.test(dernier.txt)), df = !!dernier && (dernier.kind === 'df' || /Double faute/.test(dernier.txt));
   const calme = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ctrl = $('match-ctrl');
   if (calme || !ctrl){ vibre(won ? [30, 40, 30] : 90); return fini(); }
@@ -2084,7 +2075,7 @@ function renderMatch(){
   feed.innerHTML = m.feed.slice(-40).map(f => {
     if (f.t === 'head') return '';
     const cls = f.t === 'break' ? 'break' : f.t === 'set' ? 'set' : f.t === 'end' ? 'end' : '';
-    const notes = (f.notable && f.notable.length) ? `<span class="note">${f.notable.join(' ')}</span>` : '';
+    const notes = (f.notable && f.notable.length) ? `<span class="note">${f.notable.map(x => TR(x)).join(' ')}</span>` : '';
     return `<div class="fl ${cls}"><span>${esc(f.txt)}${notes}</span><span class="fs">${f.score||''}</span></div>`;
   }).join('');
   feed.scrollTop = feed.scrollHeight;
@@ -2095,14 +2086,14 @@ function renderMatch(){
   if (m.moment){
     const mo = m.moment;
     ctrl.innerHTML = `<div class="card moment">
-      <div class="card-cat">🔥 ${esc(mo.title)}</div>
-      <div class="card-txt">${esc(mo.sub)}
+      <div class="card-cat">🔥 ${esc(TR(mo.title))}</div>
+      <div class="card-txt">${esc(TR(mo.sub))}
         <span style="display:block;color:var(--txt3);font-size:12.5px;margin-top:4px">${esc(mo.score)}</span></div>
       <div class="card-opts" id="mopts"></div></div>`;
     mo.options.forEach(o => {
       const b = el('button','opt',
         `<div class="opt-name">${o.hint?`<span class="opt-tag${
-          /Sûr/i.test(o.hint)?' safe':' gold'}">${o.hint}</span>`:''}${esc(o.label)}
+          /Sûr/i.test(o.hint)?' safe':' gold'}">${TR(o.hint)}</span>`:''}${esc(TR(o.label))}
           <span class="chance">${o.pct} %</span></div>`);
       b.onclick = () => {
         const srv = m.server;
@@ -2146,10 +2137,10 @@ function renderMatch(){
       if (inj){
         // Une blessure met fin au tournoi sur-le-champ.
         if (c.tour && !c.tour.done){ c.tour.out = true; Career.finishTournament(c); c.tour.done = true; }
-        fullScreen(`<div class="card"><div class="card-cat">🩹 BLESSURE</div>
-          <div class="card-txt">${esc(inj.label)} à ${esc(inj.name.toLowerCase())}.
-          Indisponibilité estimée : <b>${inj.weeks} semaine${inj.weeks>1?'s':''}</b>.</div>
-          <div class="card-opts"><button class="btn btn-primary" id="ok">CONTINUER</button></div></div>`);
+        fullScreen(`<div class="card"><div class="card-cat">🩹 ${TR('BLESSURE')}</div>
+          <div class="card-txt">${TX('{l} à {z}.', { l:esc(inj.label), z:esc(inj.name.toLowerCase()) })}
+          ${TR('Indisponibilité estimée :')} <b>${inj.weeks} ${inj.weeks>1?TR('semaines'):TR('semaine')}</b>.</div>
+          <div class="card-opts"><button class="btn btn-primary" id="ok">${TR('CONTINUER')}</button></div></div>`);
         $('ok').onclick = () => { const tid = c.tour ? c.tour.t.id : null; c.tour = null;
           Career.clearEntry(c, c.world.week);
           // En Express on reste en Express : sans ça, une blessure sur un match clé
@@ -2173,8 +2164,8 @@ function renderMatch(){
       <button class="btn btn-primary" id="g1">${G.exMatch ? TR('POINT SUIVANT QUI COMPTE') : TR('JEU SUIVANT')}</button>
       <button class="btn btn-ghost" id="gs">${TR('JOUER LE SET')}</button></div>
       <button class="btn btn-ghost" id="ga">${TR('SIMULER LE RESTE DU MATCH')}</button>
-      <div class="chips"><span class="chip">Fatigue vous ${Math.round(m.fatigue[0])} · lui ${Math.round(m.fatigue[1])}</span>
-      <span class="chip" id="tacnow">Plan : ${TACTICS.find(t=>t.id===m.tac[0]).name}</span></div>`;
+      <div class="chips"><span class="chip">${TR('Fatigue vous')} ${Math.round(m.fatigue[0])} · ${TR('lui')} ${Math.round(m.fatigue[1])}</span>
+      <span class="chip" id="tacnow">${TR('Plan :')} ${TACTICS.find(t=>t.id===m.tac[0]).name}</span></div>`;
     $('g1').onclick = () => {
       if (G.exMatch) return simuleVite(m, false);   // on file au prochain point décisif
       MatchEngine.playGame(m);
@@ -2186,7 +2177,7 @@ function renderMatch(){
     $('tacnow').onclick = () => {
       const i = TACTICS.findIndex(t => t.id === m.tac[0]);
       m.tac[0] = TACTICS[(i+1) % TACTICS.length].id;
-      m.feed.push({ t:'info', txt:`Changement de tactique : ${TACTICS.find(t=>t.id===m.tac[0]).name.toLowerCase()}` });
+      m.feed.push({ t:'info', txt:`${TR('Changement de tactique :')} ${TACTICS.find(t=>t.id===m.tac[0]).name.toLowerCase()}` });
       renderMatch();
     };
   }
@@ -2197,16 +2188,16 @@ function statsHtml(m){
   const pct = (x,y) => y ? Math.round(x/y*100)+' %' : '—';
   const line = (k, a, b) => `<div class="stat-cmp"><span class="sc-l">${a}</span>
     <span class="sc-k">${k}</span><span class="sc-r">${b}</span></div>`;
-  return `<div class="panel"><div class="panel-h">STATISTIQUES · ${m.minutes} MIN</div>
+  return `<div class="panel"><div class="panel-h">${TR('STATISTIQUES')} · ${m.minutes} MIN</div>
     ${line('Aces', A.aces, B.aces)}
-    ${line('Doubles fautes', A.df, B.df)}
-    ${line('1re balle', pct(A.srv1, A.srv1+A.srv2), pct(B.srv1, B.srv1+B.srv2))}
-    ${line('Pts gagnés 1re balle', pct(A.won1, A.srv1), pct(B.won1, B.srv1))}
-    ${line('Pts gagnés 2e balle', pct(A.won2, A.srv2), pct(B.won2, B.srv2))}
-    ${line('Balles de break', A.bpWon+'/'+A.bpChance, B.bpWon+'/'+B.bpChance)}
-    ${line('Coups gagnants', A.winners, B.winners)}
-    ${line('Fautes directes', A.ue, B.ue)}
-    ${line('Points gagnés', A.pts, B.pts)}
+    ${line(TR('Doubles fautes'), A.df, B.df)}
+    ${line(TR('1re balle'), pct(A.srv1, A.srv1+A.srv2), pct(B.srv1, B.srv1+B.srv2))}
+    ${line(TR('Pts gagnés 1re balle'), pct(A.won1, A.srv1), pct(B.won1, B.srv1))}
+    ${line(TR('Pts gagnés 2e balle'), pct(A.won2, A.srv2), pct(B.won2, B.srv2))}
+    ${line(TR('Balles de break'), A.bpWon+'/'+A.bpChance, B.bpWon+'/'+B.bpChance)}
+    ${line(TR('Coups gagnants'), A.winners, B.winners)}
+    ${line(TR('Fautes directes'), A.ue, B.ue)}
+    ${line(TR('Points gagnés'), A.pts, B.pts)}
   </div>`;
 }
 
@@ -2228,9 +2219,9 @@ function advanceWeek(playedTid, log, extraWeeks){
 }
 
 function logScreen(log, next){
-  fullScreen(`<div class="card"><div class="card-cat">SEMAINE ÉCOULÉE</div>
+  fullScreen(`<div class="card"><div class="card-cat">${TR('SEMAINE ÉCOULÉE')}</div>
     <div class="fx-list">${log.map(l => `<span class="fx ${l.good===false?'down':'up'}">${esc(l.txt)}</span>`).join('')}</div>
-    <div class="card-opts"><button class="btn btn-primary" id="ok">CONTINUER</button></div></div>`);
+    <div class="card-opts"><button class="btn btn-primary" id="ok">${TR('CONTINUER')}</button></div></div>`);
   $('ok').onclick = next;
 }
 
@@ -2243,13 +2234,13 @@ function eventScreen(e, next){
   fullScreen(h);
   e.options.forEach(o => {
     const b = el('button','opt',
-      `<div class="opt-name">${o.hint?`<span class="opt-tag${/Prudent|Sûr|Raison|Long terme|Solide|Pro|Rationnel|Classe/i.test(o.hint)?' safe':''}">${o.hint}</span>`:''}${esc(o.label)}</div>`);
+      `<div class="opt-name">${o.hint?`<span class="opt-tag${/Prudent|Sûr|Raison|Long terme|Solide|Pro|Rationnel|Classe/i.test(o.hintFr || o.hint)?' safe':''}">${o.hint}</span>`:''}${esc(o.label)}</div>`);
     b.onclick = () => {
       c.pendingEvent = null;        // le choix est fait : l'événement n'est plus en attente
       const r = Career.resolveOption(c, o);
       fullScreen(`<div class="card"><div class="card-cat">${e.icon} ${e.cat.toUpperCase()}</div>
         <div class="card-txt">${esc(r.text)}</div>${fxHtml(r.log)}
-        <div class="card-opts"><button class="btn btn-primary" id="ok">CONTINUER</button></div></div>`);
+        <div class="card-opts"><button class="btn btn-primary" id="ok">${TR('CONTINUER')}</button></div></div>`);
       $('ok').onclick = next;
     };
     $('opts').appendChild(b);
@@ -2260,8 +2251,8 @@ function fxHtml(log){
   if (!log || !log.length) return '';
   return '<div class="fx-list">' + log.map(l => {
     if (l.unit === 'money') return `<span class="fx ${l.v>0?'up':'down'}">${l.v>0?'+':''}${M$(l.v)}</span>`;
-    if (l.unit === 'trait') return `<span class="fx neutral">Nouveau trait : ${l.label}</span>`;
-    if (l.unit === ' sem.') return `<span class="fx down">🩹 ${l.v} semaines d'arrêt</span>`;
+    if (l.unit === 'trait') return `<span class="fx neutral">${TR('Nouveau trait :')} ${l.label}</span>`;
+    if (l.unit === ' sem.') return `<span class="fx down">🩹 ${l.v} ${TR('semaines d\'arrêt')}</span>`;
     if (!l.v) return '';
     return `<span class="fx ${l.v>0?'up':'down'}">${l.v>0?'+':''}${Math.round(l.v)} ${l.label}</span>`;
   }).join('') + '</div>';
@@ -2271,48 +2262,48 @@ function fxHtml(log){
 function seasonScreen(s){
   const c = G.c;
   const prev = c.seasons[c.seasons.length-2];
-  const move = prev ? (s.rank < prev.rank ? `<span style="color:var(--good)">▲ ${prev.rank-s.rank} places</span>`
-    : s.rank > prev.rank ? `<span style="color:var(--bad)">▼ ${s.rank-prev.rank} places</span>` : '— stable') : '';
+  const move = prev ? (s.rank < prev.rank ? `<span style="color:var(--good)">▲ ${prev.rank-s.rank} ${TR('places')}</span>`
+    : s.rank > prev.rank ? `<span style="color:var(--bad)">▼ ${s.rank-prev.rank} ${TR('places')}</span>` : TR('— stable')) : '';
   fullScreen(`<div class="week-hero">
-    <div class="week-when">BILAN DE LA SAISON</div>
+    <div class="week-when">${TR('BILAN DE LA SAISON')}</div>
     <div class="week-what">${s.year}</div>
     <div class="week-why">${move}</div>
     ${s.headline?`<div class="week-why" style="font-style:italic;color:var(--gold);margin-top:6px">📰 ${esc(s.headline)}</div>`:''}
     ${(s.awards&&s.awards.length)?`<div class="chips">${s.awards.map(k=>
       `<span class="chip good">${AWARDS[k].icon} ${AWARDS[k].name}</span>`).join('')}</div>`:''}</div>
     <div class="panel">
-      <div class="row"><span class="r-main"><span class="r-t">Classement final</span></span><span class="r-v">#${s.rank}</span></div>
-      <div class="row"><span class="r-main"><span class="r-t">Points</span></span><span class="r-v">${s.points}</span></div>
-      <div class="row"><span class="r-main"><span class="r-t">Bilan</span></span><span class="r-v">${s.w}V – ${s.l}D</span></div>
-      <div class="row"><span class="r-main"><span class="r-t">Titres</span>
-        ${s.titles.length?`<span class="r-s">${s.titles.join(', ')}</span>`:''}</span><span class="r-v">${s.titles.length}</span></div>
-      <div class="row"><span class="r-main"><span class="r-t">Gains en tournoi</span></span><span class="r-v">${M$(s.prize)}</span></div>
-      <div class="row"><span class="r-main"><span class="r-t">Trésorerie</span></span>
+      <div class="row"><span class="r-main"><span class="r-t">${TR('Classement final')}</span></span><span class="r-v">#${s.rank}</span></div>
+      <div class="row"><span class="r-main"><span class="r-t">${TR('Points')}</span></span><span class="r-v">${s.points}</span></div>
+      <div class="row"><span class="r-main"><span class="r-t">${TR('Bilan')}</span></span><span class="r-v">${TX('{w}V – {l}D', { w:s.w, l:s.l })}</span></div>
+      <div class="row"><span class="r-main"><span class="r-t">${TR('Titres')}</span>
+        ${s.titles.length?`<span class="r-s">${s.titles.map(x => nomTournoi(x)).join(', ')}</span>`:''}</span><span class="r-v">${s.titles.length}</span></div>
+      <div class="row"><span class="r-main"><span class="r-t">${TR('Gains en tournoi')}</span></span><span class="r-v">${M$(s.prize)}</span></div>
+      <div class="row"><span class="r-main"><span class="r-t">${TR('Trésorerie')}</span></span>
         <span class="r-v" style="color:${c.money<0?'var(--bad)':'var(--good)'}">${M$(c.money)}</span></div>
     </div>
-    ${s.objective?`<div class="sec">OBJECTIF DE LA SAISON</div>
+    ${s.objective?`<div class="sec">${TR('OBJECTIF DE LA SAISON')}</div>
       <div class="panel" style="border-left:3px solid ${s.objective.ok?'var(--good)':'var(--bad)'}">
         <div class="row"><span class="r-main"><span class="r-t">${esc(s.objective.label)}</span>
-        <span class="r-s">${s.objective.ok?'Objectif atteint — prime versée':'Objectif manqué'}</span></span>
+        <span class="r-s">${s.objective.ok?TR('Objectif atteint — prime versée'):TR('Objectif manqué')}</span></span>
         <span class="r-v" style="color:${s.objective.ok?'var(--good)':'var(--bad)'}">${s.objective.ok?'✔':'✘'}</span></div></div>`:''}
-    ${s.rivalNews?`<div class="sec">VOTRE RIVAL</div>
+    ${s.rivalNews?`<div class="sec">${TR('VOTRE RIVAL')}</div>
       <div class="panel"><div class="r-t" style="font-weight:400">${esc(s.rivalNews)}</div>
-      <div class="p-meta">${esc(c.rival.name)} · #${c.rival.rank} mondial · face à face ${
+      <div class="p-meta">${esc(c.rival.name)} · #${c.rival.rank} ${TR('mondial')} · ${TR('face à face')} ${
         (c.h2h[c.rival.id]||{w:0}).w||0}–${(c.h2h[c.rival.id]||{l:0}).l||0}</div></div>`:''}
-    <div class="sec">LE CIRCUIT</div><div class="panel">
+    <div class="sec">${TR('LE CIRCUIT')}</div><div class="panel">
       ${c.world.ranking.slice(0,5).map(p=>`<div class="draw-line"><span class="dl-r">#${p.rank}</span>
         <span>${p.nation.flag} ${esc(p.name)}</span><span class="r-v">${p.points}</span></div>`).join('')}</div>
     ${(() => { const pr = Career.retirementPressure(c); if (!pr) return '';
-      return `<div class="sec">FIN DE CARRIÈRE ?</div>
+      return `<div class="sec">${TR('FIN DE CARRIÈRE ?')}</div>
         <div class="panel" style="border-left:3px solid var(--warn)">
           ${pr.reasons.map(r => `<div class="scnote">${esc(r)}</div>`).join('')}
-          <div class="p-meta" style="margin-top:8px">Personne ne décidera à votre place.</div>
+          <div class="p-meta" style="margin-top:8px">${TR('Personne ne décidera à votre place.')}</div>
         </div>`; })()}
-    <button class="btn btn-primary" id="ok">SAISON ${s.year+1}</button>
-    ${Career.retirementPressure(c) ? `<button class="btn btn-ghost" id="stop">🎾 RACCROCHER LA RAQUETTE</button>` : ''}`);
+    <button class="btn btn-primary" id="ok">${TR('SAISON')} ${s.year+1}</button>
+    ${Career.retirementPressure(c) ? `<button class="btn btn-ghost" id="stop">🎾 ${TR('RACCROCHER LA RAQUETTE')}</button>` : ''}`);
   $('ok').onclick = () => Pub.interstitiel('saison').then(() => (c.me.age > BAL.ageMax || c.flags.wants_retire) ? endCareer() : setTab('week'));
   if ($('stop')) $('stop').onclick = () => {
-    if (confirm('Mettre un terme à votre carrière maintenant ?')) endCareer();
+    if (confirm(TR('Mettre un terme à votre carrière maintenant ?'))) endCareer();
   };
 }
 
@@ -2345,28 +2336,28 @@ function endCareer(){
   }
 
   const t = c.me.titles;
-  const pal = [['💎 Grands Chelems',t.slam],['🎪 Masters',t.finals],['🥈 Masters 1000',t.m1000],
+  const pal = [['💎 ' + TR('Grands Chelems'),t.slam],['🎪 ' + TR('Masters'),t.finals],['🥈 Masters 1000',t.m1000],
     ['🥉 ATP 500',t.atp500],['🎖️ ATP 250',t.atp250],['📉 Challengers',t.ch],['🌱 ITF',t.itf]].filter(x=>x[1]>0);
 
   fullScreen(`<div class="final-hero">
       <div class="final-tier">${tier.label}</div>
       <div class="final-name">${esc(c.me.name)} ${c.me.nation.flag}</div>
-      <div class="final-sub">${c.me.style.name} · retraite à ${c.me.age} ans</div>
+      <div class="final-sub">${c.me.style.name} · ${TR('retraite à')} ${c.me.age} ${TR('ans')}</div>
       <div class="final-score">${score}</div>
-      <div class="final-pct">Meilleure carrière que <b>${pct} %</b> des destins simulés</div>
+      <div class="final-pct">${TR('Meilleure carrière que')} <b>${pct} %</b> ${TR('des destins simulés')}</div>
     </div>
     <div class="panel">
-      <div class="row"><span class="r-main"><span class="r-t">Meilleur classement</span></span><span class="r-v">#${c.me.bestRank||'—'}</span></div>
-      <div class="row"><span class="r-main"><span class="r-t">Bilan en carrière</span></span><span class="r-v">${c.me.wins}V – ${c.me.losses}D</span></div>
-      <div class="row"><span class="r-main"><span class="r-t">Saisons dans le top 10</span></span><span class="r-v">${c.top10Seasons}</span></div>
-      <div class="row"><span class="r-main"><span class="r-t">Gains en carrière</span></span><span class="r-v">${M$(c.earned)}</span></div>
-      <div class="row"><span class="r-main"><span class="r-t">Semaines à la place de n°1</span></span><span class="r-v">${c.weeksNo1}</span></div>
+      <div class="row"><span class="r-main"><span class="r-t">${TR('Meilleur classement')}</span></span><span class="r-v">#${c.me.bestRank||'—'}</span></div>
+      <div class="row"><span class="r-main"><span class="r-t">${TR('Bilan en carrière')}</span></span><span class="r-v">${TX('{w}V – {l}D', { w:c.me.wins, l:c.me.losses })}</span></div>
+      <div class="row"><span class="r-main"><span class="r-t">${TR('Saisons dans le top 10')}</span></span><span class="r-v">${c.top10Seasons}</span></div>
+      <div class="row"><span class="r-main"><span class="r-t">${TR('Gains en carrière')}</span></span><span class="r-v">${M$(c.earned)}</span></div>
+      <div class="row"><span class="r-main"><span class="r-t">${TR('Semaines à la place de n°1')}</span></span><span class="r-v">${c.weeksNo1}</span></div>
     </div>
-    ${pal.length?`<div class="sec">PALMARÈS</div><div class="panel">${pal.map(p=>
+    ${pal.length?`<div class="sec">${TR('PALMARÈS')}</div><div class="panel">${pal.map(p=>
       `<div class="row"><span class="r-main"><span class="r-t">${p[0]}</span></span><span class="r-v">${p[1]}</span></div>`).join('')}</div>`:''}
-    <div class="sec">SAISON PAR SAISON</div><div class="panel">${c.seasons.map(s=>
-      `<div class="draw-line"><span class="dl-r">${s.age} ans</span>
-       <span>${s.titles.length ? esc(s.titles.slice(0,2).join(', ')) + (s.titles.length>2?` +${s.titles.length-2}`:'') : '<span style="color:var(--txt3)">—</span>'}</span>
+    <div class="sec">${TR('SAISON PAR SAISON')}</div><div class="panel">${c.seasons.map(s=>
+      `<div class="draw-line"><span class="dl-r">${s.age} ${TR('ans')}</span>
+       <span>${s.titles.length ? esc(s.titles.slice(0,2).map(x => nomTournoi(x)).join(', ')) + (s.titles.length>2?` +${s.titles.length-2}`:'') : '<span style="color:var(--txt3)">—</span>'}</span>
        <span class="r-v">#${s.rank}</span></div>`).join('')}</div>
     ${got.length?`<div class="sec">${TR('NOUVEAUX BADGES')}</div><div class="badge-grid">${got.map(id=>{
       const b = BADGES.find(x=>x.id===id);
@@ -2411,7 +2402,7 @@ function defiScreen(){
       <div class="week-what">${TR('Même joueur, même circuit, une saison')}</div>
       <div class="week-why">${TR('Tout le monde reçoit le même joueur et le même monde aujourd\'hui. Une saison express, un score, un classement. Demain, tout change.')}</div></div>
     ${deja ? `<div class="panel" style="border-left:3px solid var(--marque-clair)">
-      <div class="r-t">${TR('Votre score du jour')} : <b>${deja.score}</b> ${TR('pts')}</div>
+      <div class="r-t">${TR('Votre score du jour')}${TR(' : ')}<b>${deja.score}</b> ${TR('pts')}</div>
       <div class="r-s">${esc(deja.nom)} · #${deja.rang} · ${deja.titres} ${TR('titres')}</div></div>` : ''}
     <button class="btn btn-primary" id="dgo">🎯 ${deja ? TR('REJOUER LE DÉFI') : TR('RELEVER LE DÉFI')}</button>
     <div id="dcl"><div class="empty">${TR('Chargement du classement…')}</div></div>`, home);
@@ -2493,7 +2484,7 @@ function classementScreen(monScore, retour){
     let h = '';
     if (monScore != null && d.rangDe != null)
       h += `<div class="panel" style="border-left:3px solid var(--marque-clair)">
-        <div class="r-t">${TR('Votre carrière')} : ${monScore} ${TR('pts')}</div>
+        <div class="r-t">${TR('Votre carrière')}${TR(' : ')}${monScore} ${TR('pts')}</div>
         <div class="r-s">${TR('Meilleure que')} <b>${d.pct}%</b> ${TR('des carrières terminées')}
         · ${TR('rang')} <b>#${d.rangDe}</b> ${TR('sur')} ${d.total}</div></div>`;
     h += `<div class="panel">` + (rows.length ? rows.map((r, i) => `
@@ -2501,7 +2492,7 @@ function classementScreen(monScore, retour){
         <span class="dl-r">${i + 1}</span>
         <span><b>${esc(r.pseudo || '—')}</b>
           <span style="color:var(--txt3)"> · ${esc(r.nom || '')} ${r.code ? '<span class=\"natcode\">' + esc(r.code) + '</span>' : ''}</span><br>
-          <span style="font-size:11px;color:var(--txt2)">#${r.best || '—'} ${TR('au mieux')} · ${r.titres || 0} ${TR('titres')}${r.chelems ? ' · ' + r.chelems + ' GC' : ''} · ${r.saisons || 0} ${TR('saisons')}</span></span>
+          <span style="font-size:11px;color:var(--txt2)">#${r.best || '—'} ${TR('au mieux')} · ${r.titres || 0} ${TR('titres')}${r.chelems ? ' · ' + r.chelems + ' ' + TR('GC') : ''} · ${r.saisons || 0} ${TR('saisons')}</span></span>
         <span class="r-v">${r.score}</span></div>`).join('')
       : `<div class="empty">${TR('Aucune carrière terminée pour l\'instant. Soyez le premier.')}</div>`) + `</div>
       <div class="p-meta">${TR('Seules les carrières suivies de bout en bout comptent. Mis à jour en continu.')}</div>`;
@@ -2517,7 +2508,7 @@ function shareScreen(c, retour){
   const txt = Share.bloc(c, Share.URL_JEU);
 
   fullScreen(`<div class="week-hero">
-      <div class="week-when">PARTAGER</div>
+      <div class="week-when">${TR('PARTAGER')}</div>
       <div class="week-what">${esc(r.nom)}</div>
       <div class="week-why">${esc(Share.accroche(r))}</div></div>
 
@@ -2544,12 +2535,12 @@ function shareScreen(c, retour){
     if (window.Stats) Stats.evt('partage', 'natif');
     if (Pub.natif){ Pub.appel('partager', { texte: txt }, 60e3); return; }
     const etat = await Share.partager(c);
-    if (etat === 'copié') flash('sh-go', '✅ COPIÉ — collez où vous voulez');
-    else if (etat === 'partagé') flash('sh-go', '✅ PARTAGÉ');
+    if (etat === 'copié') flash('sh-go', '✅ ' + TR('COPIÉ — collez où vous voulez'));
+    else if (etat === 'partagé') flash('sh-go', '✅ ' + TR('PARTAGÉ'));
   };
   $('sh-copy').onclick = () => { Share.copier(txt);
-    if (window.Stats) Stats.evt('partage', 'texte'); flash('sh-copy', '✅ COPIÉ'); };
-  $('sh-img').onclick = () => { Share.telecharger(c); flash('sh-img', '✅ IMAGE ENREGISTRÉE'); };
+    if (window.Stats) Stats.evt('partage', 'texte'); flash('sh-copy', '✅ ' + TR('COPIÉ')); };
+  $('sh-img').onclick = () => { Share.telecharger(c); flash('sh-img', '✅ ' + TR('IMAGE ENREGISTRÉE')); };
 
   Share.RESEAUX.forEach(n => {
     const b = el('button', 'chip', `${n.icon} ${n.nom}`);
@@ -2565,7 +2556,7 @@ function shareScreen(c, retour){
     cv.style.borderRadius = '12px'; cv.style.display = 'block';
     $('sh-prev').appendChild(cv);
   } catch (e){
-    $('sh-prev').innerHTML = `<div class="empty">Aperçu indisponible sur ce navigateur.</div>`;
+    $('sh-prev').innerHTML = `<div class="empty">${TR('Aperçu indisponible sur ce navigateur.')}</div>`;
   }
 }
 
@@ -2576,7 +2567,7 @@ function fullScreen(html, back){
   // capté par le résidu et l'écran affiché se retrouvait avec des boutons morts.
   // Les deux entrées vers sc-match passent par renderMatch(), qui reconstruit tout.
   const mc = $('match-ctrl'); if (mc) mc.innerHTML = '';
-  $('full-body').innerHTML = (back ? `<button class="btn-back" id="fb">← Retour</button>` : '') + html;
+  $('full-body').innerHTML = (back ? `<button class="btn-back" id="fb">${TR('← Retour')}</button>` : '') + html;
   show('sc-full');
   // Sans ça, on arrive au milieu d'un écran long en gardant le défilement du précédent,
   // et le bouton d'action peut se retrouver hors de vue : le jeu paraît bloqué.
@@ -2587,7 +2578,7 @@ function fullScreen(html, back){
 }
 function badgesHtml(){
   const owned = Store.get('badges', []);
-  return `<h2 class="pick-title">BADGES · ${owned.length}/${BADGES.length}</h2>` +
+  return `<h2 class="pick-title">${TR('BADGES')} · ${owned.length}/${BADGES.length}</h2>` +
     BADGE_CATS.map(cat => {
       const list = BADGES.filter(b => b.cat === cat.id);
       if (!list.length) return '';
@@ -2624,15 +2615,15 @@ function palmaresHtml(){
   const diffs = Career.DIFFS || [];
   return `<div class="week-hero"><div class="week-when">${TR('PALMARÈS')}</div>
       <div class="week-what">${list.length} ${list.length > 1 ? TR('carrières') : TR('carrière')}</div>
-      <div class="week-why">${TR('Votre meilleure')} : <b>${esc(meilleure.name)}</b> ${meilleure.flag || ''} — ${meilleure.score} ${TR('pts')}</div></div>
+      <div class="week-why">${TR('Votre meilleure')}${TR(' : ')}<b>${esc(meilleure.name)}</b> ${meilleure.flag || ''} — ${meilleure.score} ${TR('pts')}</div></div>
     <div class="sec">${TR('VOS RECORDS')}</div>
     <div class="prec-grille">${rec.map(r => `<div class="prec"><div class="prec-v">${r[1]}</div><div class="prec-l">${r[0]}</div></div>`).join('')}</div>
     <div class="sec">${TR('VOS CARRIÈRES')}</div>` +
     list.map(p => `<div class="panel pal${p === meilleure ? ' pal-top' : ''}">
         ${p.look ? `<span class="pal-ava">${visageSvg(p.look, 46)}</span>` : `<span class="pal-ava pal-vide"></span>`}
         <span class="pal-corps"><span class="pal-nom">${esc(p.name)} ${p.flag || ''}</span>
-          <span class="pal-tier">${esc(p.tier || '')}${p.diff ? ' · ' + TR('niveau') + ' ' + TR((diffs[p.diff] || {}).name || '') : ''}${p.mode === 'express' ? ' · Express' : ''}</span>
-          <span class="pal-meta">#${p.best || '—'} ${TR('au mieux')} · ${p.titres != null ? p.titres + ' ' + TR('titres') + ' · ' : ''}${p.slams} GC${p.no1 ? ' · ' + p.no1 + ' ' + TR('sem. n°1') : ''} · ${TR('retraite à')} ${p.age} ${TR('ans')}</span></span>
+          <span class="pal-tier">${esc(p.tier || '')}${p.diff ? ' · ' + TR('niveau') + ' ' + TR((diffs[p.diff] || {}).name || '') : ''}${p.mode === 'express' ? ' · ' + TR('Express') : ''}</span>
+          <span class="pal-meta">#${p.best || '—'} ${TR('au mieux')} · ${p.titres != null ? p.titres + ' ' + TR('titres') + ' · ' : ''}${p.slams} ${TR('GC')}${p.no1 ? ' · ' + p.no1 + ' ' + TR('sem. n°1') : ''} · ${TR('retraite à')} ${p.age} ${TR('ans')}</span></span>
         <span class="r-v">${p.score}</span></div>`).join('');
 }
 

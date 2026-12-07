@@ -200,9 +200,9 @@ function weeklyCost(c){
   return v;
 }
 function canHire(c, role, s){
-  if (s.minRank && c.me.rank > s.minRank) return 'Classement insuffisant';
+  if (s.minRank && c.me.rank > s.minRank) return tx('Classement insuffisant');
   if (weeklyCost(c) - staffOf(c, role).cost + s.cost > c.money / 8 && s.cost > 0)
-    return 'Trop cher pour vos finances';
+    return tx('Trop cher pour vos finances');
   return null;
 }
 
@@ -285,7 +285,7 @@ function train(c, trainingId, intensityId){
     c.fitness = clamp(c.fitness + BAL.fatigueRecover * 1.9 * staffFx(c,'recover'), 0, 100);
     healBody(c, 2.4);
     c.moral = clamp(c.moral + 4, 0, 100);
-    log.push({ txt:'Semaine de récupération complète', good:true });
+    log.push({ txt:tx('Semaine de récupération complète'), good:true });
     return log;
   }
   if (tr.id === 'lessons'){
@@ -294,8 +294,8 @@ function train(c, trainingId, intensityId){
     c.fitness = clamp(c.fitness + 2, 0, 100);
     healBody(c, 0.6);
     c.moral = clamp(c.moral - 2, 0, 100);
-    log.push({ txt:`Cours donn\u00e9s en club : ${money(fee)}`, good:true });
-    log.push({ txt:'Une semaine sans progresser', good:false });
+    log.push({ txt:tx('Cours donnés en club : {m}', { m: money(fee) }), good:true });
+    log.push({ txt:tx('Une semaine sans progresser'), good:false });
     return log;
   }
   if (tr.id === 'exho'){
@@ -303,8 +303,8 @@ function train(c, trainingId, intensityId){
     c.money += fee; c.earned += fee;
     c.fitness = clamp(c.fitness - 5, 0, 100);
     stressBody(c, 1.0, []);
-    log.push({ txt:`Exhibition disputée : ${money(fee)} de cachet`, good:true });
-    if (R() < 0.05) { const inj = rollInjury(c, 0.6); if (inj) log.push({ txt:'Blessure pendant l\'exhibition', good:false }); }
+    log.push({ txt:tx('Exhibition disputée : {m} de cachet', { m: money(fee) }), good:true });
+    if (R() < 0.05) { const inj = rollInjury(c, 0.6); if (inj) log.push({ txt:tx('Blessure pendant l\'exhibition'), good:false }); }
     return log;
   }
 
@@ -332,13 +332,11 @@ function train(c, trainingId, intensityId){
     // Le silence faisait croire à un bug. On nomme la cause réelle.
     const capNow = effPot(c);
     if (c.me.age > c.me.peak + 2)
-      log.push({ txt:'À ' + c.me.age + ' ans, l\'entraînement entretient plus qu\'il ne construit : '
-        + 'il freine le déclin, il ne fait plus progresser.', good:false });
+      log.push({ txt:tx('À {a} ans, l\'entraînement entretient plus qu\'il ne construit : il freine le déclin, il ne fait plus progresser.', { a: c.me.age }), good:false });
     else if (lvl >= capNow - 0.8)
-      log.push({ txt:'Vous êtes à votre plafond (' + capNow + '). Le talent ne s\'entraîne pas — '
-        + 'seul un meilleur encadrement peut encore le relever un peu.', good:false });
+      log.push({ txt:tx('Vous êtes à votre plafond ({c}). Le talent ne s\'entraîne pas — seul un meilleur encadrement peut encore le relever un peu.', { c: capNow }), good:false });
     else
-      log.push({ txt:'Aucun progrès mesurable cette semaine', good:false });
+      log.push({ txt:tx('Aucun progrès mesurable cette semaine'), good:false });
   }
 
   const load = tr.load * it.load;
@@ -348,7 +346,7 @@ function train(c, trainingId, intensityId){
   World.refreshLevel(c.me);
 
   const inj = rollInjury(c, load * 0.22);
-  if (inj) log.push({ txt:`Blessure à l'entraînement : ${inj.name.toLowerCase()}`, good:false });
+  if (inj) log.push({ txt:tx('Blessure à l\'entraînement : {z}', { z: inj.name.toLowerCase() }), good:false });
   return log;
 }
 
@@ -359,7 +357,7 @@ function rehabWeek(c){
   c.moral = clamp(c.moral - 1.5, 0, 100);
   if (c.me.injury && R() < 0.10 * rec){
     c.me.injuredUntil--;                       // rééducation qui avance plus vite que prévu
-    return 'La rééducation avance plus vite que prévu.';
+    return tx('La rééducation avance plus vite que prévu.');
   }
   return null;
 }
@@ -565,13 +563,13 @@ function resolveQuali(c, iWon){
     c.money += st.prize; c.earned += st.prize; c.careerPrize += st.prize;
     c.seasonLog.prize += st.prize;
     World.clearWeek(c.world, c.me);
-    say(c, tx('Qualifications perdues — {x}', { x: st.t.name }),
+    say(c, tx('Qualifications perdues — {x}', { x: nomTournoi(st.t.name) }),
         tx('Éliminé au tour {n} des qualifications. Une semaine de voyage pour rien, et la note d\'hôtel à payer.', { n: st.quali.round + 1 }), 'bad');
     return;
   }
   st.quali.round++;
   if (st.quali.round >= st.quali.total){
-    say(c, tx('Qualifié — {x}', { x: st.t.name }),
+    say(c, tx('Qualifié — {x}', { x: nomTournoi(st.t.name) }),
         tx('Vous passez les qualifications et entrez dans le tableau principal.'), 'good');
     buildMainDraw(c, st);
   } else {
@@ -581,12 +579,12 @@ function resolveQuali(c, iWon){
 
 function roundName(st, r){
   const left = st.rounds - r;
-  if (left === 1) return 'Finale';
-  if (left === 2) return 'Demi-finale';
-  if (left === 3) return 'Quart de finale';
-  if (left === 4) return 'Huitième de finale';
+  if (left === 1) return tx('Finale');
+  if (left === 2) return tx('Demi-finale');
+  if (left === 3) return tx('Quart de finale');
+  if (left === 4) return tx('Huitième de finale');
   const n = Math.pow(2, left - 1);          // un tableau de 128 commence aux 64es
-  return `${n}es de finale`;
+  return tx('{n}es de finale', { n, m: n * 2 });
 }
 
 /* Joue tous les autres matchs du tour, puis construit le tour suivant. */
@@ -648,18 +646,18 @@ function finishTournament(c){
     const left = st.rounds - st.myRoundsWon;
     if (left === 0){
       c.medals++; c.olympic++;
-      say(c, tx('MÉDAILLE D\'OR — {x}', { x: t.name }),
+      say(c, tx('MÉDAILLE D\'OR — {x}', { x: nomTournoi(t.name) }),
           tx('Champion olympique. L\'hymne, le drapeau, et quelque chose que ni le classement ni l\'argent ne pourront jamais vous retirer.'), 'good');
       c.moral = clamp(c.moral + 22, 0, 100);
       c.rep = clamp(c.rep + 12, 0, 100);
     } else if (left === 1){
       c.medals++;
-      say(c, tx('Médaille d\'argent — {x}', { x: t.name }),
+      say(c, tx('Médaille d\'argent — {x}', { x: nomTournoi(t.name) }),
           tx('Finale olympique perdue. Vous serez le seul à trouver que c\'est une déception.'), 'good');
       c.moral = clamp(c.moral + 10, 0, 100); c.rep = clamp(c.rep + 7, 0, 100);
     } else if (left === 2 && R() < 0.5){
       c.medals++;
-      say(c, tx('Médaille de bronze — {x}', { x: t.name }),
+      say(c, tx('Médaille de bronze — {x}', { x: nomTournoi(t.name) }),
           tx('Vous gagnez le match pour la troisième place. Une médaille olympique reste une médaille olympique.'), 'good');
       c.moral = clamp(c.moral + 8, 0, 100); c.rep = clamp(c.rep + 4, 0, 100);
     }
@@ -669,13 +667,13 @@ function finishTournament(c){
     World.recordTitle(c.me, t, w.year);
     c.seasonLog.titles.push(t.name);
     t.history[w.year] = c.me.name;
-    say(c, tx('TITRE — {x}', { x: t.name }), tx('Vous remportez {x} ({t}). {p} points, {m}.', { x: t.name, t: tier.name, p: pts, m: money(prize) }), 'good');
+    say(c, tx('TITRE — {x}', { x: nomTournoi(t.name) }), tx('Vous remportez {x} ({t}). {p} points, {m}.', { x: nomTournoi(t.name), t: tier.name, p: pts, m: money(prize) }), 'good');
     c.moral = clamp(c.moral + 12, 0, 100);
   } else if (st.myRoundsWon >= st.rounds - 1 && t.tier === 'slam'){
     c.slamFinals++;
   }
   if (t.tier === 'slam' && st.myRoundsWon >= st.rounds - 1 && !iWonAll)
-    say(c, tx('Finale perdue — {x}', { x: t.name }), tx('Si près. {p} points et {m}, mais le trophée était à portée de main.', { p: pts, m: money(prize) }), 'bad');
+    say(c, tx('Finale perdue — {x}', { x: nomTournoi(t.name) }), tx('Si près. {p} points et {m}, mais le trophée était à portée de main.', { p: pts, m: money(prize) }), 'bad');
 
   // On termine le tableau pour le reste du circuit.
   let cur = st.slots[st.slots.length - 1].slice();
@@ -739,41 +737,41 @@ function scout(c, opp, surf){
   let tactic = 'balanced';
 
   // L'aile faible : la première chose qu'on cherche chez un adversaire.
-  if (o.fh >= o.bh + 5){ notes.push({ txt:`Son revers est nettement en retrait de son coup droit. Insistez dessus.`, good:true }); }
-  else if (o.bh >= o.fh + 5){ notes.push({ txt:`Son revers est son meilleur côté — évitez de le nourrir.`, good:false }); }
+  if (o.fh >= o.bh + 5){ notes.push({ txt:tx(`Son revers est nettement en retrait de son coup droit. Insistez dessus.`), good:true }); }
+  else if (o.bh >= o.fh + 5){ notes.push({ txt:tx(`Son revers est son meilleur côté — évitez de le nourrir.`), good:false }); }
 
   if (o.srv >= my.ret + 8){
-    notes.push({ txt:`Il sert très fort : les occasions de break seront rares. Vos jeux de service sont votre seule marge.`, good:false });
+    notes.push({ txt:tx(`Il sert très fort : les occasions de break seront rares. Vos jeux de service sont votre seule marge.`), good:false });
     tactic = 'serve';
   } else if (o.srv <= my.ret - 6){
-    notes.push({ txt:`Son service est prenable. Avancez sur la seconde balle.`, good:true });
+    notes.push({ txt:tx(`Son service est prenable. Avancez sur la seconde balle.`), good:true });
     tactic = 'return';
   }
 
   if (o.sta <= my.sta - 7){
-    notes.push({ txt:`Son endurance décroche : allongez les échanges, il craquera avant vous.`, good:true });
+    notes.push({ txt:tx(`Son endurance décroche : allongez les échanges, il craquera avant vous.`), good:true });
     tactic = 'defend';
   } else if (o.sta >= my.sta + 8){
-    notes.push({ txt:`Il tiendra plus longtemps que vous. Ne cherchez pas la guerre d'usure.`, good:false });
+    notes.push({ txt:tx(`Il tiendra plus longtemps que vous. Ne cherchez pas la guerre d'usure.`), good:false });
     if (tactic === 'balanced') tactic = 'attack';
   }
 
   if (o.vol <= 58 && my.vol >= 62){
-    notes.push({ txt:`Il est mal à l'aise au filet et sur les balles courtes.`, good:true });
+    notes.push({ txt:tx(`Il est mal à l'aise au filet et sur les balles courtes.`), good:true });
     if (tactic === 'balanced') tactic = 'net';
   }
 
-  if (o.men >= 78) notes.push({ txt:`Redoutable dans les moments décisifs : ne comptez pas sur lui pour craquer.`, good:false });
-  else if (o.men <= 60) notes.push({ txt:`Il tremble sur les points importants. Faites durer le match.`, good:true });
+  if (o.men >= 78) notes.push({ txt:tx(`Redoutable dans les moments décisifs : ne comptez pas sur lui pour craquer.`), good:false });
+  else if (o.men <= 60) notes.push({ txt:tx(`Il tremble sur les points importants. Faites durer le match.`), good:true });
 
   const sa = (opp.surf && opp.surf[surf]) || 0, sm = (me.surf && me.surf[surf]) || 0;
-  if (sa <= -3) notes.push({ txt:`Cette surface ne lui convient pas.`, good:true });
-  else if (sa >= 4) notes.push({ txt:`C'est sa surface de prédilection.`, good:false });
+  if (sa <= -3) notes.push({ txt:tx(`Cette surface ne lui convient pas.`), good:true });
+  else if (sa >= 4) notes.push({ txt:tx(`C'est sa surface de prédilection.`), good:false });
 
-  if (opp.form >= 78) notes.push({ txt:`Il arrive en pleine confiance.`, good:false });
-  else if (opp.form <= 48) notes.push({ txt:`Il traverse une mauvaise passe.`, good:true });
+  if (opp.form >= 78) notes.push({ txt:tx(`Il arrive en pleine confiance.`), good:false });
+  else if (opp.form <= 48) notes.push({ txt:tx(`Il traverse une mauvaise passe.`), good:true });
 
-  if (opp.id === c.rival.id) notes.push({ txt:`C'est votre rival de toujours. Ce match-là ne ressemble à aucun autre.`, good:null });
+  if (opp.id === c.rival.id) notes.push({ txt:tx(`C'est votre rival de toujours. Ce match-là ne ressemble à aucun autre.`), good:null });
 
   return {
     opp, cmp, notes, tactic,
@@ -798,41 +796,43 @@ function makeObjective(c){
   const target = STEPS.filter(x => x >= raw)[0] || STEPS[STEPS.length - 1];
   if (r > target + 3)
     cands.push({ type:'rank', target,
-      label:`Terminer la saison dans le top ${target}`,
-      why:'Votre équipe a fixé la barre.', w: 30 });
+      label:tx('Terminer la saison dans le top {n}', { n: target }),
+      why:tx('Votre équipe a fixé la barre.'), w: 30 });
 
   if (!c.me.points)
     cands.push({ type:'points', target:1,
-      label:'Marquer vos premiers points au classement mondial',
-      why:'Tout commence par là.', w: 40 });
+      label:tx('Marquer vos premiers points au classement mondial'),
+      why:tx('Tout commence par là.'), w: 40 });
 
   if (r > 400){
     const nw = Math.max(8, Math.round((c.me.wins ? 12 : 10)));
     cands.push({ type:'wins', target:nw,
-      label:`Gagner ${nw} matchs dans la saison`,
-      why:'Avant les points, il faut des victoires.', w: 26 });
+      label:tx('Gagner {n} matchs dans la saison', { n: nw }),
+      why:tx('Avant les points, il faut des victoires.'), w: 26 });
   }
 
   if (r <= 400){
     const n = r <= 15 ? 4 : r <= 60 ? 2 : 1;
     cands.push({ type:'titles', target:n,
-      label:`Remporter ${n} titre${n>1?'s':''} cette saison`,
-      why:'Les résultats se comptent en trophées.', w: 22 });
+      label:n > 1 ? tx('Remporter {n} titres cette saison', { n }) : tx('Remporter {n} titre cette saison', { n }),
+      why:tx('Les résultats se comptent en trophées.'), w: 22 });
   }
   if (r <= 150){
     cands.push({ type:'slam', target: r <= 25 ? 5 : r <= 70 ? 3 : 2,
-      label:`Atteindre au moins ${r<=25?'les quarts':r<=70?'le troisième tour':'le deuxième tour'} d'un Grand Chelem`,
-      why:'C\'est là qu\'on juge une saison.', w: 20 });
+      label:r<=25 ? tx('Atteindre au moins les quarts d\'un Grand Chelem')
+          : r<=70 ? tx('Atteindre au moins le troisième tour d\'un Grand Chelem')
+          : tx('Atteindre au moins le deuxième tour d\'un Grand Chelem'),
+      why:tx('C\'est là qu\'on juge une saison.'), w: 20 });
   }
   if (c.money < 0.02){
     cands.push({ type:'money', target:0,
-      label:'Terminer la saison avec des comptes à l\'équilibre',
-      why:'Votre agent est formel : ça ne peut plus durer.', w: 26 });
+      label:tx('Terminer la saison avec des comptes à l\'équilibre'),
+      why:tx('Votre agent est formel : ça ne peut plus durer.'), w: 26 });
   }
   if (r > 250){
     cands.push({ type:'points', target: Math.max(15, Math.round((c.me.points || 0) * 1.8 + 20)),
-      label:`Atteindre ${Math.max(15, Math.round((c.me.points||0) * 1.8 + 20))} points au classement`,
-      why:'Il faut sortir de cette zone.', w: 24 });
+      label:tx('Atteindre {n} points au classement', { n: Math.max(15, Math.round((c.me.points||0) * 1.8 + 20)) }),
+      why:tx('Il faut sortir de cette zone.'), w: 24 });
   }
 
   const tot = cands.reduce((s2, x) => s2 + x.w, 0);
@@ -888,8 +888,8 @@ function beginWeek(c){
       const status = World.entryStatus(w, t, c.me);
       if (status === 'no'){
         clearEntry(c, w.week);
-        say(c, tx('Inscription refusée — {x}', { x: t.name }),
-            tx('Votre classement (#{r}) ne suffit plus pour {x}. Vous êtes hors du tableau.', { r: c.me.rank, x: t.name }), 'bad');
+        say(c, tx('Inscription refusée — {x}', { x: nomTournoi(t.name) }),
+            tx('Votre classement (#{r}) ne suffit plus pour {x}. Vous êtes hors du tableau.', { r: c.me.rank, x: nomTournoi(t.name) }), 'bad');
         return { type:'free', bumped:true };
       }
       return { type:'tournament', t, status, span: t.span || 1 };
@@ -1069,21 +1069,21 @@ function resolveDavisTie(c, iWon){
   matchXP(c, opp, iWon);
 
   if (iWon) tie.score[0]++; else tie.score[1]++;
-  tie.mine.push({ label:'Votre simple', txt:`${c.me.name} — ${opp.name}`, won:iWon });
+  tie.mine.push({ label:tx('Votre simple'), txt:`${c.me.name} — ${opp.name}`, won:iWon });
 
   // Deuxieme simple : votre coequipier contre le leur.
   const mate = st.mine.squad.find(p => !p.isHuman) || st.mine.squad[0];
   const oppMate = st.tie.opp.squad.filter(p => p.id !== opp.id)[0] || opp;
   const w2 = MatchEngine.quickWin(mate, oppMate, st.t.surf);
   if (w2) tie.score[0]++; else tie.score[1]++;
-  tie.mine.push({ label:'Deuxième simple', txt:`${mate.name} — ${oppMate.name}`, won:w2 });
+  tie.mine.push({ label:tx('Deuxième simple'), txt:`${mate.name} — ${oppMate.name}`, won:w2 });
 
   // Le double, decide par la profondeur de l'equipe.
   const depth = a => a.squad.slice(2).reduce((s,p) => s + (p._lvl || 60), 0) / Math.max(1, a.squad.slice(2).length);
   const dm = depth(st.mine) + rand(-4, 4), doo = depth(st.tie.opp) + rand(-4, 4);
   const wd = dm >= doo;
   if (wd) tie.score[0]++; else tie.score[1]++;
-  tie.mine.push({ label:'Double', txt:'Paire nationale', won:wd });
+  tie.mine.push({ label:tx('Double'), txt:tx('Paire nationale'), won:wd });
 
   tie.resolved = true;
   const tieWon = tie.score[0] > tie.score[1];
@@ -1203,7 +1203,7 @@ function fastForward(c, weeks, opt){
     if (wk.type === 'injured'){
       rehabWeek(c);
       const ri = endWeek(c, null);
-      log.push({ week: c.world.week, txt: `Rééducation (${wk.weeks} sem. restantes)` });
+      log.push({ week: c.world.week, txt: tx('Rééducation ({n} sem. restantes)', { n: wk.weeks }) });
       done++;
       if (ri.newYear) return { stop:'season', season:ri.season, log, done };
       continue;
@@ -1217,9 +1217,9 @@ function fastForward(c, weeks, opt){
       }
       const st = quickTournament(c, wk.t, wk.status).st;
       const res = st.davis
-        ? (st.out ? 'éliminé' : 'qualifié')
-        : (st.out ? (st.phase === 'quali' ? 'sorti en qualifs' : `${st.myRoundsWon} tour(s)`) : 'VAINQUEUR');
-      log.push({ week: c.world.week, txt: `${wk.t.name} — ${res}`,
+        ? (st.out ? tx('éliminé') : tx('qualifié'))
+        : (st.out ? (st.phase === 'quali' ? tx('sorti en qualifs') : tx('{n} tour(s)', { n: st.myRoundsWon })) : tx('VAINQUEUR'));
+      log.push({ week: c.world.week, txt: `${nomTournoi(wk.t.name)} — ${res}`,
                  pts: st.pts, prize: st.prize, good: !st.out });
       const tid = wk.t.id;
       c.tour = null;
@@ -1353,12 +1353,12 @@ function expressAdvance(c){
 
 function expressLine(c, st){
   const t = st.t, tier = TIERS[t.tier];
-  if (st.davis) return { name:t.name, res: st.out ? 'éliminés' : 'qualifiés', good:!st.out, pts:0, surf:t.surf };
+  if (st.davis) return { name:t.name, res: st.out ? tx('éliminés') : tx('qualifiés'), good:!st.out, pts:0, surf:t.surf };
   const left = st.rounds - st.myRoundsWon;
   const res = st.out
-    ? (st.phase === 'quali' ? 'qualifications'
-      : left === 1 ? 'finale' : left === 2 ? 'demi-finale' : left === 3 ? 'quart'
-      : `${st.myRoundsWon} tour${st.myRoundsWon>1?'s':''}`)
+    ? (st.phase === 'quali' ? tx('qualifications')
+      : left === 1 ? tx('finale') : left === 2 ? tx('demi-finale') : left === 3 ? tx('quart')
+      : st.myRoundsWon > 1 ? tx('{n} tours', { n: st.myRoundsWon }) : tx('{n} tour', { n: st.myRoundsWon }))
     : 'VAINQUEUR';
   return { name:t.name, tier:tier.short, res, good:!st.out || left <= 2,
            pts:st.pts, prize:st.prize, surf:t.surf };
@@ -1386,11 +1386,11 @@ function retirementPressure(c){
     const zones = BODY_PARTS.filter(b => c.body[b.k] < 45)
       .sort((a2, b2) => c.body[a2.k] - c.body[b2.k]).slice(0, 3)
       .map(b => b.name.toLowerCase());
-    reasons.push('Votre corps ne suit plus : ' + zones.join(', ') + '.');
+    reasons.push(tx('Votre corps ne suit plus : {z}.', { z: zones.join(', ') }));
   }
-  if (rank > 300 && age >= 31) reasons.push(`Vous êtes ${rank}e mondial et les invitations se raréfient.`);
-  if (c.money < -0.05) reasons.push('Vos finances ne supportent plus une saison de plus.');
-  if (age >= 35) reasons.push(`À ${age} ans, chaque saison est un sursis.`);
+  if (rank > 300 && age >= 31) reasons.push(tx('Vous êtes {r}e mondial et les invitations se raréfient.', { r: rank }));
+  if (c.money < -0.05) reasons.push(tx('Vos finances ne supportent plus une saison de plus.'));
+  if (age >= 35) reasons.push(tx('À {a} ans, chaque saison est un sursis.', { a: age }));
   if (!reasons.length) return null;
   return { age, reasons, forced: age >= BAL.ageMax };
 }
@@ -1493,7 +1493,7 @@ function endSeason(c){
   if (rv && !rv.retired){
     const d = (c.me.rank || 1600) - (rv.rank || 1600);
     const pool = d > 60 ? RIVAL_NEWS.ahead : d < -60 ? RIVAL_NEWS.behind : RIVAL_NEWS.close;
-    s.rivalNews = pick(pool).replace('{rival}', rv.name);
+    s.rivalNews = tx(pick(pool)).replace('{rival}', rv.name);
   }
 
   c.seasonLog = { w:0, l:0, pts:0, prize:0, titles:[], surfs:[], injuries:0, injWeeks:0 };
@@ -1581,25 +1581,25 @@ function applyFx(c, fx){
   for (const k in fx){
     const v = fx[k];
     switch (k){
-      case 'f':  push('Fond de court', Math.max(add('fh', v), add('bh', v))); break;
-      case 's':  push('Service', add('srv', v)); break;
-      case 'p':  push('Physique', Math.max(add('spd', v), add('sta', v))); break;
-      case 'm':  push('Mental', add('men', v)); break;
+      case 'f':  push(tx('Fond de court'), Math.max(add('fh', v), add('bh', v))); break;
+      case 's':  push(tx('Service'), add('srv', v)); break;
+      case 'p':  push(tx('Physique'), Math.max(add('spd', v), add('sta', v))); break;
+      case 'm':  push(tx('Mental'), add('men', v)); break;
       case 'srv': case 'ret': case 'fh': case 'bh': case 'vol': case 'spd': case 'sta': case 'men':
         push(ATTRS.find(a => a.k === k).name, add(k, v)); break;
-      case 'rep':  c.rep  = clamp(c.rep + v, 0, 100);  push('Notoriété', v); break;
-      case 'mor':  c.moral= clamp(c.moral + v, 0, 100);push('Moral', v); break;
-      case 'form': c.fitness = clamp(c.fitness + v, 0, 100); push('Fraîcheur', v); break;
-      case 'disc': c.disc = clamp(c.disc + v, 0, 100); push('Discipline', v); break;
+      case 'rep':  c.rep  = clamp(c.rep + v, 0, 100);  push(tx('Notoriété'), v); break;
+      case 'mor':  c.moral= clamp(c.moral + v, 0, 100);push(tx('Moral'), v); break;
+      case 'form': c.fitness = clamp(c.fitness + v, 0, 100); push(tx('Fraîcheur'), v); break;
+      case 'disc': c.disc = clamp(c.disc + v, 0, 100); push(tx('Discipline'), v); break;
       case 'body': BODY_PARTS.forEach(b => c.body[b.k] = clamp(c.body[b.k] + v, 0, 100));
-                   push('État du corps', v); break;
+                   push(tx('État du corps'), v); break;
       case 'money': c.money += v; if (v>0) c.earned += v;
                     log.push({ label:'', v, unit:'money' }); break;
       case 'inj': {
         const part = weakestPart(c);
         c.me.injuredUntil = c.world.absWeek + v;
-        c.me.injury = { part:part.k, name:part.name, level:'strain', label:'Blessure', weeks:v, total:v };
-        log.push({ label:'Indisponibilité', v, unit:' sem.' }); break; }
+        c.me.injury = { part:part.k, name:part.name, level:'strain', label:tx('Blessure'), weeks:v, total:v };
+        log.push({ label:tx('Indisponibilité'), v, unit:' sem.' }); break; }
       case 'clay': case 'hard': case 'grass':
         me.surf[k] = clamp(me.surf[k] + v, -16, 16);
         push(SURFACES[k].short, v); break;
@@ -1607,7 +1607,7 @@ function applyFx(c, fx){
       case 'worstSurf': { const b = worstSurf(c); me.surf[b] = clamp(me.surf[b]+v,-16,16); push(SURFACES[b].short, v); break; }
       case 'otherSurf': { const b = bestSurf(c);
         ['clay','hard','grass'].forEach(k2 => { if (k2!==b) me.surf[k2] = clamp(me.surf[k2]+v,-16,16); });
-        push('Autres surfaces', v); break; }
+        push(tx('Autres surfaces'), v); break; }
       case 'trait':
         if (!c.traits.includes(v) && TRAITS[v]){ c.traits.push(v);
           log.push({ label: TRAITS[v].icon + ' ' + TRAITS[v].name, v:0, unit:'trait' }); }
@@ -1619,16 +1619,16 @@ function applyFx(c, fx){
           const k2 = c.rival.id;
           c.h2h[k2] = c.h2h[k2] || { w:0, l:0, name:c.rival.name };
           c.h2h[k2].w += v;
-          log.push({ label:'Ascendant sur ' + c.rival.name, v, unit:'h2h' });
+          log.push({ label:tx('Ascendant sur {x}', { x: c.rival.name }), v, unit:'h2h' });
         }
         break;
       case 'clutchRival':
         c.clutchVsRival = (c.clutchVsRival || 0) + v;
-        push('Sang-froid face au rival', v); break;
+        push(tx('Sang-froid face au rival'), v); break;
       /* Un bonus (ou malus) de points appliqué au total de la saison. */
       case 'pts':
         c.ptsBonus = (c.ptsBonus || 0) + v;
-        log.push({ label:'Points de la saison', v: Math.round(v*100), unit:' %' });
+        log.push({ label:tx('Points de la saison'), v: Math.round(v*100), unit:' %' });
         break;
       case 'retire': c.flags.wants_retire = true; break;
     }

@@ -45,14 +45,13 @@ function fermer(){ const b = document.getElementById('consent'); if (b) b.remove
 function bandeau(){
   const d = document.createElement('div');
   d.id = 'consent';
-  d.innerHTML = `<p><b>Un cookie de mesure d'audience ?</b>
-      Il nous aide à savoir combien de personnes jouent et d'où elles viennent.
-      Le jeu fonctionne exactement pareil si vous refusez.</p>
+  d.innerHTML = `<p><b>${TR('Un cookie de mesure d\'audience ?')}</b>
+      ${TR('Il nous aide à savoir combien de personnes jouent et d\'où elles viennent. Le jeu fonctionne exactement pareil si vous refusez.')}</p>
     <div class="consent-btns">
-      <button id="c-non" type="button">Refuser</button>
-      <button id="c-oui" type="button" class="oui">Accepter</button>
+      <button id="c-non" type="button">${TR('Refuser')}</button>
+      <button id="c-oui" type="button" class="oui">${TR('Accepter')}</button>
     </div>
-    <a href="legal.html">En savoir plus</a>`;
+    <a href="legal.html">${TR('En savoir plus')}</a>`;
   document.body.appendChild(d);
   document.getElementById('c-oui').onclick = accepter;
   document.getElementById('c-non').onclick = refuser;

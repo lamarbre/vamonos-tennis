@@ -40,6 +40,7 @@ function traduireDonnees(){
   (typeof EVENTS !== 'undefined' ? EVENTS : []).forEach(e => {
     champ(e, ['text', 'cat']);
     (e.options || []).forEach(op => {
+      if (typeof op.hint === 'string') op.hintFr = op.hint;   // la couleur de l'étiquette se décide sur le français
       champ(op, ['label', 'hint']);
       (op.outcomes || []).forEach(ou => champ(ou, ['text']));
     });
@@ -62,13 +63,15 @@ function traduireDonnees(){
   if (typeof SURFACES !== 'undefined')
     Object.values(SURFACES).forEach(o => champ(o, ['name', 'short']));
   if (typeof TIERS !== 'undefined')
-    Object.values(TIERS).forEach(o => champ(o, ['name']));
+    Object.values(TIERS).forEach(o => champ(o, ['name', 'short']));
   (typeof STAFF_ROLES !== 'undefined' ? STAFF_ROLES : []).forEach(o => champ(o, ['name', 'desc']));
   if (typeof STAFF !== 'undefined')
     Object.values(STAFF).forEach(l => l.forEach(o => champ(o, ['name', 'desc'])));
   (typeof STAFF_PACKS !== 'undefined' ? STAFF_PACKS : []).forEach(o => champ(o, ['name', 'desc']));
   (typeof TRAININGS !== 'undefined' ? TRAININGS : []).forEach(o => champ(o, ['name', 'desc']));
   (typeof TRAIN_AXES !== 'undefined' ? TRAIN_AXES : []).forEach(o => champ(o, ['name', 'desc']));
+  (typeof INTENSITIES !== 'undefined' ? INTENSITIES : []).forEach(o => champ(o, ['name']));
+  (typeof SPONSOR_TYPES !== 'undefined' ? SPONSOR_TYPES : []).forEach(o => champ(o, ['name']));
   (typeof SEASON_PLANS !== 'undefined' ? SEASON_PLANS : []).forEach(o => champ(o, ['name', 'desc']));
   (typeof TACTICS !== 'undefined' ? TACTICS : []).forEach(o => champ(o, ['name', 'desc']));
   (typeof BODY_PARTS !== 'undefined' ? BODY_PARTS : []).forEach(o => champ(o, ['name']));
@@ -80,6 +83,8 @@ function traduireDonnees(){
    Les éléments porteurs de data-tr sont traduits par leur contenu français. */
 function traduirePage(){
   if (L === 'fr') return;
+  document.documentElement.lang = L;
+  document.title = t(document.title);
   document.querySelectorAll('[data-tr]').forEach(el => {
     const fr = el.getAttribute('data-tr') || el.textContent.trim();
     const tr = t(fr);
@@ -105,4 +110,7 @@ window.I18N = I18N;
 /* TR et non t : le jeu regorge de variables locales nommees t (les tournois),
    et un t global se faisait eclipser puis appeler comme une fonction. */
 window.TR = I18N.t;
+/* TX : un gabarit à emplacements {x}, pour les phrases dont l'ordre des mots
+   change d'une langue à l'autre. */
+window.TX = (fr, v) => String(I18N.t(fr)).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] !== undefined) ? v[k] : m);
 window.t = window.t || I18N.t;   /* filet pour tout appel retardataire */
