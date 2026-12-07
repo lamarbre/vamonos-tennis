@@ -619,3 +619,9 @@ body[data-surf] .mh-top{ letter-spacing:.16em; }
   #consent{ top:10px; bottom:auto; }
   @keyframes consent-in{ from{ opacity:0; transform:translateY(-14px) } to{ opacity:1; transform:none } }
 }
+
+/* ─────────── Série de jours et pastille du défi ─────────── */
+.home-serie{ text-align:center; font-size:13px; color:var(--txt2); margin:0 0 12px; }
+.home-serie b{ color:var(--gold); font-size:15px; }
+.home-serie .warn{ color:var(--warn); }
+.pastille{ display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--warn); margin-left:4px; vertical-align:middle; }

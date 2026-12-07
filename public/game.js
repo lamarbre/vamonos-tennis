@@ -96,6 +96,31 @@ document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => {
 });
 
 /* ══════════════════ ACCUEIL ══════════════════ */
+/* ═════════ Série de jours ═════════
+   Un jour compte dès qu'on lance ou reprend une partie, ou qu'on joue le défi.
+   Date locale du joueur : sa journée, pas celle du serveur. */
+const Serie = (() => {
+  const CLE = 'vamonos_serie';
+  const jour = d => { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  function lire(){
+    let s = null; try { s = JSON.parse(localStorage.getItem(CLE) || 'null'); } catch (e){}
+    s = s || { dernier:'', n:0, record:0 };
+    const hier = jour(new Date(Date.now() - 864e5));
+    // Série rompue si le dernier jour joué n'est ni aujourd'hui ni hier.
+    const vivante = s.dernier === jour() || s.dernier === hier;
+    return { dernier: s.dernier, n: vivante ? s.n : 0, record: s.record || 0, faitAujourdhui: s.dernier === jour() };
+  }
+  function marquer(){
+    const s = lire();
+    if (s.faitAujourdhui) return s;
+    const n = s.n + 1, rec = Math.max(s.record, n);
+    try { localStorage.setItem(CLE, JSON.stringify({ dernier: jour(), n, record: rec })); } catch (e){}
+    if (window.Stats) Stats.evt('serie', String(n));
+    return lire();
+  }
+  return { lire, marquer };
+})();
+
 function home(){
   const badges = Store.get('badges', []);
   const pan = Store.get('pantheon', []);
@@ -110,6 +135,7 @@ function home(){
       const c = Save.read();
       if (!c){ alert('Sauvegarde illisible.'); Save.clear(); return home(); }
       G.c = c; G.tab = 'week'; G.back = [];
+      Serie.marquer();
       // Un plan de saison ne vaut que pour son année : reprendre une sauvegarde faite
       // sur l'écran de bilan doit ramener au choix du plan, pas relancer l'année écoulée
       // avec son quota de matchs clés déjà épuisé.
@@ -120,6 +146,17 @@ function home(){
   } else bc.classList.add('hidden');
   document.querySelector('.home-meta').textContent =
     `${badges.length}/${BADGES.length} badges · ${pan.length} carrière${pan.length>1?'s':''} au Panthéon`;
+  // La série et le défi du jour, visibles dès l'accueil : la raison de revenir.
+  const se = Serie.lire(), zs = $('home-serie');
+  if (zs){
+    zs.innerHTML = se.n > 0
+      ? `🔥 <b>${se.n}</b> ${se.n > 1 ? TR('jours de suite') : TR('jour de suite')}`
+        + (se.faitAujourdhui ? '' : ` · <span class="warn">${TR('jouez aujourd\'hui pour la garder')}</span>`)
+        + (se.record > se.n ? ` · ${TR('record')} ${se.record}` : '')
+      : `🔥 ${TR('Jouez chaque jour pour lancer une série')}`;
+  }
+  let defiFait = null; try { defiFait = JSON.parse(localStorage.getItem('vamonos_defi_' + jourDefi()) || 'null'); } catch (e){}
+  if ($('btn-defi')) $('btn-defi').innerHTML = '🎯 ' + TR('Défi du jour') + (defiFait ? ' ✓' : ' <span class="pastille"></span>');
   $('btn-start').onclick = pickPseudo;
   $('btn-badges').onclick = () => fullScreen(badgesHtml(), home);
   $('btn-pantheon').onclick = () => fullScreen(pantheonHtml(), home);
@@ -273,18 +310,33 @@ function pickMode(){
     { html:`<div class="opt-name">⚡ ${TR('Carrière express')}</div>
        <div class="opt-desc">${TR('Une saison se décide en un plan. Le circuit s\'occupe du reste, et vous ne reprenez la main que sur les matchs qui comptent.')}</div>
        <div class="opt-fx">${TR('Une carrière complète en dix à quinze minutes.')}</div>`,
-      go:()=>{ G.draft.mode='express'; launch(); } },
+      go:()=>{ G.draft.mode='express'; pickDiff(); } },
     { html:`<div class="opt-name">🗓️ ${TR('Carrière complète')}</div>
        <div class="opt-desc">${TR('Semaine après semaine. Vous composez votre calendrier, vous choisissez chaque bloc de travail, vous jouez vos matchs jeu par jeu.')}</div>
        <div class="opt-fx">${TR('Plusieurs heures. C\'est le simulateur intégral.')}</div>`,
-      go:()=>{ G.draft.mode='full'; launch(); } }
+      go:()=>{ G.draft.mode='full'; pickDiff(); } }
   ]);
+}
+
+function pickDiff(){
+  G.back.push(pickMode);
+  const txt = [
+    [TR('Le circuit tel qu\'il est. Le bon choix pour une première carrière.'), TR('Score normal')],
+    [TR('Vos adversaires vous résistent davantage. Le top 10 se mérite.'), TR('Score ×1,3 au classement des vrais joueurs')],
+    [TR('Pour ceux qui ont déjà tout gagné. Un Grand Chelem devient un exploit.'), TR('Score ×1,7 au classement des vrais joueurs')]
+  ];
+  renderPick(TR('VOTRE NIVEAU'), TR('La difficulté se choisit une fois, pour toute la carrière.'),
+    Career.DIFFS.map((d, i) => ({
+      html:`<div class="opt-name">${['🎾','🔥','👑'][i]} ${TR(d.name)}</div>
+        <div class="opt-desc">${txt[i][0]}</div><div class="opt-fx">${txt[i][1]}</div>`,
+      go:()=>{ G.draft.diff = d.id; launch(); } })));
 }
 
 function launch(){
   fullScreen(`<div class="card" style="text-align:center;padding:40px 20px">
     <div class="week-what">${TR('CONSTRUCTION DU CIRCUIT')}</div>
     <p class="week-why" style="margin-top:10px">${TR('1 150 joueurs, 900 tournois, une saison entière jouée à blanc pour que le classement mondial soit réel avant votre arrivée…')}</p></div>`);
+  Serie.marquer();
   setTimeout(() => {
     G.c = Career.create(G.draft);
     G.c.mode = G.draft.mode || 'full';
@@ -1886,31 +1938,34 @@ function semaineISO(d){
   const n = Math.ceil(((x - debut) / 864e5 + 1) / 7);
   return x.getUTCFullYear() + '-S' + String(n).padStart(2, '0');
 }
+/* Le défi change chaque jour à minuit UTC : la même date pour tout le monde. */
+function jourDefi(){ return new Date().toISOString().slice(0, 10); }
 function defiScreen(){
-  const sem = semaineISO();
+  const sem = jourDefi();
   const deja = (() => { try { return JSON.parse(localStorage.getItem('vamonos_defi_' + sem) || 'null'); } catch (e){ return null; } })();
   if (window.Stats) Stats.voir('defi');
   fullScreen(`<div class="week-hero">
-      <div class="week-when">${TR('DÉFI DE LA SEMAINE')} · ${sem}</div>
+      <div class="week-when">${TR('DÉFI DU JOUR')} · ${sem}</div>
       <div class="week-what">${TR('Même joueur, même circuit, une saison')}</div>
-      <div class="week-why">${TR('Tout le monde reçoit le même joueur et le même monde cette semaine. Une saison express, un score, un classement. Lundi prochain, tout change.')}</div></div>
+      <div class="week-why">${TR('Tout le monde reçoit le même joueur et le même monde aujourd\'hui. Une saison express, un score, un classement. Demain, tout change.')}</div></div>
     ${deja ? `<div class="panel" style="border-left:3px solid var(--marque-clair)">
-      <div class="r-t">${TR('Votre score cette semaine')} : <b>${deja.score}</b> ${TR('pts')}</div>
+      <div class="r-t">${TR('Votre score du jour')} : <b>${deja.score}</b> ${TR('pts')}</div>
       <div class="r-s">${esc(deja.nom)} · #${deja.rang} · ${deja.titres} ${TR('titres')}</div></div>` : ''}
     <button class="btn btn-primary" id="dgo">🎯 ${deja ? TR('REJOUER LE DÉFI') : TR('RELEVER LE DÉFI')}</button>
     <div id="dcl"><div class="empty">${TR('Chargement du classement…')}</div></div>`, home);
   $('dgo').onclick = () => lancerDefi(sem);
   fetch('/api/defi?s=' + encodeURIComponent(sem)).then(r => r.json()).then(d => {
     const rows = d.top || [];
-    $('dcl').innerHTML = `<div class="sec">${TR('CLASSEMENT DE LA SEMAINE')} · ${d.total || 0} ${TR('participants')}</div>
+    $('dcl').innerHTML = `<div class="sec">${TR('CLASSEMENT DU JOUR')} · ${d.total || 0} ${TR('participants')}</div>
       <div class="panel">` + (rows.length ? rows.map((r, i) => `<div class="draw-line${window.Stats && r.joueur === Stats.id ? ' me' : ''}">
         <span class="dl-r">${i + 1}</span><span><b>${esc(r.pseudo || '—')}</b>
         <span style="font-size:11px;color:var(--txt2)"> · #${r.rang || '—'} · ${r.titres || 0} ${TR('titres')}</span></span>
         <span class="r-v">${r.score}</span></div>`).join('')
-        : `<div class="empty">${TR('Personne n\'a encore joué cette semaine. À vous.')}</div>`) + `</div>`;
+        : `<div class="empty">${TR('Personne n\'a encore joué aujourd\'hui. À vous.')}</div>`) + `</div>`;
   }).catch(() => { $('dcl').innerHTML = ''; });
 }
 function lancerDefi(sem){
+  Serie.marquer();
   if (window.Alea) Alea.semer('vamonos-' + sem);
   // Le joueur imposé : tiré de la graine, donc identique pour tous.
   const pick = a => a[Math.floor(Alea.R() * a.length)];
@@ -1920,7 +1975,7 @@ function lancerDefi(sem){
   if (window.Stats) Stats.evt('defi_lance', sem);
   fullScreen(`<div class="card" style="text-align:center;padding:40px 20px">
     <div class="week-what">${TR('CONSTRUCTION DU CIRCUIT')}</div>
-    <p class="week-why" style="margin-top:10px">${TR('Le même pour tout le monde cette semaine.')}</p></div>`);
+    <p class="week-why" style="margin-top:10px">${TR('Le même pour tout le monde aujourd\'hui.')}</p></div>`);
   setTimeout(() => {
     G.c = Career.create(G.draft);
     G.c.mode = 'express'; G.c.defi = sem;

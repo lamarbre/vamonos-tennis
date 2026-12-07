@@ -21,6 +21,14 @@ function money(m){
 }
 
 /* ───────────── Création ───────────── */
+/* Difficulté : un handicap de niveau appliqué au seul joueur humain en match,
+   et un multiplicateur de score en contrepartie. Réglé sur des carrières
+   simulées : à 2 points, un pilote automatique ne voit plus le top 10. */
+const DIFFS = [
+  { id:0, name:'Normal',    h:0,   mult:1 },
+  { id:1, name:'Difficile', h:1.5, mult:1.3 },
+  { id:2, name:'Légende',   h:3,   mult:1.7 }
+];
 function create(opt){
   const w = World.create({ gender: opt.gender });
 
@@ -68,6 +76,8 @@ function create(opt){
     awards: {}
   };
   if (opt.origin.flag) c.flags[opt.origin.flag] = true;
+  c.diff = (DIFFS[opt.diff] ? opt.diff : 0);
+  me.handicap = DIFFS[c.diff].h;
   // L'hygiene de vie choisie a la creation faconne discipline, fraicheur et plafond.
   if (opt.lifestyle){
     c.lifestyle = opt.lifestyle.id;
@@ -1525,7 +1535,7 @@ function careerScore(c){
          + c.top10Seasons * 3;
   if (hasCareerSlam(c)) sc += 25;
   sc += Math.max(0, World.levelOf(c.me) - 55) * 0.35;
-  return Math.round(sc);
+  return Math.round(sc * (DIFFS[c.diff || 0] || DIFFS[0]).mult);
 }
 function hasCareerSlam(c){
   const set = new Set(c.me.slams.map(s => s.name));
@@ -1708,7 +1718,7 @@ function checkBadges(c){
   return got;
 }
 
-return { create, money, say, unread, staffOf, staffFx, weeklyCost, canHire, effPot,
+return { create, DIFFS, money, say, unread, staffOf, staffFx, weeklyCost, canHire, effPot,
          checkDette, DETTE_STAFF, DETTE_FIN,
          applyStaffPack, currentStaffPack, trainingForAxis,
          bodyAvg, weakestPart, stressBody, healBody, rollInjury, isInjured, injuryWeeksLeft,

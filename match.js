@@ -13,11 +13,14 @@ const ri = (a,b) => Math.floor(a + R()*(b-a+1));
 /* ───────────── Indices de jeu dérivés des attributs ───────────── */
 function idx(p){
   const a = p.attrs;
+  /* Le handicap ne concerne que le joueur humain, en difficulté relevée :
+     ses attributs restent ceux affichés, mais le circuit lui résiste davantage. */
+  const h = p.handicap || 0;
   return {
-    srv:   0.70*a.srv + 0.30*a.fh,
-    ret:   0.68*a.ret + 0.20*a.bh + 0.12*a.spd,
-    rally: 0.38*a.fh + 0.30*a.bh + 0.32*a.spd,
-    net:   a.vol,
+    srv:   0.70*a.srv + 0.30*a.fh - h,
+    ret:   0.68*a.ret + 0.20*a.bh + 0.12*a.spd - h,
+    rally: 0.38*a.fh + 0.30*a.bh + 0.32*a.spd - h,
+    net:   a.vol - h,
     stam:  a.sta,
     men:   a.men
   };
@@ -460,7 +463,7 @@ function playSilent(m){
 /* ───────────── Résolution rapide, pour les matchs entre PNJ ───────────── */
 function effLevel(p, surf){
   return levelOf(p) + surfAff(p, surf) * 0.72 + ((p.form || 60) - 62) * 0.08
-       - (p.fatigue || 0) * 0.045;
+       - (p.fatigue || 0) * 0.045 - (p.handicap || 0);
 }
 function quickWin(a, b, surf){
   const p = 1 / (1 + Math.pow(10, (effLevel(b, surf) - effLevel(a, surf)) / 9));

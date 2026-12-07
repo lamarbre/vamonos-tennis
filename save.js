@@ -172,6 +172,7 @@ function serialize(c){
       recTier: c.recTier || null,
       lifestyle: c.lifestyle || null,
       mode: c.mode || 'full',
+      diff: c.diff || 0,
       express: c.express || null,
       objective: c.objective || null,
       ptsBonus: c.ptsBonus || 0,
@@ -218,6 +219,7 @@ function hydrate(d){
     lastResults: [], weekLog: []
   }, d.car);
   c.tour = unpackTour(d.tour, byId, w.calendar);
+  me.handicap = (Career.DIFFS[c.diff || 0] || Career.DIFFS[0]).h;
   return c;
 }
 

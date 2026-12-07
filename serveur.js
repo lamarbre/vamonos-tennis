@@ -196,7 +196,7 @@ function api(req, res, url, corps){
 
   if (url === '/api/defi'){
     const sem = String(d.semaine || d.s || '').slice(0, 12);
-    if (!/^\d{4}-S\d{2}$/.test(sem)) return json(res, 400, { erreur:'semaine' });
+    if (!/^\d{4}-(S\d{2}|\d{2}-\d{2})$/.test(sem)) return json(res, 400, { erreur:'semaine' });
     if (req.method === 'POST' && d.score != null){
       const j = String(d.joueur || '').slice(0, 40); if (!j) return json(res, 400, { erreur:'joueur' });
       const sc = Math.max(0, Math.min(99999, Number(d.score) || 0));
