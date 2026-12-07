@@ -2291,7 +2291,7 @@ function endCareer(){
     <button class="btn btn-ghost" id="hm">${TR('MENU PRINCIPAL')}</button>`);
   $('mondial').onclick = () => classementScreen(score, endCareer);
   $('share').onclick = () => shareScreen(c, endCareer);
-  $('again').onclick = pickNation;
+  $('again').onclick = pickPseudo;
   $('hm').onclick = home;
 }
 
