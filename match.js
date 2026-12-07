@@ -16,11 +16,12 @@ function idx(p){
   /* Le handicap ne concerne que le joueur humain, en difficulté relevée :
      ses attributs restent ceux affichés, mais le circuit lui résiste davantage. */
   const h = p.handicap || 0;
+  const j = p.jeu || { srv:0, ret:0, rally:0, net:0 };   // main et revers du joueur humain
   return {
-    srv:   0.70*a.srv + 0.30*a.fh - h,
-    ret:   0.68*a.ret + 0.20*a.bh + 0.12*a.spd - h,
-    rally: 0.38*a.fh + 0.30*a.bh + 0.32*a.spd - h,
-    net:   a.vol - h,
+    srv:   0.70*a.srv + 0.30*a.fh - h + j.srv,
+    ret:   0.68*a.ret + 0.20*a.bh + 0.12*a.spd - h + j.ret,
+    rally: 0.38*a.fh + 0.30*a.bh + 0.32*a.spd - h + j.rally,
+    net:   a.vol - h + j.net,
     stam:  a.sta,
     men:   a.men
   };

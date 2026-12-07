@@ -663,3 +663,24 @@ button, .opt, .tab{ touch-action: manipulation; -webkit-tap-highlight-color: tra
 .fiche-mini{ display:flex; align-items:center; gap:14px; }
 .fiche-mini .fiche-visage{ margin:0; }
 .btn[disabled]{ opacity:.45; pointer-events:none; }
+
+/* ─────────── Visages, création unique, tutoriel ─────────── */
+.tb-vis{ display:inline-block; vertical-align:middle; line-height:0; margin-right:7px; }
+.tb-vis svg{ border-radius:50%; }
+.mh-vis{ display:block; line-height:0; margin-bottom:5px; }
+.mh-vis svg{ border-radius:50%; box-shadow:0 0 0 2px rgba(255,255,255,.18); }
+.cr-g{ display:flex; flex-wrap:wrap; gap:8px; }
+.cr-o{ flex:1 1 calc(50% - 8px); min-height:44px; padding:10px 10px; border-radius:10px; font:inherit; font-size:13.5px;
+  text-align:center; cursor:pointer; background:var(--bg2); color:var(--txt2); border:1px solid var(--line); }
+.cr-g.serre{ gap:6px; }
+.cr-g.serre .cr-o{ flex:1 1 calc(33.3% - 6px); min-height:36px; font-size:12.5px; padding:5px 4px; }
+.cr-o.actif{ color:#08160F; background:var(--marque-clair); border-color:var(--marque-clair); font-weight:600; }
+.cr-d{ font-size:12.5px; line-height:1.5; color:var(--txt3); margin:8px 2px 2px; min-height:20px; }
+.cr-d b{ color:var(--txt2); font-weight:500; }
+.cr-bas{ position:sticky; bottom:10px; margin-top:20px; z-index:5; }
+.cr-bas .btn{ box-shadow:0 6px 24px rgba(0,0,0,.55); }
+.tuto{ position:fixed; inset:0; z-index:9000; background:rgba(5,10,14,.74); display:flex; align-items:flex-end;
+  justify-content:center; padding:16px; animation:fade .2s ease; }
+.tuto-c{ width:100%; max-width:440px; background:#16242F; border:1px solid var(--line); border-radius:16px; padding:18px; }
+.tuto-c .btn{ margin-top:14px; }
+.tuto-c .btn-mini{ margin-top:10px; }

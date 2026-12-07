@@ -221,6 +221,7 @@ function hydrate(d){
   }, d.car);
   c.tour = unpackTour(d.tour, byId, w.calendar);
   me.handicap = (Career.DIFFS[c.diff || 0] || Career.DIFFS[0]).h;
+  me.jeu = Career.jeuDe(c.look);
   return c;
 }
 

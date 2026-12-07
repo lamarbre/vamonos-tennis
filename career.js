@@ -29,6 +29,14 @@ const DIFFS = [
   { id:1, name:'Difficile', h:1.5, mult:1.3 },
   { id:2, name:'Légende',   h:3,   mult:1.7 }
 ];
+/* Main et revers : un petit relief, pas un avantage. Droitier à deux mains = neutre. */
+function jeuDe(look){
+  const j = { srv:0, ret:0, rally:0, net:0 };
+  if (!look) return j;
+  if (look.main === 'G'){ j.srv += 1; j.rally -= 0.5; }
+  if (look.revers === 1){ j.net += 1.5; j.ret -= 1; }
+  return j;
+}
 function create(opt){
   const w = World.create({ gender: opt.gender });
 
@@ -1718,7 +1726,7 @@ function checkBadges(c){
   return got;
 }
 
-return { create, DIFFS, money, say, unread, staffOf, staffFx, weeklyCost, canHire, effPot,
+return { create, DIFFS, jeuDe, money, say, unread, staffOf, staffFx, weeklyCost, canHire, effPot,
          checkDette, DETTE_STAFF, DETTE_FIN,
          applyStaffPack, currentStaffPack, trainingForAxis,
          bodyAvg, weakestPart, stressBody, healBody, rollInjury, isInjured, injuryWeeksLeft,

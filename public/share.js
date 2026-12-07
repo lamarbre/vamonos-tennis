@@ -127,6 +127,7 @@ function carte(c){
     x.fillText(t, px, py);
   };
 
+  if (c.look && typeof dessineVisage === 'function'){ try { dessineVisage(x, c.look, W - 72 - 170, 64, 170); } catch (e){} }
   T('VAMONOS', 72, 108, 30, '#4AC878', 800);
   T('TENNIS', 218, 108, 30, 'rgba(255,255,255,.45)', 700);
   T(r.nom, 72, 196, 66, '#FFFFFF', 700);

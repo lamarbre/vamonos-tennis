@@ -157,6 +157,8 @@ function home(){
   }
   let defiFait = null; try { defiFait = JSON.parse(localStorage.getItem('vamonos_defi_' + jourDefi()) || 'null'); } catch (e){}
   if ($('btn-defi')) $('btn-defi').innerHTML = '🎯 ' + TR('Défi du jour') + (defiFait ? ' ✓' : ' <span class="pastille"></span>');
+  const bs = $('btn-son');
+  if (bs){ bs.textContent = Son.actif ? '🔊' : '🔇'; bs.onclick = () => { bs.textContent = Son.bascule() ? '🔊' : '🔇'; Son.jouer('gagne'); }; }
   $('btn-start').onclick = pickPseudo;
   $('btn-badges').onclick = () => fullScreen(badgesHtml(), home);
   $('btn-pantheon').onclick = () => fullScreen(pantheonHtml(), home);
@@ -218,7 +220,7 @@ function pickPseudo(){
     const v = (champ.value || '').trim().slice(0, 24);
     if (window.Stats) Stats.bonjour(v || 'Anonyme');
   };
-  const partir = () => { nommer(); pickNation(); };
+  const partir = () => { nommer(); creation(); };
   /* Départ rapide : 43 % des abandons se produisaient avant la fin de la première
      saison, et neuf écrans séparaient l'arrivée du premier point joué. Ici on tire
      un joueur crédible et on part en Express — le chemin long reste à un clic. */
@@ -343,7 +345,7 @@ function launch(){
     G.c = c;
     G.c.mode = G.draft.mode || 'full';
     // Un retirage garde le visage et le nom déjà choisis : seul le talent change.
-    if (G.lookGarde) c.look = G.lookGarde; else lookDe(c);
+    c.look = G.lookGarde || lookAlea(c.me.gender);
     if (G.nomGarde) c.me.name = G.nomGarde;
     G.tab = 'week'; G.back = [];
     if (G.draft && G.draft.rapide){ demarrerPartie(); return exRapideIntro(); }
@@ -353,6 +355,7 @@ function launch(){
 /* La partie n'existe — télémétrie et sauvegarde — qu'une fois le joueur validé.
    Avant, chaque retirage créait une partie fantôme et écrasait la sauvegarde. */
 function demarrerPartie(){
+  G.c.me.jeu = Career.jeuDe(G.c.look);
   if (window.Stats) Stats.nouvellePartie(G.c, G.draft);
   autosave(true);
 }
@@ -369,7 +372,171 @@ function lookAlea(gender){
            main: Math.random() < 0.12 ? 'G' : 'D', revers: Math.random() < 0.2 ? 1 : 2 };
 }
 /* Une carrière d'avant cette version n'a pas de visage : on lui en donne un. */
-function lookDe(c){ if (!c.look) c.look = lookAlea(c.me.gender); return c.look; }
+function lookDe(c){
+  if (!c.look){ c.look = lookAlea(c.me.gender); c.look.main = 'D'; c.look.revers = 2; }   // neutre : rien ne change en match
+  return c.look;
+}
+/* Les autres joueurs du circuit : un visage stable, déduit de leur identité. */
+function lookPnj(p){
+  if (p._look) return p._look;
+  let h = 2166136261 >>> 0; const s = String(p.id) + '|' + p.name;
+  for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  const r = n => { h = (Math.imul(h ^ (h >>> 15), 2246822507) + 0x9E3779B9) >>> 0; return h % n; };
+  const coupes = (G.c && G.c.me.gender === 'w') ? [2, 3, 4, 0, 2, 3] : [0, 1, 4, 5, 0, 2];
+  return p._look = { p:r(PEAUX.length), c:coupes[r(coupes.length)], t:r(CHEVEUX.length), b: r(10) < 4 ? r(BANDEAUX.length) : -1 };
+}
+function lookPour(p){ return (G.c && p === G.c.me) ? lookDe(G.c) : lookPnj(p); }
+
+/* Le même visage, dessiné sur un canvas (image de partage). */
+function dessineVisage(x, lk, px, py, taille){
+  const peau = PEAUX[lk.p] || PEAUX[0], ch = CHEVEUX[lk.t] || CHEVEUX[0];
+  const ell = (cx, cy, rx, ry, col) => { x.fillStyle = col; x.beginPath(); x.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); x.fill(); };
+  x.save(); x.translate(px, py); x.scale(taille / 100, taille / 100);
+  x.beginPath(); x.arc(50, 50, 50, 0, Math.PI * 2); x.clip();
+  ell(50, 50, 50, 50, '#16303F');
+  x.fillStyle = '#EAF2F7'; x.fill(new Path2D('M18 100 Q20 76 50 74 Q80 76 82 100Z'));
+  x.fillStyle = peau; x.fillRect(43, 64, 14, 14);
+  ell(29.5, 48, 3.5, 5, peau); ell(70.5, 48, 3.5, 5, peau); ell(50, 46, 20, 24, peau);
+  const cap = 'M29 46 Q27 19 50 19 Q73 19 71 46 Q65 31 50 31 Q35 31 29 46Z';
+  x.fillStyle = ch;
+  if (lk.c === 0) x.fill(new Path2D(cap));
+  else if (lk.c === 1){ x.globalAlpha = 0.55; x.fill(new Path2D('M30 44 Q29 22 50 22 Q71 22 70 44 Q64 29 50 29 Q36 29 30 44Z')); x.globalAlpha = 1; }
+  else if (lk.c === 2) x.fill(new Path2D('M27 47 Q24 17 50 17 Q76 17 73 47 L75 76 Q68 79 66 71 L66 45 Q60 31 50 31 Q40 31 34 45 L34 71 Q32 79 25 76Z'));
+  else if (lk.c === 3){ ell(77, 36, 9, 9, ch); x.fill(new Path2D(cap)); }
+  else if (lk.c === 4) [[33,33,8],[42,25,9],[54,23,9],[65,28,9],[69,38,7],[30,42,6]].forEach(k => ell(k[0], k[1], k[2], k[2], ch));
+  if (lk.b >= 0){ x.fillStyle = BANDEAUX[lk.b]; x.fillRect(30, 33, 40, 5.5); }
+  ell(42, 47, 2.3, 2.3, '#1B1B1B'); ell(58, 47, 2.3, 2.3, '#1B1B1B');
+  x.strokeStyle = '#1B1B1B'; x.lineWidth = 1.8; x.lineCap = 'round'; x.stroke(new Path2D('M43.5 58 Q50 63.5 56.5 58'));
+  x.restore();
+}
+
+/* Le rival : un visage, un face-à-face, une phrase qui dit où en est l'histoire. */
+function rivalHtml(c){
+  const r = c.rival; if (!r) return '';
+  const h = c.h2h[r.id] || {}, w = h.w || 0, l = h.l || 0, f = c.me.gender === 'w';
+  let hist;
+  if (!w && !l) hist = TR('Vous ne vous êtes encore jamais affrontés. Même génération, mêmes ambitions : ça viendra.');
+  else if (w > l) hist = `${TR('Vous menez')} ${w}–${l}. ${f ? TR('Elle vous cherche.') : TR('Il vous cherche.')}`;
+  else if (l > w) hist = `${f ? TR('Elle mène') : TR('Il mène')} ${l}–${w}. ${TR('Votre bête noire, pour l\'instant.')}`;
+  else hist = `${w}–${l}. ${TR('Personne ne lâche.')}`;
+  const ecart = c.me.rank - r.rank;
+  const pos = ecart > 0 ? `${ecart} ${TR('places devant vous')}` : ecart < 0 ? `${-ecart} ${TR('places derrière vous')}` : '';
+  return `<div class="panel fiche-mini"><div class="fiche-visage">${visageSvg(lookPnj(r), 56)}</div>
+    <div><div class="r-t">⚔️ ${esc(r.name)} ${r.nation.flag}</div>
+    <div class="r-s">#${r.rank} · ${r.age} ${TR('ans')} · ${esc(r.style.short)}${pos ? ' · ' + pos : ''}<br>${hist}</div></div></div>`;
+}
+
+/* ══════════════════ SONS ══════════════════
+   Synthétisés à la volée : aucun fichier à charger. Coupables d'un simple appui. */
+const Son = (() => {
+  let ctx = null, actif = true;
+  try { actif = localStorage.getItem('vamonos_son') !== '0'; } catch (e){}
+  function ac(){
+    if (!ctx){ const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ctx = new A(); }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  function note(f, t0, d, type, vol){
+    const a = ac(); if (!a) return;
+    const o = a.createOscillator(), gn = a.createGain(), t = a.currentTime + t0;
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+    gn.gain.setValueAtTime(vol || 0.12, t); gn.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(gn); gn.connect(a.destination); o.start(t); o.stop(t + d + 0.02);
+  }
+  const SONS = {
+    frappe:   () => { note(190, 0, 0.07, 'triangle', 0.18); note(95, 0, 0.05, 'sine', 0.12); },
+    gagne:    () => { note(660, 0, 0.12); note(880, 0.10, 0.18); },
+    perdu:    () => { note(220, 0, 0.25, 'sine', 0.12); },
+    victoire: () => { [523, 659, 784, 1047].forEach((f, i) => note(f, i * 0.11, 0.24)); },
+    defaite:  () => { note(330, 0, 0.2); note(247, 0.18, 0.35); }
+  };
+  return {
+    jouer(n){ if (!actif) return; try { SONS[n] && SONS[n](); } catch (e){} },
+    get actif(){ return actif; },
+    bascule(){ actif = !actif; try { localStorage.setItem('vamonos_son', actif ? '1' : '0'); } catch (e){} return actif; }
+  };
+})();
+
+/* ══════════════════ PREMIER MATCH : TROIS BULLES ══════════════════ */
+function tutoMatch(){
+  let vu = false; try { vu = localStorage.getItem('vamonos_tuto') === '1'; } catch (e){}
+  if (vu || $('tuto') || !G.c || (G.c.seasons || []).length > 0) return;
+  const pas = [
+    [TR('Le match se joue jeu par jeu'), TR('Vous avancez avec les boutons du bas : un jeu, un set, ou tout le match d\'un coup.')],
+    [TR('Aux points décisifs, c\'est vous'), TR('Balle de break, balle de set : le match s\'arrête et vous choisissez quoi tenter. Le pourcentage est votre chance de gagner le point.')],
+    [TR('Sûr ou risqué'), TR('Un choix sûr passe plus souvent mais rapporte moins. Votre fraîcheur et votre mental font bouger ces chances.')]
+  ];
+  let i = 0;
+  const d = document.createElement('div'); d.id = 'tuto'; d.className = 'tuto';
+  const fin = () => { try { localStorage.setItem('vamonos_tuto', '1'); } catch (e){} d.remove(); };
+  const rend = () => {
+    d.innerHTML = `<div class="tuto-c"><div class="card-cat">${i + 1}/3 · ${TR('COMMENT ÇA MARCHE')}</div>
+      <div class="r-t" style="margin:6px 0">${pas[i][0]}</div><div class="card-txt">${pas[i][1]}</div>
+      <button class="btn btn-primary" id="tuto-ok">${i < 2 ? TR('SUIVANT') : TR('COMPRIS')}</button>
+      <button class="btn-mini" id="tuto-non" type="button">${TR('Passer')}</button></div>`;
+    d.querySelector('#tuto-ok').onclick = () => { if (++i > 2) fin(); else rend(); };
+    d.querySelector('#tuto-non').onclick = fin;
+  };
+  rend(); document.body.appendChild(d);
+}
+
+/* ══════════════════ CRÉATION EN UN SEUL ÉCRAN ══════════════════
+   Sept écrans successifs devenus une page : tout est pré-réglé, on change ce
+   qu'on veut, on lance. Le détail chiffré du choix courant s'affiche sous chaque
+   groupe. */
+function creation(){
+  const lg = (window.I18N && I18N.langue) || 'fr';
+  const d = G.draft = {
+    nation: NATIONS.find(n => n.code === (lg === 'es' ? 'ESP' : lg === 'en' ? 'GBR' : 'FRA')) || NATIONS[0],
+    gender:'m', style:STYLES[0], origin:ORIGINS[0], lifestyle:LIFESTYLES[0], mode:'express', diff:0 };
+  G.back = [];
+  if (window.Stats) Stats.voir('creation:unique');
+  const fxVie = l => Object.entries(l.fx).map(([k, v]) => {
+      const nm = { disc:'Discipline', form:'Fraîcheur', body:'Corps', rep:'Notoriété', mor:'Moral' }[k] || k;
+      return `${nm} ${v > 0 ? '+' : ''}${v}`; }).join(' · ') + (l.potBonus ? ` · potentiel ${l.potBonus > 0 ? '+' : ''}${l.potBonus}` : '');
+  const tDiff = [
+    [TR('Le circuit tel qu\'il est. Le bon choix pour une première carrière.'), TR('Score normal')],
+    [TR('Vos adversaires vous résistent davantage. Le top 10 se mérite.'), TR('Score ×1,3 au classement des vrais joueurs')],
+    [TR('Pour ceux qui ont déjà tout gagné. Un Grand Chelem devient un exploit.'), TR('Score ×1,7 au classement des vrais joueurs')]
+  ];
+  const GR = [
+    { k:'nation', t:TR('VOTRE NATION'), items:NATIONS, serre:true, lab:n => `${n.flag} ${n.name}`,
+      det:n => `<b>${surfLine(n.surf)}</b>` },
+    { k:'gender', t:TR('VOTRE CIRCUIT'), items:['m', 'w'], lab:v => v === 'm' ? TR('Circuit masculin') : TR('Circuit féminin'),
+      det:v => v === 'm' ? TR('Grands Chelems en trois sets gagnants. Des matchs qui peuvent durer cinq heures.')
+                         : TR('Tableaux en deux sets gagnants. Un circuit plus ouvert, où tout peut basculer en une saison.') },
+    { k:'style', t:TR('VOTRE STYLE DE JEU'), items:STYLES, lab:s => `${s.icon} ${s.name}`,
+      det:s => `${s.desc}<br><b>${surfLine(s.surf)}</b>` },
+    { k:'origin', t:TR('VOTRE FORMATION'), items:ORIGINS, lab:o => `${o.icon} ${o.name}`,
+      det:o => `${o.desc}<br><b>${ATTRS.map(a => a.name.slice(0, 3) + ' ' + o.attrs[a.k]).join(' · ')}</b>` },
+    { k:'lifestyle', t:TR('VOTRE HYGIÈNE DE VIE'), items:LIFESTYLES, lab:l => `${l.icon} ${l.name}`,
+      det:l => `${l.desc}<br><b>${fxVie(l)}</b>` },
+    { k:'mode', t:TR('VOTRE RYTHME'), items:['express', 'full'],
+      lab:v => v === 'express' ? '⚡ ' + TR('Carrière express') : '🗓️ ' + TR('Carrière complète'),
+      det:v => v === 'express'
+        ? `${TR('Une saison se décide en un plan. Le circuit s\'occupe du reste, et vous ne reprenez la main que sur les matchs qui comptent.')}<br><b>${TR('Une carrière complète en dix à quinze minutes.')}</b>`
+        : `${TR('Semaine après semaine. Vous composez votre calendrier, vous choisissez chaque bloc de travail, vous jouez vos matchs jeu par jeu.')}<br><b>${TR('Plusieurs heures. C\'est le simulateur intégral.')}</b>` },
+    { k:'diff', t:TR('VOTRE NIVEAU'), items:[0, 1, 2], lab:i => ['🎾', '🔥', '👑'][i] + ' ' + TR(Career.DIFFS[i].name),
+      det:i => `${tDiff[i][0]}<br><b>${tDiff[i][1]}</b>` }
+  ];
+  fullScreen(`<div class="week-hero"><div class="week-when">${TR('CRÉEZ VOTRE JOUEUR')}</div>
+      <div class="week-why">${TR('Tout est déjà réglé : changez ce que vous voulez, puis lancez.')}</div></div>`
+    + GR.map((gr, gi) => `<div class="sec">${gr.t}</div>
+      <div class="cr-g${gr.serre ? ' serre' : ''}" data-g="${gi}">${gr.items.map((it, i) =>
+        `<button type="button" class="cr-o${d[gr.k] === it ? ' actif' : ''}" data-i="${i}">${gr.lab(it)}</button>`).join('')}</div>
+      <div class="cr-d" id="crd-${gi}">${gr.det(d[gr.k])}</div>`).join('')
+    + `<div class="cr-bas"><button class="btn btn-primary" id="crgo">🎾 ${TR('CRÉER MON JOUEUR')}</button></div>`, home);
+  document.querySelectorAll('.cr-g').forEach(zone => {
+    const gr = GR[Number(zone.dataset.g)];
+    zone.querySelectorAll('.cr-o').forEach(b => b.onclick = () => {
+      d[gr.k] = gr.items[Number(b.dataset.i)];
+      zone.querySelectorAll('.cr-o').forEach(o => o.classList.toggle('actif', o === b));
+      $('crd-' + zone.dataset.g).innerHTML = gr.det(d[gr.k]);
+    });
+  });
+  $('crgo').onclick = launch;
+}
+
 function visageSvg(lk, taille){
   const peau = PEAUX[lk.p] || PEAUX[0], ch = CHEVEUX[lk.t] || CHEVEUX[0];
   const coupe = [
@@ -416,7 +583,7 @@ function ficheJoueur(){
     </div>
     <button class="btn btn-primary" id="fgo">🎾 ${TR('COMMENCER LA CARRIÈRE')}</button>
     <button class="btn btn-ghost" id="fre"${reste ? '' : ' disabled'}>🎲 ${TR('Retirer mon talent')} (${reste})</button>
-    <p class="p-meta" style="margin-top:12px">${TR('Le talent fixe votre plafond pour toute la carrière. Le visage, la main et le revers sont là pour le plaisir : ils ne changent pas les matchs.')}</p>`, home);
+    <p class="p-meta" style="margin-top:12px">${TR('Le talent fixe votre plafond pour toute la carrière. Gaucher : service +1, échange −0,5. Revers à une main : volée +1,5, retour −1. Droitier à deux mains : neutre.')}</p>`, home);
 
   const marque = () => {
     document.querySelectorAll('#bmain button').forEach(b => b.classList.toggle('actif', b.dataset.v === lk.main));
@@ -545,7 +712,7 @@ function wireModeSwitch(){
 /* ══════════════════ CADRE DE CARRIÈRE ══════════════════ */
 function topbar(){
   const c = G.c, me = c.me, w = c.world;
-  $('tb-name').innerHTML = esc(me.name) + ' ' + me.nation.flag;
+  $('tb-name').innerHTML = `<span class="tb-vis">${visageSvg(lookDe(c), 26)}</span>` + esc(me.name) + ' ' + me.nation.flag;
   $('tb-sub').textContent = `${me.age} ans · ${me.style.short} · sem. ${w.week}/${World.W} ${w.year}`;
   $('tb-rank').textContent = '#' + me.rank;
   const mo = $('tb-money');
@@ -1239,8 +1406,7 @@ function tabRank(){
   const around = w.ranking.slice(Math.max(0, me-4), me+4);
   body(`<div class="sec">TOP 30 MONDIAL</div><div class="panel">${w.ranking.slice(0,30).map(line).join('')}</div>
     ${me > 34 ? `<div class="sec">AUTOUR DE VOUS</div><div class="panel">${around.map(line).join('')}</div>` : ''}
-    <div class="sec">VOTRE RIVAL</div><div class="panel">${line(c.rival)}
-      <div class="p-meta">Confrontations directes : <b>${(c.h2h[c.rival.id]||{w:0}).w||0} — ${(c.h2h[c.rival.id]||{l:0}).l||0}</b></div></div>`);
+    <div class="sec">VOTRE RIVAL</div>${rivalHtml(c)}`);
 }
 
 /* ══════════════════ ONGLET PROGRÈS ══════════════════
@@ -1402,6 +1568,7 @@ function tabMe(){
   body(`<div class="panel fiche-mini"><div class="fiche-visage">${visageSvg(lookDe(c), 64)}</div>
       <div><div class="r-t">${esc(me.name)} ${me.nation.flag}</div>
       <div class="r-s">${me.age} ${TR('ans')} · ${esc(me.style.name)}<br>${mainTexte(lookDe(c))}</div></div></div>
+    <div class="sec">VOTRE RIVAL</div>${rivalHtml(c)}
     <div class="sec">ATTRIBUTS</div><div class="panel">${ATTRS.map(bar).join('')}
     <div class="p-meta">Niveau général <b>${Math.round(me._lvl)}</b> ·
       talent <b>${potStars(me.pot)}</b> (${me.pot}) ·
@@ -1840,7 +2007,7 @@ function pointAnime(m, srv, fini){
   let t = 250;
   coups.forEach(cp => {
     minuteries.push(setTimeout(() => {
-      place('pa-b', cp.x, cp.y);
+      place('pa-b', cp.x, cp.y); Son.jouer('frappe');
       // le relanceur court vers la balle, sauf s'il n'a aucune chance de la toucher
       if (!cp.filet && !cp.passe && !cp.fin) place('pa-' + (1 - cp.de), X[1 - cp.de], cp.y);
       if (cp.fin) place('pa-' + (1 - cp.de), X[1 - cp.de], cp.y + (cp.y > 60 ? -16 : 16));
@@ -1851,22 +2018,23 @@ function pointAnime(m, srv, fini){
     const r = $('pa-res'); if (!r) return;
     r.textContent = ace ? 'ACE' : df ? TR('DOUBLE FAUTE') : won ? TR('POINT GAGNÉ') : TR('POINT PERDU');
     r.className = 'pa-res ' + (won ? 'ok' : 'ko') + ' vu';
-    vibre(won ? [30, 40, 30] : 90);
+    vibre(won ? [30, 40, 30] : 90); Son.jouer(won ? 'gagne' : 'perdu');
   }, t));
   minuteries.push(setTimeout(finir, t + 750));
 }
 
 function renderMatch(){
   const m = G.match, c = G.c;
+  tutoMatch();
   const a = m.p[0], b = m.p[1];
   setSurface(m.surface);
   $('match-head').innerHTML = `<div class="mh surf-${m.surface}">
     <div class="mh-court">${courtSvg(m.surface, { h:64 })}</div>
     <div class="mh-top">${esc(m.round)} · ${esc(m.tournament)} · ${SURFACES[m.surface].name}</div>
     <div class="mh-vs">
-      <div class="mh-p"><b>${esc(a.name)}</b><span>#${a.rank} · ${a.nation.flag}</span></div>
+      <div class="mh-p"><i class="mh-vis">${visageSvg(lookPour(a), 40)}</i><b>${esc(a.name)}</b><span>#${a.rank} · ${a.nation.flag}</span></div>
       <div class="mh-mid">${m.bo5?TR('3 sets gagnants'):TR('2 sets gagnants')}</div>
-      <div class="mh-p"><b>${esc(b.name)}</b><span>#${b.rank} · ${b.nation.flag}</span></div>
+      <div class="mh-p"><i class="mh-vis">${visageSvg(lookPour(b), 40)}</i><b>${esc(b.name)}</b><span>#${b.rank} · ${b.nation.flag}</span></div>
     </div></div>`;
 
   const row = i => {
@@ -1916,7 +2084,7 @@ function renderMatch(){
 
   if (m.over){
     const won = m.winner === 0;
-    if (!m._vibre){ m._vibre = true; vibre(won ? [40, 60, 40, 60, 120] : 150); }
+    if (!m._vibre){ m._vibre = true; vibre(won ? [40, 60, 40, 60, 120] : 150); Son.jouer(won ? 'victoire' : 'defaite'); }
     ctrl.innerHTML = statsHtml(m) +
       `<button class="btn ${won?'btn-primary':'btn-ghost'}" id="next">
         ${won ? TR('VICTOIRE — CONTINUER') : TR('DÉFAITE — CONTINUER')}</button>`;
