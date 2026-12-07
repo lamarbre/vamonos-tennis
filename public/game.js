@@ -256,83 +256,11 @@ function renderPick(title, sub, items, grid){
   show('sc-pick');
 }
 
-function pickNation(){
-  G.draft = {}; G.back.push(home);
-  renderPick(TR('VOTRE NATION'), TR('Elle oriente vos surfaces de prédilection et votre notoriété.'),
-    NATIONS.map(n => ({ html:`<span class="flag">${n.flag}</span><span class="opt-name">${n.name}</span>`,
-      go:()=>{ G.draft.nation=n; pickGender(); } })), true);
-}
-function pickGender(){
-  G.back.push(pickNation);
-  renderPick(TR('VOTRE CIRCUIT'), TR('Sur quel circuit allez-vous écrire votre histoire ?'), [
-    { html:`<div class="opt-name">🎾 ${TR('Circuit masculin')}</div><div class="opt-desc">${TR('Grands Chelems en trois sets gagnants. Des matchs qui peuvent durer cinq heures.')}</div>`,
-      go:()=>{ G.draft.gender='m'; pickStyle(); } },
-    { html:`<div class="opt-name">🎾 ${TR('Circuit féminin')}</div><div class="opt-desc">${TR('Tableaux en deux sets gagnants. Un circuit plus ouvert, où tout peut basculer en une saison.')}</div>`,
-      go:()=>{ G.draft.gender='w'; pickStyle(); } }
-  ]);
-}
-function pickStyle(){
-  G.back.push(pickGender);
-  renderPick(TR('VOTRE STYLE DE JEU'), TR('Il détermine vos attributs clés, vos surfaces et votre plafond.'),
-    STYLES.map(s => ({ html:
-      `<div class="opt-name">${s.icon} ${s.name}</div><div class="opt-desc">${s.desc}</div>
-       <div class="opt-fx">${surfLine(s.surf)}</div>`,
-      go:()=>{ G.draft.style=s; pickOrigin(); } })));
-}
 function surfLine(sf){
   return ['clay','hard','grass'].map(k => {
     const v = (sf && sf[k]) || 0;
     return `${SURFACES[k].icon} ${SURFACES[k].short} ${v>0?'+':''}${v}`;
   }).join(' · ');
-}
-function pickOrigin(){
-  G.back.push(pickStyle);
-  renderPick(TR('VOTRE FORMATION'), TR('D\'où venez-vous, et avec quoi arrivez-vous chez les pros ?'),
-    ORIGINS.map(o => ({ html:
-      `<div class="opt-name">${o.icon} ${o.name}</div><div class="opt-desc">${o.desc}</div>
-       <div class="opt-fx">${ATTRS.map(a=>a.name.slice(0,3)+' '+o.attrs[a.k]).join(' · ')}</div>`,
-      go:()=>{ G.draft.origin=o; pickLife(); } })));
-}
-
-function pickLife(){
-  G.back.push(pickOrigin);
-  renderPick(TR('VOTRE HYGIÈNE DE VIE'),
-    TR('Onze mois de circuit par an. Comment tenez-vous debout ?'),
-    LIFESTYLES.map(l => ({ html:
-      `<div class="opt-name">${l.icon} ${l.name}</div><div class="opt-desc">${l.desc}</div>
-       <div class="opt-fx">${Object.entries(l.fx).map(([k,v]) => {
-         const nm = { disc:'Discipline', form:'Fraîcheur', body:'Corps', rep:'Notoriété', mor:'Moral' }[k] || k;
-         return `${nm} ${v>0?'+':''}${v}`; }).join(' · ')}${
-         l.potBonus ? ` · potentiel ${l.potBonus>0?'+':''}${l.potBonus}` : ''}</div>`,
-      go:()=>{ G.draft.lifestyle=l; pickMode(); } })));
-}
-
-function pickMode(){
-  G.back.push(pickLife);
-  renderPick(TR('VOTRE RYTHME'), TR('Vous pourrez toujours changer d\'avis en cours de carrière.'), [
-    { html:`<div class="opt-name">⚡ ${TR('Carrière express')}</div>
-       <div class="opt-desc">${TR('Une saison se décide en un plan. Le circuit s\'occupe du reste, et vous ne reprenez la main que sur les matchs qui comptent.')}</div>
-       <div class="opt-fx">${TR('Une carrière complète en dix à quinze minutes.')}</div>`,
-      go:()=>{ G.draft.mode='express'; pickDiff(); } },
-    { html:`<div class="opt-name">🗓️ ${TR('Carrière complète')}</div>
-       <div class="opt-desc">${TR('Semaine après semaine. Vous composez votre calendrier, vous choisissez chaque bloc de travail, vous jouez vos matchs jeu par jeu.')}</div>
-       <div class="opt-fx">${TR('Plusieurs heures. C\'est le simulateur intégral.')}</div>`,
-      go:()=>{ G.draft.mode='full'; pickDiff(); } }
-  ]);
-}
-
-function pickDiff(){
-  G.back.push(pickMode);
-  const txt = [
-    [TR('Le circuit tel qu\'il est. Le bon choix pour une première carrière.'), TR('Score normal')],
-    [TR('Vos adversaires vous résistent davantage. Le top 10 se mérite.'), TR('Score ×1,3 au classement des vrais joueurs')],
-    [TR('Pour ceux qui ont déjà tout gagné. Un Grand Chelem devient un exploit.'), TR('Score ×1,7 au classement des vrais joueurs')]
-  ];
-  renderPick(TR('VOTRE NIVEAU'), TR('La difficulté se choisit une fois, pour toute la carrière.'),
-    Career.DIFFS.map((d, i) => ({
-      html:`<div class="opt-name">${['🎾','🔥','👑'][i]} ${TR(d.name)}</div>
-        <div class="opt-desc">${txt[i][0]}</div><div class="opt-fx">${txt[i][1]}</div>`,
-      go:()=>{ G.draft.diff = d.id; launch(); } })));
 }
 
 function launch(){
@@ -639,7 +567,8 @@ function creerMonde(draft, fini){
     };
     w.postMessage({ v, nation: NATIONS.indexOf(draft.nation), style: STYLES.indexOf(draft.style),
       origin: ORIGINS.indexOf(draft.origin), lifestyle: LIFESTYLES.indexOf(draft.lifestyle),
-      gender: draft.gender, diff: draft.diff || 0, name: draft.name, mode: draft.mode || 'full' });
+      gender: draft.gender, diff: draft.diff || 0, name: draft.name, mode: draft.mode || 'full',
+      langue: (window.I18N && I18N.langue) || 'fr' });
   } catch (e){ repli(); }
 }
 

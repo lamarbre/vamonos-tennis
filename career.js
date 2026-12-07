@@ -100,11 +100,18 @@ function create(opt){
   c.rival.isRival = true;
 
   makeObjective(c);
-  say(c, 'Bienvenue sur le circuit', `Vous voilà professionnel, ${World.W} semaines de tournois par an devant vous et ${money(c.money)} sur le compte. Le classement mondial ne connaît pas votre nom. Pour l'instant.`);
+  say(c, tx('Bienvenue sur le circuit'), tx('Vous voilà professionnel, {n} semaines de tournois par an devant vous et {m} sur le compte. Le classement mondial ne connaît pas votre nom. Pour l\'instant.', { n: World.W, m: money(c.money) }));
   return c;
 }
 
 /* ───────────── Boîte de réception ───────────── */
+/* Texte traduisible : la phrase française sert de clé, les {x} sont remplis ensuite.
+   Sans dictionnaire (français, harnais de test), la phrase reste telle quelle. */
+function tx(fr, v){
+  let s = (typeof TR === 'function') ? TR(fr) : fr;
+  if (v) for (const k in v) s = s.split('{' + k + '}').join(v[k]);
+  return s;
+}
 function say(c, title, body, kind){
   c.inbox.unshift({ title, body, kind: kind || 'info',
                     week: c.world.week, year: c.world.year, read:false });
@@ -242,9 +249,9 @@ function rollInjury(c, extra){
   c.me.injury = { part: part.k, name: part.name, level: lvl.id, label: lvl.name, weeks, total: weeks };
   c.seasonLog.injuries = (c.seasonLog.injuries || 0) + 1;
   c.seasonLog.injWeeks = (c.seasonLog.injWeeks || 0) + weeks;
-  say(c, `Blessure — ${part.name.toLowerCase()}`,
-      `${lvl.label} Indisponibilité estimée : ${weeks} semaine${weeks>1?'s':''}. ` +
-      (lvl.damage > 12 ? 'Cette zone gardera des séquelles.' : 'Rien d\'irréparable si vous respectez le protocole.'),
+  say(c, tx('Blessure — {z}', { z: part.name.toLowerCase() }),
+      lvl.label + ' ' + tx('Indisponibilité estimée : {n} semaine(s).', { n: weeks }) + ' ' +
+      (lvl.damage > 12 ? tx('Cette zone gardera des séquelles.') : tx('Rien d\'irréparable si vous respectez le protocole.')),
       'bad');
   // Les points de la période ne seront pas défendus.
   return c.me.injury;
@@ -391,9 +398,8 @@ function checkDette(c){
   if (pire){
     c.staff[pire.r.k] = STAFF[pire.r.k][0].id;
     c.staffPack = null;
-    say(c, 'Vous ne pouvez plus payer ' + pire.nom.toLowerCase(),
-        'Le compte est à ' + money(c.money) + '. Le contrat est rompu faute de paiement. '
-        + 'Vous continuerez sans, le temps de renflouer.', 'bad');
+    say(c, tx('Vous ne pouvez plus payer {x}', { x: pire.nom.toLowerCase() }),
+        tx('Le compte est à {m}. Le contrat est rompu faute de paiement. Vous continuerez sans, le temps de renflouer.', { m: money(c.money) }), 'bad');
     return 'staff';
   }
 
@@ -402,10 +408,8 @@ function checkDette(c){
     // c.retired est ce que testent les deux modes pour conclure une carrière.
     c.flags.ruine = true;
     c.retired = true;
-    say(c, 'La carrière s\'arrête là',
-        'Avec ' + money(c.money) + ' de dettes et plus personne pour avancer les frais, '
-        + 'les inscriptions et les billets d\'avion ne sont plus payables. On ne vit pas '
-        + 'du tennis à crédit indéfiniment.', 'bad');
+    say(c, tx('La carrière s\'arrête là'),
+        tx('Avec {m} de dettes et plus personne pour avancer les frais, les inscriptions et les billets d\'avion ne sont plus payables. On ne vit pas du tennis à crédit indéfiniment.', { m: money(c.money) }), 'bad');
     return 'fin';
   }
   return null;
@@ -434,8 +438,8 @@ function sponsorOffers(c){
     const annual = Math.max(0.004, base * t.mult * staffFx(c, 'sponsor') * (0.8 + R()*0.5));
     const years = ri(2, 4);
     c.pendingSponsor = { type:t.k, name:t.name, icon:t.icon, annual, years };
-    say(c, `Offre de sponsoring — ${t.name}`,
-        `Une marque vous propose ${money(annual)} par an pendant ${years} ans. À accepter ou refuser depuis l'écran Équipe.`, 'good');
+    say(c, tx('Offre de sponsoring — {x}', { x: t.name }),
+        tx('Une marque vous propose {m} par an pendant {n} ans. À accepter ou refuser depuis l\'écran Équipe.', { m: money(annual), n: years }), 'good');
   });
 }
 
@@ -559,14 +563,14 @@ function resolveQuali(c, iWon){
     c.money += st.prize; c.earned += st.prize; c.careerPrize += st.prize;
     c.seasonLog.prize += st.prize;
     World.clearWeek(c.world, c.me);
-    say(c, `Qualifications perdues — ${st.t.name}`,
-        `Eliminé au ${st.quali.round + 1}er tour des qualifications. Une semaine de voyage pour rien, et la note d'hotel à payer.`, 'bad');
+    say(c, tx('Qualifications perdues — {x}', { x: st.t.name }),
+        tx('Éliminé au tour {n} des qualifications. Une semaine de voyage pour rien, et la note d\'hôtel à payer.', { n: st.quali.round + 1 }), 'bad');
     return;
   }
   st.quali.round++;
   if (st.quali.round >= st.quali.total){
-    say(c, `Qualifié — ${st.t.name}`,
-        `Vous passez les qualifications et entrez dans le tableau principal.`, 'good');
+    say(c, tx('Qualifié — {x}', { x: st.t.name }),
+        tx('Vous passez les qualifications et entrez dans le tableau principal.'), 'good');
     buildMainDraw(c, st);
   } else {
     st.quali.opp = makeQualiOpponent(c, st.quali.cut);
@@ -642,19 +646,19 @@ function finishTournament(c){
     const left = st.rounds - st.myRoundsWon;
     if (left === 0){
       c.medals++; c.olympic++;
-      say(c, `MÉDAILLE D'OR — ${t.name}`,
-          `Champion olympique. L'hymne, le drapeau, et quelque chose que ni le classement ni l'argent ne pourront jamais vous retirer.`, 'good');
+      say(c, tx('MÉDAILLE D\'OR — {x}', { x: t.name }),
+          tx('Champion olympique. L\'hymne, le drapeau, et quelque chose que ni le classement ni l\'argent ne pourront jamais vous retirer.'), 'good');
       c.moral = clamp(c.moral + 22, 0, 100);
       c.rep = clamp(c.rep + 12, 0, 100);
     } else if (left === 1){
       c.medals++;
-      say(c, `Médaille d'argent — ${t.name}`,
-          `Finale olympique perdue. Vous serez le seul à trouver que c'est une déception.`, 'good');
+      say(c, tx('Médaille d\'argent — {x}', { x: t.name }),
+          tx('Finale olympique perdue. Vous serez le seul à trouver que c\'est une déception.'), 'good');
       c.moral = clamp(c.moral + 10, 0, 100); c.rep = clamp(c.rep + 7, 0, 100);
     } else if (left === 2 && R() < 0.5){
       c.medals++;
-      say(c, `Médaille de bronze — ${t.name}`,
-          `Vous gagnez le match pour la troisième place. Une médaille olympique reste une médaille olympique.`, 'good');
+      say(c, tx('Médaille de bronze — {x}', { x: t.name }),
+          tx('Vous gagnez le match pour la troisième place. Une médaille olympique reste une médaille olympique.'), 'good');
       c.moral = clamp(c.moral + 8, 0, 100); c.rep = clamp(c.rep + 4, 0, 100);
     }
   }
@@ -663,13 +667,13 @@ function finishTournament(c){
     World.recordTitle(c.me, t, w.year);
     c.seasonLog.titles.push(t.name);
     t.history[w.year] = c.me.name;
-    say(c, `TITRE — ${t.name}`, `Vous remportez ${t.name} (${tier.name}). ${pts} points, ${money(prize)}.`, 'good');
+    say(c, tx('TITRE — {x}', { x: t.name }), tx('Vous remportez {x} ({t}). {p} points, {m}.', { x: t.name, t: tier.name, p: pts, m: money(prize) }), 'good');
     c.moral = clamp(c.moral + 12, 0, 100);
   } else if (st.myRoundsWon >= st.rounds - 1 && t.tier === 'slam'){
     c.slamFinals++;
   }
   if (t.tier === 'slam' && st.myRoundsWon >= st.rounds - 1 && !iWonAll)
-    say(c, `Finale perdue — ${t.name}`, `Si près. ${pts} points et ${money(prize)}, mais le trophée était à portée de main.`, 'bad');
+    say(c, tx('Finale perdue — {x}', { x: t.name }), tx('Si près. {p} points et {m}, mais le trophée était à portée de main.', { p: pts, m: money(prize) }), 'bad');
 
   // On termine le tableau pour le reste du circuit.
   let cur = st.slots[st.slots.length - 1].slice();
@@ -836,8 +840,8 @@ function makeObjective(c){
   ob.year = c.world.year;
   ob.reward = clamp(0.01 + Math.pow(Math.max(1, 300 - r) / 160, 2.2) * 0.05, 0.008, 0.9);
   c.objective = ob;
-  say(c, `Objectif ${ob.year} — ${ob.label}`,
-      `${ob.why} Prime de ${money(ob.reward)} si l'objectif est atteint.`, 'info');
+  say(c, tx('Objectif {a} — {x}', { a: ob.year, x: ob.label }),
+      ob.why + ' ' + tx('Prime de {m} si l\'objectif est atteint.', { m: money(ob.reward) }), 'info');
   return ob;
 }
 
@@ -882,8 +886,8 @@ function beginWeek(c){
       const status = World.entryStatus(w, t, c.me);
       if (status === 'no'){
         clearEntry(c, w.week);
-        say(c, `Inscription refusée — ${t.name}`,
-            `Votre classement (${c.me.rank}e) ne suffit plus pour ${t.name}. Vous êtes hors du tableau.`, 'bad');
+        say(c, tx('Inscription refusée — {x}', { x: t.name }),
+            tx('Votre classement (#{r}) ne suffit plus pour {x}. Vous êtes hors du tableau.', { r: c.me.rank, x: t.name }), 'bad');
         return { type:'free', bumped:true };
       }
       return { type:'tournament', t, status, span: t.span || 1 };
@@ -912,16 +916,15 @@ function oneWeek(c, playedTid){
 
   // Fin de blessure
   if (c.me.injury && !isInjured(c)){
-    say(c, 'Retour à la compétition',
-        `Vous êtes de nouveau apte après ${c.me.injury.total} semaine${c.me.injury.total>1?'s':''} d'arrêt. ` +
-        `${c.me.injury.name} : la zone reste fragile.`, 'good');
+    say(c, tx('Retour à la compétition'),
+        tx('Vous êtes de nouveau apte après {n} semaine(s) d\'arrêt. {z} : la zone reste fragile.', { n: c.me.injury.total, z: c.me.injury.name }), 'good');
     c.me.injury = null;
   }
 
   if (c.money < -0.02 && !c.flags.broke_warned){
     c.flags.broke_warned = true;
-    say(c, 'Découvert bancaire',
-        `Vos frais dépassent vos gains depuis des mois. Il faut soit réduire le staff, soit gagner des matchs. Vite.`, 'bad');
+    say(c, tx('Découvert bancaire'),
+        tx('Vos frais dépassent vos gains depuis des mois. Il faut soit réduire le staff, soit gagner des matchs. Vite.'), 'bad');
   }
 
   const res = { newYear:false, season:null, rankBefore: before, eco };
@@ -949,7 +952,7 @@ function oneWeek(c, playedTid){
       const next = w.ranking.find(p => !p.isHuman && !p.retired &&
         Math.abs(p.age - c.me.age) <= 3 && Math.abs(p.rank - c.me.rank) <= 60);
       if (next){ c.rival = next; next.isRival = true;
-        say(c, 'Une nouvelle rivalité', `${next.name} s'installe durablement à votre niveau. Vous allez beaucoup vous croiser.`, 'info'); }
+        say(c, tx('Une nouvelle rivalité'), tx('{x} s\'installe durablement à votre niveau. Vous allez beaucoup vous croiser.', { x: next.name }), 'info'); }
     }
   }
   World.updateRankings(w);
@@ -1087,8 +1090,8 @@ function resolveDavisTie(c, iWon){
   if (!tieWon){
     st.out = true; st.done = true;
     if (st.stage === 'group') c.flags.davis_qualified = false;
-    say(c, `Coupe Davis — élimination`,
-        `${c.me.nation.name} s'incline ${tie.score[1]}–${tie.score[0]} contre ${tie.opp.nation.name}. L'aventure s'arrête là.`, 'bad');
+    say(c, tx('Coupe Davis — élimination'),
+        tx('{a} s\'incline {s} contre {b}. L\'aventure s\'arrête là.', { a: c.me.nation.name, s: tie.score[1] + '–' + tie.score[0], b: tie.opp.nation.name }), 'bad');
     c.moral = clamp(c.moral - 6, 0, 100);
     return;
   }
@@ -1102,13 +1105,13 @@ function resolveDavisTie(c, iWon){
     st.done = true;
     if (st.stage === 'group'){
       c.flags.davis_qualified = true;
-      say(c, `Coupe Davis — qualifiés`,
-          `${c.me.nation.name} passe la phase de groupes. Rendez-vous en fin de saison pour la phase finale.`, 'good');
+      say(c, tx('Coupe Davis — qualifiés'),
+          tx('{a} passe la phase de groupes. Rendez-vous en fin de saison pour la phase finale.', { a: c.me.nation.name }), 'good');
     } else {
       c.davis++;
       c.flags.davis_qualified = false;
-      say(c, `COUPE DAVIS REMPORTÉE`,
-          `${c.me.nation.name} remporte la Coupe Davis. Une victoire qui ne rapporte pas un point au classement et qu'on vous rappellera toute votre vie.`, 'good');
+      say(c, tx('COUPE DAVIS REMPORTÉE'),
+          tx('{a} remporte la Coupe Davis. Une victoire qui ne rapporte pas un point au classement et qu\'on vous rappellera toute votre vie.', { a: c.me.nation.name }), 'good');
       c.moral = clamp(c.moral + 20, 0, 100);
       c.rep = clamp(c.rep + 10, 0, 100);
     }
@@ -1432,7 +1435,7 @@ function seasonAwards(c, s){
   if (c.rep > 58 && R() < 0.30) out.push('fanfav');
   if (c.disc > 66 && R() < 0.25) out.push('sportsman');
   out.forEach(k => say(c, `${AWARDS[k].icon} ${AWARDS[k].name}`,
-    `Le circuit vous décerne cette distinction pour la saison ${s.year}.`, 'good'));
+    tx('Le circuit vous décerne cette distinction pour la saison {a}.', { a: s.year }), 'good'));
   return out;
 }
 
@@ -1473,12 +1476,12 @@ function endSeason(c){
     if (ok){
       c.money += ob.reward; c.earned += ob.reward;
       c.moral = clamp(c.moral + 12, 0, 100);
-      say(c, `Objectif atteint — ${ob.label}`,
-          `Prime de ${money(ob.reward)} versée. L'équipe respire.`, 'good');
+      say(c, tx('Objectif atteint — {x}', { x: ob.label }),
+          tx('Prime de {m} versée. L\'équipe respire.', { m: money(ob.reward) }), 'good');
     } else {
       c.moral = clamp(c.moral - 10, 0, 100);
-      say(c, `Objectif manqué — ${ob.label}`,
-          `Pas de prime, et des conversations difficiles en perspective.`, 'bad');
+      say(c, tx('Objectif manqué — {x}', { x: ob.label }),
+          tx('Pas de prime, et des conversations difficiles en perspective.'), 'bad');
     }
   }
   c.objective = null;
@@ -1523,10 +1526,9 @@ function endSeason(c){
   // Contrats de sponsoring
   c.sponsors = c.sponsors.filter(sp => { sp.years--; return sp.years > 0; });
 
-  say(c, `Bilan ${s.year}`,
-      `Vous terminez la saison à la ${s.rank}e place mondiale avec ${s.points} points. ` +
-      `${s.w} victoires, ${s.l} défaites, ${s.titles.length} titre${s.titles.length>1?'s':''}. ` +
-      `${money(s.prize)} de gains en tournoi.`, 'info');
+  say(c, tx('Bilan {a}', { a: s.year }),
+      tx('Vous terminez la saison #{r} mondial avec {p} points. {w} victoires, {l} défaites, {t} titre(s). {m} de gains en tournoi.',
+         { r: s.rank, p: s.points, w: s.w, l: s.l, t: s.titles.length, m: money(s.prize) }), 'info');
   return s;
 }
 function W_SAFE(){ return World.W; }

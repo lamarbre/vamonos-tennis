@@ -12,6 +12,10 @@ self.onmessage = e => {
       const v = o.v ? '?v=' + o.v : '';
       importScripts('alea.js' + v, 'data.js' + v, 'events.js' + v, 'events2.js' + v, 'tour.js' + v,
                     'match.js' + v, 'world.js' + v, 'career.js' + v, 'save.js' + v);
+      if (o.langue && o.langue !== 'fr'){
+        try { importScripts('traductions.' + o.langue + '.js' + v, 'traductions2.' + o.langue + '.js' + v); } catch (e){}
+        self.TR = fr => (self.__DICO || {})[fr] || fr;
+      }
       pret = true;
     }
     const c = Career.create({
