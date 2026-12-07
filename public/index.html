@@ -34,9 +34,10 @@
    n'a envie d'une demande d'autorisation. */
 (function(){
   var l=''; try{ l=localStorage.getItem('vamonos_langue')||''; }catch(e){}
-  if(l!=='fr'&&l!=='en'&&l!=='es'){
+  var D=['fr','en','es','it','pt'];
+  if(D.indexOf(l)<0){
     var n=String((navigator.languages&&navigator.languages[0])||navigator.language||'fr').slice(0,2).toLowerCase();
-    l = n==='fr' ? 'fr' : (n==='es' ? 'es' : 'en');
+    l = D.indexOf(n)>=0 ? n : 'en';
   }
   window.__LANGUE=l;
   if(l!=='fr'){
@@ -56,6 +57,8 @@
       <button data-lang="fr" type="button">FR</button>
       <button data-lang="en" type="button">EN</button>
       <button data-lang="es" type="button">ES</button>
+      <button data-lang="it" type="button">IT</button>
+      <button data-lang="pt" type="button">PT</button>
       <button id="btn-son" type="button" aria-label="Son">🔊</button>
     </div>
     <div class="home-hero">

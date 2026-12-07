@@ -47,7 +47,7 @@ function appel(type, donnees, delai){
 }
 window.VamonosNatif = {
   retour(id, r){ const f = attente.get(id); if (f){ attente.delete(id); f(r); } },
-  sansPub(v){ sansPub = !!v; ecrire('vamonos_sanspub', v ? '1' : '0'); },
+  sansPub(v){ sansPub = !!v; ecrire('vamonos_sanspub', v ? '1' : '0'); if (sansPub) banniere(''); },
   prix(p){ if (p) prix = String(p); }
 };
 
@@ -103,6 +103,28 @@ function recompense(lieu){
   return p.then(r => { enCours = false; if (!(r && r.ok)) return false; dernier = Date.now(); return gagne(); });
 }
 
+/* ───────────── Bannière (discrète) ─────────────
+   Un bandeau en haut de l'écran, seulement sur l'accueil et les onglets de la carrière :
+   jamais pendant un match, un tournoi, un événement ou la création du joueur, et pas
+   avant la première partie. L'application l'affiche au-dessus du jeu, loin des boutons. */
+const ECRANS_BANNIERE = ['sc-home', 'sc-career'];
+let banniereEtat = null;
+function banniere(ecran){
+  const v = actif && !sansPub && lire('vamonos_pub_pret') === '1' && ECRANS_BANNIERE.includes(ecran);
+  if (v === banniereEtat) return;
+  banniereEtat = v;
+  if (natif){ appel('banniere', { visible: v }, 3e3); return; }
+  // Mode test : un faux bandeau, pour juger de la place qu'il prend.
+  let b = document.getElementById('pub-banniere-test');
+  if (v && !b){
+    b = document.createElement('div'); b.id = 'pub-banniere-test'; b.setAttribute('data-brut', '');
+    b.textContent = 'PUBLICITÉ — bannière (mode test)';
+    document.body.appendChild(b);
+  }
+  if (b) b.style.display = v ? '' : 'none';
+  document.body.classList.toggle('avec-banniere', v);
+}
+
 /* ───────────── Achat « sans pub » ───────────── */
 function acheter(){
   if (!actif || sansPub) return Promise.resolve(sansPub);
@@ -116,7 +138,7 @@ function restaurer(){
 }
 if (natif) appel('pret', {}, 5e3);   // l'application répond en appelant sansPub() et prix()
 
-return { appel, interstitiel, recompense, peutRecompense, acheter, restaurer,
+return { appel, banniere, interstitiel, recompense, peutRecompense, acheter, restaurer,
   get actif(){ return actif; }, get test(){ return test; }, get natif(){ return natif; },
   get sansPub(){ return sansPub; }, get restant(){ return restant(); }, get prix(){ return prix; }, PLAFOND };
 })();

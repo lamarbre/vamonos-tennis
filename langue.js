@@ -1,5 +1,5 @@
 /* ═══════════════════ LANGUES ═══════════════════
-   Français, anglais, espagnol. La langue vient du NAVIGATEUR, pas de la
+   Français, anglais, espagnol, allemand, italien, portugais. La langue vient du NAVIGATEUR, pas de la
    géolocalisation : un francophone à Londres veut du français, personne n'a
    envie d'une demande d'autorisation, et aucun service externe n'est requis.
    Le choix manuel (drapeaux sur l'accueil) l'emporte toujours, et il est retenu.
@@ -13,7 +13,7 @@
    par l'amorce placée dans l'en-tête de la page. */
 const I18N = (() => {
 
-const DISPO = ['fr', 'en', 'es'];
+const DISPO = ['fr', 'en', 'es', 'it', 'pt'];   // allemand : à ajouter quand son interface est prête
 const L = window.__LANGUE || 'fr';
 const DICO = window.__DICO || {};
 

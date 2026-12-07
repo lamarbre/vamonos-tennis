@@ -49,6 +49,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) autos
 window.addEventListener('pagehide', () => autosave(true));
 const M$ = Career.money;
 
+/* La nation proposée par défaut suit la langue du joueur. */
+const NATION_LANGUE = { fr:'FRA', en:'GBR', es:'ESP', de:'ALL', it:'ITA', pt:'BRE' };
 const Store = {
   read(){ try { return JSON.parse(localStorage.getItem('matchpoint_v2')) || {}; } catch(e){ return {}; } },
   get(k,d){ const v = this.read()[k]; return v===undefined ? d : v; },
@@ -88,6 +90,7 @@ function courtSvg(surf, opt){
 function show(id){
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   $(id).classList.add('active');
+  Pub.banniere(id);
   if (window.Stats) Stats.voir(id === 'sc-career' ? 'onglet:' + G.tab : id);
   window.scrollTo({ top:0, behavior:'instant' });
 }
@@ -238,7 +241,7 @@ function pickPseudo(){
     nommer();
     if (window.Stats) Stats.evt('depart_rapide');
     const langue = (window.I18N && I18N.langue) || 'fr';
-    const natCode = langue === 'es' ? 'ESP' : langue === 'en' ? 'GBR' : 'FRA';
+    const natCode = NATION_LANGUE[langue] || 'FRA';
     const nation = NATIONS.find(n => n.code === natCode) || NATIONS[0];
     const pick = a => a[Math.floor(Math.random() * a.length)];
     G.draft = { nation, gender: Math.random() < 0.5 ? 'm' : 'w',
@@ -425,7 +428,7 @@ function tutoMatch(){
 function creation(){
   const lg = (window.I18N && I18N.langue) || 'fr';
   const d = G.draft = {
-    nation: NATIONS.find(n => n.code === (lg === 'es' ? 'ESP' : lg === 'en' ? 'GBR' : 'FRA')) || NATIONS[0],
+    nation: NATIONS.find(n => n.code === (NATION_LANGUE[lg] || 'FRA')) || NATIONS[0],
     gender:'m', style:STYLES[0], origin:ORIGINS[0], lifestyle:LIFESTYLES[0], mode:'express', diff:0 };
   G.back = [];
   if (window.Stats) Stats.voir('creation:unique');
