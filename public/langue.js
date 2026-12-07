@@ -13,7 +13,7 @@
    par l'amorce placée dans l'en-tête de la page. */
 const I18N = (() => {
 
-const DISPO = ['fr', 'en', 'es', 'it', 'pt'];   // allemand : à ajouter quand son interface est prête
+const DISPO = ['fr', 'en', 'es', 'de', 'it', 'pt'];
 const L = window.__LANGUE || 'fr';
 const DICO = window.__DICO || {};
 
