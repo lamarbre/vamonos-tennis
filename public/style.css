@@ -625,3 +625,24 @@ body[data-surf] .mh-top{ letter-spacing:.16em; }
 .home-serie b{ color:var(--gold); font-size:15px; }
 .home-serie .warn{ color:var(--warn); }
 .pastille{ display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--warn); margin-left:4px; vertical-align:middle; }
+
+/* ─────────── Fluidité : onglets, chargement, point animé ─────────── */
+#tab-body.entre{ animation: fade .2s ease; }
+#tab-body.entre-g{ animation: glisse-g .22s ease; }
+#tab-body.entre-d{ animation: glisse-d .22s ease; }
+@keyframes glisse-g{ from{ opacity:0; transform:translateX(28px) } to{ opacity:1; transform:none } }
+@keyframes glisse-d{ from{ opacity:0; transform:translateX(-28px) } to{ opacity:1; transform:none } }
+.charge{ height:4px; border-radius:2px; background:var(--bg2); overflow:hidden; margin:22px auto 0; max-width:220px; }
+.charge i{ display:block; width:40%; height:100%; border-radius:2px; background:var(--marque-clair); animation: charge 1.1s ease-in-out infinite; }
+@keyframes charge{ from{ transform:translateX(-110%) } to{ transform:translateX(260%) } }
+.pt-anim{ padding:10px; cursor:pointer; text-align:center; }
+.pt-anim .court{ width:100%; height:auto; max-height:190px; display:block; }
+.pt-anim .pa-j{ transition: transform .34s ease-out; }
+.pt-anim .pa-b{ transition: transform .36s linear; filter: drop-shadow(0 0 2px rgba(0,0,0,.6)); }
+.pa-res{ font-family:var(--disp); font-size:20px; letter-spacing:.06em; min-height:26px; margin-top:6px; opacity:0; transform:scale(.9); transition: opacity .18s, transform .18s; }
+.pa-res.vu{ opacity:1; transform:none; }
+.pa-res.ok{ color:var(--good); } .pa-res.ko{ color:var(--bad); }
+@media (prefers-reduced-motion: reduce){
+  .screen, #tab-body.entre, #tab-body.entre-g, #tab-body.entre-d{ animation:none; }
+}
+button, .opt, .tab{ touch-action: manipulation; -webkit-tap-highlight-color: transparent; }

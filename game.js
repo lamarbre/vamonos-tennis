@@ -335,10 +335,11 @@ function pickDiff(){
 function launch(){
   fullScreen(`<div class="card" style="text-align:center;padding:40px 20px">
     <div class="week-what">${TR('CONSTRUCTION DU CIRCUIT')}</div>
-    <p class="week-why" style="margin-top:10px">${TR('1 150 joueurs, 900 tournois, une saison entière jouée à blanc pour que le classement mondial soit réel avant votre arrivée…')}</p></div>`);
+    <p class="week-why" style="margin-top:10px">${TR('1 150 joueurs, 900 tournois, une saison entière jouée à blanc pour que le classement mondial soit réel avant votre arrivée…')}</p>
+    <div class="charge"><i></i></div></div>`);
   Serie.marquer();
-  setTimeout(() => {
-    G.c = Career.create(G.draft);
+  creerMonde(G.draft, c => {
+    G.c = c;
     G.c.mode = G.draft.mode || 'full';
     if (window.Stats) Stats.nouvellePartie(G.c, G.draft);
     G.tab = 'week'; G.back = [];
@@ -348,7 +349,34 @@ function launch(){
       return exPlan();
     }
     setTab('week');
-  }, 60);
+  });
+}
+
+/* Le circuit se construit dans un Web Worker (monde.js) pour que l'écran reste
+   vivant. Au moindre souci — navigateur sans worker, erreur, délai dépassé — on
+   retombe sur la construction directe, comme avant. */
+function creerMonde(draft, fini){
+  const direct = () => setTimeout(() => fini(Career.create(draft)), 60);
+  let w = null, clos = false, garde = null;
+  const repli = () => { if (clos) return; clos = true; clearTimeout(garde); try { w && w.terminate(); } catch (e){} direct(); };
+  try {
+    const tag = document.querySelector('script[src^="game.js"]');
+    const v = tag ? (tag.getAttribute('src').split('v=')[1] || '') : '';
+    w = new Worker('monde.js' + (v ? '?v=' + v : ''));
+    garde = setTimeout(repli, 25000);
+    w.onerror = repli;
+    w.onmessage = e => {
+      if (clos) return;
+      let c = null;
+      try { if (e.data && e.data.ok) c = Save.hydrate(JSON.parse(e.data.save)); } catch (err){}
+      if (!c) return repli();
+      clos = true; clearTimeout(garde); w.terminate();
+      fini(c);
+    };
+    w.postMessage({ v, nation: NATIONS.indexOf(draft.nation), style: STYLES.indexOf(draft.style),
+      origin: ORIGINS.indexOf(draft.origin), lifestyle: LIFESTYLES.indexOf(draft.lifestyle),
+      gender: draft.gender, diff: draft.diff || 0, name: draft.name, mode: draft.mode || 'full' });
+  } catch (e){ repli(); }
 }
 
 /* Le seul écran entre le clic « Départ rapide » et le jeu : qui est le joueur,
@@ -434,6 +462,7 @@ function topbar(){
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => setTab(t.dataset.tab));
 
 function setTab(tab){
+  const change = G.tab !== tab || !$('sc-career').classList.contains('active');
   G.tab = tab;
   if (window.Stats && G.c) Stats.pouls(G.c);
   if (tab !== 'week') setSurface('');
@@ -444,7 +473,39 @@ function setTab(tab){
   ({ week:tabWeek, cal:tabCal, train:tabTrain, team:tabTeam, rank:tabRank,
      prog:tabProg, me:tabMe })[tab]();
   show('sc-career');
+  if (change){
+    const tb = $('tab-body');
+    tb.classList.remove('entre', 'entre-g', 'entre-d');
+    void tb.offsetWidth;                       // relance l'animation
+    tb.classList.add(G.glisse ? 'entre-' + G.glisse : 'entre');
+  }
+  G.glisse = null;
 }
+
+/* Glisser du doigt pour passer d'un onglet au suivant. On ignore le geste
+   s'il part d'une zone qui défile elle-même à l'horizontale. */
+(function(){
+  const ORDRE = ['week', 'cal', 'train', 'team', 'rank', 'prog', 'me'];
+  const z = $('tab-body'); let x0 = null, y0 = 0, t0 = 0;
+  z.addEventListener('touchstart', e => {
+    x0 = null;
+    if (e.touches.length !== 1) return;
+    for (let n = e.target; n && n !== z; n = n.parentElement){
+      if (n.scrollWidth > n.clientWidth + 4 && /(auto|scroll)/.test(getComputedStyle(n).overflowX)) return;
+      if (/^(INPUT|SELECT|TEXTAREA|CANVAS)$/.test(n.tagName)) return;
+    }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
+  }, { passive:true });
+  z.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.8 || Date.now() - t0 > 600) return;
+    const j = ORDRE.indexOf(G.tab) + (dx < 0 ? 1 : -1);
+    if (j < 0 || j >= ORDRE.length) return;
+    G.glisse = dx < 0 ? 'g' : 'd';
+    setTab(ORDRE[j]);
+  }, { passive:true });
+})();
 const body = h => { $('tab-body').innerHTML = h; };
 
 /* ══════════════════ ONGLET SEMAINE ══════════════════ */
@@ -1626,6 +1687,74 @@ function startMatch(opp, isDavis){
   show('sc-match');
 }
 
+/* Vibration courte sur les téléphones qui la proposent (Android). */
+function vibre(p){ try { if (navigator.vibrate) navigator.vibrate(p); } catch (e){} }
+
+/* Le point décisif rejoué sur le court, vu de dessus : une illustration de
+   l'issue déjà tirée par le moteur, pas une seconde simulation. Vous êtes à
+   gauche. Un appui passe l'animation. */
+function pointAnime(m, srv, fini){
+  const log = m.momentLog[m.momentLog.length - 1];
+  const won = !!(log && log.won);
+  let dernier = null;
+  for (let i = m.feed.length - 1; i >= 0 && !dernier; i--) if (/^moment-/.test(m.feed[i].t)) dernier = m.feed[i];
+  const ace = !!dernier && /ACE\./.test(dernier.txt), df = !!dernier && /Double faute/.test(dernier.txt);
+  const calme = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ctrl = $('match-ctrl');
+  if (calme || !ctrl){ vibre(won ? [30, 40, 30] : 90); return fini(); }
+
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const X = [24, 216];                               // lignes de fond : vous, l'adversaire
+  const pos = [{ x:X[0], y:60 }, { x:X[1], y:60 }];
+  const coups = [];                                  // {de, x, y, renvoye}
+  if (df) coups.push({ de:srv, x:120 + (srv === 0 ? -3 : 3), y:rnd(48, 72), filet:true });
+  else if (ace) coups.push({ de:srv, x:srv === 0 ? 232 : 8, y:rnd(34, 86), passe:true, cx:srv === 0 ? rnd(150, 172) : rnd(68, 90) });
+  else {
+    const gagnant = won ? 0 : 1;
+    let n = 3 + Math.floor(Math.random() * 3);
+    if ((srv + n - 1) % 2 !== gagnant) n++;
+    for (let k = 0; k < n; k++){
+      const de = (srv + k) % 2, vers = 1 - de, fin = k === n - 1;
+      const y = fin ? (pos[vers].y < 60 ? rnd(80, 96) : rnd(24, 40)) : rnd(32, 88);
+      coups.push({ de, x: vers === 1 ? rnd(170, 206) : rnd(34, 70), y, fin });
+      if (!fin) pos[vers] = { x:X[vers], y };
+    }
+  }
+  const svg = courtSvg(m.surface).replace('</svg>',
+    `<circle id="pa-0" class="pa-j" cx="0" cy="0" r="5" fill="#F5D76E"/>
+     <circle id="pa-1" class="pa-j" cx="0" cy="0" r="5" fill="#EAF2F7"/>
+     <circle id="pa-b" class="pa-b" cx="0" cy="0" r="2.6" fill="#D8F04A"/></svg>`);
+  ctrl.innerHTML = `<div class="card pt-anim" id="pt-anim">${svg}<div class="pa-res" id="pa-res"></div></div>`;
+  const place = (id, x, y) => { const e = $(id); if (e) e.style.transform = `translate(${x}px,${y}px)`; };
+  place('pa-0', X[0], 60); place('pa-1', X[1], 60); place('pa-b', X[srv], 60);
+  try { $('pt-anim').scrollIntoView({ block:'nearest' }); } catch (e){}
+
+  let clos = false; const minuteries = [];
+  const finir = () => {
+    if (clos) return; clos = true; minuteries.forEach(clearTimeout);
+    fini();
+  };
+  $('pt-anim').onclick = finir;
+  const DUREE = 360;
+  let t = 250;
+  coups.forEach(cp => {
+    minuteries.push(setTimeout(() => {
+      place('pa-b', cp.x, cp.y);
+      // le relanceur court vers la balle, sauf s'il n'a aucune chance de la toucher
+      if (!cp.filet && !cp.passe && !cp.fin) place('pa-' + (1 - cp.de), X[1 - cp.de], cp.y);
+      if (cp.fin) place('pa-' + (1 - cp.de), X[1 - cp.de], cp.y + (cp.y > 60 ? -16 : 16));
+    }, t));
+    t += DUREE;
+  });
+  minuteries.push(setTimeout(() => {
+    const r = $('pa-res'); if (!r) return;
+    r.textContent = ace ? 'ACE' : df ? TR('DOUBLE FAUTE') : won ? TR('POINT GAGNÉ') : TR('POINT PERDU');
+    r.className = 'pa-res ' + (won ? 'ok' : 'ko') + ' vu';
+    vibre(won ? [30, 40, 30] : 90);
+  }, t));
+  minuteries.push(setTimeout(finir, t + 750));
+}
+
 function renderMatch(){
   const m = G.match, c = G.c;
   const a = m.p[0], b = m.p[1];
@@ -1674,7 +1803,11 @@ function renderMatch(){
         `<div class="opt-name">${o.hint?`<span class="opt-tag${
           /Sûr/i.test(o.hint)?' safe':' gold'}">${o.hint}</span>`:''}${esc(o.label)}
           <span class="chance">${o.pct} %</span></div>`);
-      b.onclick = () => { MatchEngine.resolveMoment(m, o.id); renderMatch(); };
+      b.onclick = () => {
+        const srv = m.server;
+        MatchEngine.resolveMoment(m, o.id);
+        pointAnime(m, srv, renderMatch);
+      };
       $('mopts').appendChild(b);
     });
     return;
@@ -1682,6 +1815,7 @@ function renderMatch(){
 
   if (m.over){
     const won = m.winner === 0;
+    if (!m._vibre){ m._vibre = true; vibre(won ? [40, 60, 40, 60, 120] : 150); }
     ctrl.innerHTML = statsHtml(m) +
       `<button class="btn ${won?'btn-primary':'btn-ghost'}" id="next">
         ${won ? TR('VICTOIRE — CONTINUER') : TR('DÉFAITE — CONTINUER')}</button>`;

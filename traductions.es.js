@@ -175,5 +175,8 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "CLASSEMENT DU JOUR":"RANKING DEL DÍA",
 "Personne n'a encore joué aujourd'hui. À vous.":"Nadie ha jugado aún hoy. Te toca.",
 "Le même pour tout le monde aujourd'hui.":"El mismo para todos hoy.",
+"POINT GAGNÉ":"PUNTO GANADO",
+"POINT PERDU":"PUNTO PERDIDO",
+"DOUBLE FAUTE":"DOBLE FALTA",
 "APERÇU DE L'IMAGE":"VISTA PREVIA"
 });
