@@ -89,12 +89,34 @@ const q = (sql, ...a) => db.prepare(sql).all(...a);
 const un = (sql, ...a) => db.prepare(sql).get(...a);
 const run = (sql, ...a) => db.prepare(sql).run(...a);
 const now = () => Date.now();
+
+/* Purge des fausses parties : en novembre 2026, un script a injecté ~1 million de
+   lignes portant une signature que le jeu n'envoie jamais (mode « carriere »).
+   Sans effet une fois la base propre. */
+try {
+  const faux = run(`DELETE FROM parties WHERE mode='carriere' AND style='offensif'
+                    AND origine='centre' AND nation='FRA'`).changes;
+  if (faux){ console.log('purge : ' + faux + ' fausses parties supprimées'); db.exec('VACUUM'); }
+} catch (e){ console.warn('purge impossible : ' + e.message); }
+
+/* Garde-fou : un plafond d'envois par adresse, en mémoire. Largement au-dessus
+   d'un joueur réel (même un qui relance vingt parties pour tirer un talent). */
+const debit = new Map();
+function tropVite(ip, cle, max, fenetreMs){
+  const k = cle + '|' + ip, t = Date.now();
+  let e = debit.get(k);
+  if (!e || t - e.t0 > fenetreMs){ e = { t0: t, n: 0 }; debit.set(k, e); }
+  return ++e.n > max;
+}
+setInterval(() => { const t = Date.now(); for (const [k, e] of debit) if (t - e.t0 > 3600e3) debit.delete(k); }, 600e3).unref();
+const MODES = ['express', 'full', ''];
 const jour = t => new Date(t).toISOString().slice(0, 10);
 
 /* ───────────── API ───────────── */
 function api(req, res, url, corps){
   const d = corps || {};
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  if (req.method === 'POST' && tropVite(ip, 'req', 240, 60e3)) return json(res, 429, { erreur:'trop de requêtes' });
 
   if (url === '/api/session'){
     const id = String(d.id || '').slice(0, 40);
@@ -113,6 +135,8 @@ function api(req, res, url, corps){
     if (!id) return json(res, 400, { erreur:'id manquant' });
     const ex = un('SELECT id FROM parties WHERE id=?', id);
     if (!ex){
+      if (!MODES.includes(String(d.mode || ''))) return json(res, 400, { erreur:'mode' });
+      if (tropVite(ip, 'partie', 80, 3600e3)) return json(res, 429, { erreur:'trop de parties' });
       run(`INSERT INTO parties (id,joueur_id,debut,maj,mode,nation,style,origine,hygiene,potentiel)
            VALUES (?,?,?,?,?,?,?,?,?,?)`,
           id, String(d.joueur || '').slice(0, 40), now(), now(),
