@@ -846,5 +846,17 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "Le Cap":"Cape Town",
 "Un cookie de mesure d'audience ?":"An audience measurement cookie?",
 "Il nous aide à savoir combien de personnes jouent et d'où elles viennent. Le jeu fonctionne exactement pareil si vous refusez.":"It helps us know how many people play and where they come from. The game works exactly the same if you decline.",
+/* ── classement : vues ── */
+"Meilleures":"Best",
+"Cumul":"Total",
+"Ce mois-ci":"This month",
+"La meilleure carrière de chaque joueur. Le score récompense les titres, le classement atteint et la longévité.":"Each player's best career. The score rewards titles, peak ranking and longevity.",
+"Tous les points gagnés, carrière après carrière. Chaque nouvelle carrière vous fait monter.":"Every point won, career after career. Each new career moves you up.",
+"Les carrières terminées ce mois-ci. Tout le monde repart de zéro le 1er du mois.":"Careers finished this month. Everyone starts from zero on the 1st.",
+"Carrière aidée par des coups de pouce":"Career helped by boosts",
+"des joueurs":"of players",
+"Votre place":"Your position",
+"Aucune carrière terminée ce mois-ci. La première place est libre.":"No career finished this month yet. First place is up for grabs.",
+"🎬 : carrière aidée par des coups de pouce.":"🎬: career helped by boosts.",
 "APERÇU DE L'IMAGE":"IMAGE PREVIEW"
 });

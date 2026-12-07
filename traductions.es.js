@@ -846,5 +846,17 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "Le Cap":"Ciudad del Cabo",
 "Un cookie de mesure d'audience ?":"¿Una cookie de medición de audiencia?",
 "Il nous aide à savoir combien de personnes jouent et d'où elles viennent. Le jeu fonctionne exactement pareil si vous refusez.":"Nos ayuda a saber cuánta gente juega y de dónde viene. El juego funciona exactamente igual si la rechazas.",
+/* ── classement : vues ── */
+"Meilleures":"Mejores",
+"Cumul":"Acumulado",
+"Ce mois-ci":"Este mes",
+"La meilleure carrière de chaque joueur. Le score récompense les titres, le classement atteint et la longévité.":"La mejor carrera de cada jugador. La puntuación premia los títulos, el mejor ranking y la longevidad.",
+"Tous les points gagnés, carrière après carrière. Chaque nouvelle carrière vous fait monter.":"Todos los puntos ganados, carrera tras carrera. Cada nueva carrera te hace subir.",
+"Les carrières terminées ce mois-ci. Tout le monde repart de zéro le 1er du mois.":"Las carreras terminadas este mes. Todos vuelven a cero el día 1.",
+"Carrière aidée par des coups de pouce":"Carrera ayudada con ayudas",
+"des joueurs":"de los jugadores",
+"Votre place":"Tu puesto",
+"Aucune carrière terminée ce mois-ci. La première place est libre.":"Ninguna carrera terminada este mes. El primer puesto está libre.",
+"🎬 : carrière aidée par des coups de pouce.":"🎬: carrera ayudada con ayudas.",
 "APERÇU DE L'IMAGE":"VISTA PREVIA"
 });

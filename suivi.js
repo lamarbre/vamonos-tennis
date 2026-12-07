@@ -124,7 +124,8 @@ function finPartie(c, comment, score){
   if (partie && score != null){
     envoi('/api/partie', { id: partie, score: Math.round(score),
       joueurNom: c && c.me ? String(c.me.name).slice(0, 40) : '',
-      nationCode: c && c.me && c.me.nation ? c.me.nation.code : '' }, true);
+      nationCode: c && c.me && c.me.nation ? c.me.nation.code : '',
+      aides: (c && c.aides) || 0, no1: (c && c.weeksNo1) || 0 }, true);
   }
   partie = null;
 }

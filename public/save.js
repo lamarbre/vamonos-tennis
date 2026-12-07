@@ -173,6 +173,7 @@ function serialize(c){
       lifestyle: c.lifestyle || null,
       mode: c.mode || 'full',
       diff: c.diff || 0,
+      aides: c.aides || 0,
       look: c.look || null,
       express: c.express || null,
       objective: c.objective || null,

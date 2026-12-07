@@ -846,5 +846,17 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "Le Cap":"Kapstadt",
 "Un cookie de mesure d'audience ?":"Ein Cookie zur Reichweitenmessung?",
 "Il nous aide à savoir combien de personnes jouent et d'où elles viennent. Le jeu fonctionne exactement pareil si vous refusez.":"Es hilft uns zu erfahren, wie viele Leute spielen und woher sie kommen. Das Spiel funktioniert genauso, wenn du ablehnst.",
+/* ── classement : vues ── */
+"Meilleures":"Beste",
+"Cumul":"Gesamt",
+"Ce mois-ci":"Diesen Monat",
+"La meilleure carrière de chaque joueur. Le score récompense les titres, le classement atteint et la longévité.":"Die beste Karriere jedes Spielers. Der Score belohnt Titel, Karrierehoch und Langlebigkeit.",
+"Tous les points gagnés, carrière après carrière. Chaque nouvelle carrière vous fait monter.":"Alle Punkte, Karriere für Karriere. Jede neue Karriere bringt dich nach oben.",
+"Les carrières terminées ce mois-ci. Tout le monde repart de zéro le 1er du mois.":"Die in diesem Monat beendeten Karrieren. Am 1. fangen alle wieder bei null an.",
+"Carrière aidée par des coups de pouce":"Karriere mit Boosts",
+"des joueurs":"der Spieler",
+"Votre place":"Dein Platz",
+"Aucune carrière terminée ce mois-ci. La première place est libre.":"Diesen Monat wurde noch keine Karriere beendet. Platz 1 ist noch frei.",
+"🎬 : carrière aidée par des coups de pouce.":"🎬: Karriere mit Boosts.",
 "APERÇU DE L'IMAGE":"BILDVORSCHAU"
 });

@@ -89,11 +89,13 @@ db.exec(`
   CREATE INDEX IF NOT EXISTS i_appareils_compte ON appareils(compte_id);
   CREATE INDEX IF NOT EXISTS i_parties_joueur ON parties(joueur_id);
   CREATE INDEX IF NOT EXISTS i_parties_debut  ON parties(debut);
+  CREATE INDEX IF NOT EXISTS i_parties_score  ON parties(score);
   CREATE INDEX IF NOT EXISTS i_evt_type       ON evenements(type, quand);
 `);
 
 /* Migration douce : les colonnes ajoutees apres la mise en ligne. */
-for (const col of ['ecran TEXT', 'match_joue INTEGER DEFAULT 0', 'score INTEGER', 'joueur_nom TEXT', 'nation_code TEXT']){
+for (const col of ['ecran TEXT', 'match_joue INTEGER DEFAULT 0', 'score INTEGER', 'joueur_nom TEXT', 'nation_code TEXT',
+                   'aides INTEGER DEFAULT 0', 'no1 INTEGER DEFAULT 0']){
   try { db.exec('ALTER TABLE parties ADD COLUMN ' + col); } catch (e){ /* deja la */ }
 }
 const q = (sql, ...a) => db.prepare(sql).all(...a);
@@ -325,29 +327,53 @@ function api(req, res, url, corps){
       if (d.score != null){
         const p = un('SELECT saisons, secondes FROM parties WHERE id=?', id);
         if (p && p.saisons >= 3 && p.secondes >= 120)
-          run('UPDATE parties SET score=?, joueur_nom=?, nation_code=? WHERE id=?',
+          run('UPDATE parties SET score=?, joueur_nom=?, nation_code=?, aides=?, no1=? WHERE id=?',
               Math.max(0, Math.min(99999, Number(d.score) || 0)),
-              String(d.joueurNom || '').slice(0, 40), String(d.nationCode || '').slice(0, 4), id);
+              String(d.joueurNom || '').slice(0, 40), String(d.nationCode || '').slice(0, 4),
+              Math.max(0, Math.min(9999, Number(d.aides) || 0)), Math.max(0, Math.min(9999, Number(d.no1) || 0)), id);
       }
     }
     return json(res, 200, { ok:true });
   }
 
+  /* Classement des vrais joueurs, en trois vues (voir classementScreen côté jeu).
+     L'identité d'une carrière est le compte s'il y en a un, l'appareil sinon : un joueur
+     connecté n'occupe qu'une ligne, quel que soit le nombre de ses téléphones. */
   if (url === '/api/classement'){
-    const top = q(`SELECT COALESCE(a.compte_id, p.joueur_id) joueur, j.pseudo, p.joueur_nom nom, p.nation_code code, p.score,
-                          p.meilleur_rang best, p.titres, p.chelems, p.saisons
-                   FROM parties p LEFT JOIN joueurs j ON j.id=p.joueur_id
-                   LEFT JOIN appareils a ON a.joueur_id=p.joueur_id
-                   WHERE p.score IS NOT NULL AND p.statut != 'en cours'
-                   ORDER BY p.score DESC, p.meilleur_rang ASC LIMIT 100`);
-    const total = un(`SELECT COUNT(*) c FROM parties WHERE score IS NOT NULL AND statut != 'en cours'`).c;
-    let rangDe = null, pct = null;
-    const mon = Number(d.score);
+    const vue = ['meilleur', 'cumul', 'mois'].includes(d.vue) ? d.vue : 'meilleur';
+    const debutMois = Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1);
+    const filtre = `p.score IS NOT NULL AND p.statut != 'en cours'` + (vue === 'mois' ? ` AND p.fin >= ${debutMois}` : '');
+    const base = `SELECT p.*, COALESCE(a.compte_id, p.joueur_id) ident FROM parties p
+                  LEFT JOIN appareils a ON a.joueur_id=p.joueur_id WHERE ${filtre}`;
+    // Le pseudo affiché : le plus récent connu pour cette identité.
+    const pseudo = `(SELECT j.pseudo FROM parties p2 LEFT JOIN appareils a2 ON a2.joueur_id=p2.joueur_id
+                      JOIN joueurs j ON j.id=p2.joueur_id
+                     WHERE COALESCE(a2.compte_id, p2.joueur_id)=x.joueur AND COALESCE(j.pseudo,'')!=''
+                     ORDER BY p2.maj DESC LIMIT 1)`;
+    let lignes, sql;
+    if (vue === 'cumul'){
+      sql = `SELECT ident joueur, SUM(score) score, COUNT(*) carrieres, SUM(titres) titres, SUM(chelems) chelems,
+                    SUM(COALESCE(no1,0)) no1, MIN(meilleur_rang) best FROM (${base}) GROUP BY ident`;
+    } else {
+      sql = `SELECT ident joueur, score, joueur_nom nom, nation_code code, meilleur_rang best, titres, chelems,
+                    saisons, COALESCE(aides,0) aides
+               FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY ident ORDER BY score DESC, meilleur_rang ASC) n FROM (${base}))
+              WHERE n=1`;
+    }
+    const top = q(`SELECT x.*, ${pseudo} pseudo FROM (${sql}) x ORDER BY score DESC, best ASC LIMIT 100`);
+    const total = un(`SELECT COUNT(*) c FROM (${sql})`).c;
+    let rangDe = null, pct = null, moi = null;
+    const mon = d.score != null && d.score !== '' ? Number(d.score) : NaN;
     if (!isNaN(mon) && total){
-      const meilleurs = un(`SELECT COUNT(*) c FROM parties WHERE score > ? AND statut != 'en cours'`, mon).c;
+      const meilleurs = un(`SELECT COUNT(*) c FROM (${sql}) WHERE score > ?`, mon).c;
       rangDe = meilleurs + 1; pct = Math.round((1 - meilleurs / total) * 100);
     }
-    return json(res, 200, { top, total, rangDe, pct });
+    const ident = d.joueur ? identite(String(d.joueur).slice(0, 40)) : null;
+    if (ident){
+      const m = un(`SELECT score FROM (${sql}) WHERE joueur=?`, ident);
+      if (m) moi = { score: m.score, rang: un(`SELECT COUNT(*) c FROM (${sql}) WHERE score > ?`, m.score).c + 1 };
+    }
+    return json(res, 200, { vue, top, total, rangDe, pct, moi });
   }
 
   if (url === '/api/defi'){

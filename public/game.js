@@ -297,6 +297,8 @@ function launch(){
    Avant, chaque retirage créait une partie fantôme et écrasait la sauvegarde. */
 function demarrerPartie(){
   G.c.me.jeu = Career.jeuDe(G.c.look);
+  // Des retirages obtenus par une vidéo comptent comme un coup de pouce.
+  if (G.retiragesBonus) G.c.aides = (G.c.aides || 0) + 1;
   if (window.Stats) Stats.nouvellePartie(G.c, G.draft);
   autosave(true);
 }
@@ -765,6 +767,7 @@ function bonusInjecte(racine, ou){
   if (avant && avant.parentNode === racine) racine.insertBefore(d, avant); else racine.appendChild(d);
   d.querySelectorAll('[data-bonus]').forEach(b => b.onclick = () => Pub.recompense(b.dataset.bonus).then(ok => {
     if (!ok) return;
+    c.aides = (c.aides || 0) + 1;      // signalé au classement mondial
     G.bonusMsg = BONUS[b.dataset.bonus].fait(c);
     autosave(true);
     if (ou === 'plan') exPlan(); else setTab(G.tab);
@@ -2118,6 +2121,7 @@ function renderMatch(){
         ? `<button class="btn btn-ghost btn-bonus" id="rejouer">🎬 ${TR('Rejouer ce match')}${bonusSuffixe()}</button>` : '');
     if ($('rejouer')) $('rejouer').onclick = () => Pub.recompense('rejouer').then(ok => {
       if (!ok) return;
+      c.aides = (c.aides || 0) + 1;
       const n = creeMatch(m._re[0], m._re[1], m._re[2]);
       n._rejoue = true;                                   // une seule seconde chance par match
       if (m.maxMoments) n.maxMoments = m.maxMoments;
@@ -2476,31 +2480,60 @@ function finDefi(c, s){
    Les meilleures carrières terminées, tous joueurs confondus. Le serveur ne
    retient que les parties dont il a suivi la progression — une sauvegarde
    bricolée n'y entre pas. Sans compte : c'est le pseudo qui apparaît. */
-function classementScreen(monScore, retour){
+/* Trois façons de lire le circuit des vrais joueurs :
+   - « Meilleures » : un joueur, une ligne, sa meilleure carrière ;
+   - « Cumul » : tout ce qu'il a gagné, carrière après carrière — le classement de la fidélité ;
+   - « Ce mois-ci » : les carrières terminées ce mois, remis à zéro chaque mois — de quoi
+     laisser sa chance à un nouveau venu.
+   Un joueur connecté est le même sur tous ses appareils (voir serveur.js, identite()). */
+const VUES_CLASSEMENT = [
+  { id:'meilleur', nom:'Meilleures', desc:'La meilleure carrière de chaque joueur. Le score récompense les titres, le classement atteint et la longévité.' },
+  { id:'cumul',    nom:'Cumul',      desc:'Tous les points gagnés, carrière après carrière. Chaque nouvelle carrière vous fait monter.' },
+  { id:'mois',     nom:'Ce mois-ci', desc:'Les carrières terminées ce mois-ci. Tout le monde repart de zéro le 1er du mois.' }
+];
+function classementScreen(monScore, retour, vue){
+  vue = vue || G.vueClassement || 'meilleur';
+  G.vueClassement = vue;
+  const v = VUES_CLASSEMENT.find(x => x.id === vue) || VUES_CLASSEMENT[0];
   fullScreen(`<div class="week-hero">
       <div class="week-when">${TR('CLASSEMENT MONDIAL')}</div>
       <div class="week-what">${TR('Les vrais joueurs')}</div>
-      <div class="week-why">${TR('Les meilleures carrières terminées, tous joueurs confondus. Le score récompense les titres, le classement atteint et la longévité.')}</div></div>
+      <div class="week-why">${TR(v.desc)}</div></div>
+    <div class="cl-vues">${VUES_CLASSEMENT.map(x =>
+      `<button type="button" class="cl-vue${x.id === vue ? ' actif' : ''}" data-vue="${x.id}">${TR(x.nom)}</button>`).join('')}</div>
     <div id="cl-corps"><div class="empty">${TR('Chargement…')}</div></div>`, retour);
-  fetch('/api/classement').then(r => r.json()).then(d => {
+  document.querySelectorAll('.cl-vue').forEach(b => b.onclick = () => classementScreen(monScore, retour, b.dataset.vue));
+  const qs = '?vue=' + vue + (monScore != null ? '&score=' + encodeURIComponent(monScore) : '')
+           + (window.Stats ? '&joueur=' + encodeURIComponent(Stats.id) : '');
+  fetch('/api/classement' + qs).then(r => r.json()).then(d => {
+    if (G.vueClassement !== vue || !$('cl-corps')) return;
     const rows = d.top || [];
+    const aide = r => r.aides ? ` <span class="cl-aide" title="${esc(TR('Carrière aidée par des coups de pouce'))}">🎬</span>` : '';
     let h = '';
-    if (monScore != null && d.rangDe != null)
+    if (monScore != null && d.rangDe != null && vue !== 'cumul')
       h += `<div class="panel" style="border-left:3px solid var(--marque-clair)">
         <div class="r-t">${TR('Votre carrière')}${TR(' : ')}${monScore} ${TR('pts')}</div>
-        <div class="r-s">${TR('Meilleure que')} <b>${d.pct}%</b> ${TR('des carrières terminées')}
+        <div class="r-s">${TR('Meilleure que')} <b>${d.pct}%</b> ${TR('des joueurs')}
         · ${TR('rang')} <b>#${d.rangDe}</b> ${TR('sur')} ${d.total}</div></div>`;
+    if (d.moi && !rows.some(r => Compte.estMoi(r.joueur)))
+      h += `<div class="panel" style="border-left:3px solid var(--marque-clair)">
+        <div class="r-t">${TR('Votre place')} : #${d.moi.rang} ${TR('sur')} ${d.total}</div>
+        <div class="r-s">${d.moi.score} ${TR('pts')}</div></div>`;
     h += `<div class="panel">` + (rows.length ? rows.map((r, i) => `
       <div class="draw-line${Compte.estMoi(r.joueur) ? ' me' : ''}">
         <span class="dl-r">${i + 1}</span>
-        <span><b>${esc(r.pseudo || '—')}</b>
-          <span style="color:var(--txt3)"> · ${esc(r.nom || '')} ${r.code ? '<span class=\"natcode\">' + esc(r.code) + '</span>' : ''}</span><br>
-          <span style="font-size:11px;color:var(--txt2)">#${r.best || '—'} ${TR('au mieux')} · ${r.titres || 0} ${TR('titres')}${r.chelems ? ' · ' + r.chelems + ' ' + TR('GC') : ''} · ${r.saisons || 0} ${TR('saisons')}</span></span>
+        ${vue === 'cumul'
+          ? `<span><b>${esc(r.pseudo || '—')}</b><br>
+              <span style="font-size:11px;color:var(--txt2)">${r.carrieres} ${r.carrieres > 1 ? TR('carrières') : TR('carrière')} · ${r.titres || 0} ${TR('titres')}${r.chelems ? ' · ' + r.chelems + ' ' + TR('GC') : ''}${r.no1 ? ' · ' + r.no1 + ' ' + TR('sem. n°1') : ''} · #${r.best || '—'} ${TR('au mieux')}</span></span>`
+          : `<span><b>${esc(r.pseudo || '—')}</b>${aide(r)}
+              <span style="color:var(--txt3)"> · ${esc(r.nom || '')} ${r.code ? '<span class="natcode">' + esc(r.code) + '</span>' : ''}</span><br>
+              <span style="font-size:11px;color:var(--txt2)">#${r.best || '—'} ${TR('au mieux')} · ${r.titres || 0} ${TR('titres')}${r.chelems ? ' · ' + r.chelems + ' ' + TR('GC') : ''} · ${r.saisons || 0} ${TR('saisons')}</span></span>`}
         <span class="r-v">${r.score}</span></div>`).join('')
-      : `<div class="empty">${TR('Aucune carrière terminée pour l\'instant. Soyez le premier.')}</div>`) + `</div>
-      <div class="p-meta">${TR('Seules les carrières suivies de bout en bout comptent. Mis à jour en continu.')}</div>`;
+      : `<div class="empty">${TR(vue === 'mois' ? 'Aucune carrière terminée ce mois-ci. La première place est libre.' : 'Aucune carrière terminée pour l\'instant. Soyez le premier.')}</div>`) + `</div>
+      <div class="p-meta">${TR('Seules les carrières suivies de bout en bout comptent. Mis à jour en continu.')}${
+        vue !== 'cumul' ? ' ' + TR('🎬 : carrière aidée par des coups de pouce.') : ''}</div>`;
     $('cl-corps').innerHTML = h;
-  }).catch(() => { $('cl-corps').innerHTML = `<div class="empty">${TR('Classement indisponible.')}</div>`; });
+  }).catch(() => { if ($('cl-corps')) $('cl-corps').innerHTML = `<div class="empty">${TR('Classement indisponible.')}</div>`; });
 }
 
 /* ══════════════════ PARTAGE ══════════════════
