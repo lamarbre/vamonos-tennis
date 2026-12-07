@@ -362,3 +362,20 @@ pour que deux parties ne se ressemblent pas, et `events2.js` est fait pour être
 
 **Tête de série et exempts** — le tableau gère les têtes de série, mais l'interface ne les
 affiche pas encore.
+
+## Comptes (facultatif)
+
+Connexion par Google ou Apple pour garder la progression en ligne. Tant qu'aucune des deux
+variables ci-dessous n'est définie, le jeu ne propose aucun bouton de connexion.
+
+| Variable | Valeur |
+|---|---|
+| `GOOGLE_CLIENT_ID` | Identifiant client OAuth « Application Web » (Google Cloud Console). Origine JavaScript autorisée : `https://www.vamonostennis.com` (et `https://vamonostennis.com`). |
+| `APPLE_CLIENT_ID` | Identifiant de service (« Services ID ») Sign in with Apple. Domaine : `www.vamonostennis.com` ; URL de retour : `https://www.vamonostennis.com/`. |
+
+Plusieurs identifiants peuvent être donnés, séparés par des virgules (site, application iOS,
+application Android) ; le premier est celui que le site utilise.
+
+Le serveur vérifie la signature des jetons avec les clés publiques de Google et d'Apple et ne
+conserve qu'une empreinte de l'identifiant : ni e-mail, ni nom. Aucun secret n'est nécessaire.
+

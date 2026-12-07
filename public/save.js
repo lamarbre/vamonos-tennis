@@ -226,9 +226,13 @@ function hydrate(d){
 }
 
 /* ───────────── Accès disque ───────────── */
+/* L'heure de la dernière modification : c'est elle qui départage deux appareils
+   quand la carrière est gardée en ligne (voir compte.js). */
+function dater(){ try { localStorage.setItem('vamonos_save_maj', String(Date.now())); } catch (e){} }
 function write(c){
   try {
     localStorage.setItem(KEY, JSON.stringify(serialize(c)));
+    dater();
     return true;
   } catch (e){
     // Quota dépassé : on purge les vieilles carrières du Panthéon et on réessaie.
@@ -236,6 +240,7 @@ function write(c){
       const o = JSON.parse(localStorage.getItem('matchpoint_v2') || '{}');
       if (o.pantheon) { o.pantheon = o.pantheon.slice(0, 8); localStorage.setItem('matchpoint_v2', JSON.stringify(o)); }
       localStorage.setItem(KEY, JSON.stringify(serialize(c)));
+      dater();
       return true;
     } catch (e2){ return false; }
   }
@@ -244,9 +249,9 @@ function read(){
   try { return hydrate(JSON.parse(localStorage.getItem(KEY))); }
   catch (e){ return null; }
 }
-function peek(){
+function peek(txt){
   try {
-    const raw = JSON.parse(localStorage.getItem(KEY));
+    const raw = JSON.parse(txt || localStorage.getItem(KEY));
     if (!raw || raw.v !== VERSION) return null;
     const me = raw.world.players.find(p => p.i === raw.me);
     if (!me) return null;
@@ -254,7 +259,7 @@ function peek(){
              week: raw.world.week, nation: (NATIONS.find(n => n.id === me.na)||{}).flag || '' };
   } catch (e){ return null; }
 }
-function clear(){ try { localStorage.removeItem(KEY); } catch(e){} }
+function clear(){ try { localStorage.removeItem(KEY); } catch(e){} dater(); }
 function has(){ return !!peek(); }
 
 /* ───────────── Le stockage est-il utilisable ? ─────────────
@@ -297,7 +302,7 @@ function importText(txt){
   let c;
   try { c = hydrate(d); } catch (e){ return 'Sauvegarde illisible : ' + e.message; }
   if (!c || !c.me) return 'Sauvegarde incomplète.';
-  try { localStorage.setItem(KEY, JSON.stringify(d)); }
+  try { localStorage.setItem(KEY, JSON.stringify(d)); dater(); }
   catch (e){ return 'Impossible d\'écrire dans ce navigateur (espace insuffisant).'; }
   return c;
 }

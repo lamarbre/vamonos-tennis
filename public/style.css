@@ -860,3 +860,28 @@ body{
 .card-cat .ic{ color:inherit; }
 .pt-surf{ display:inline-block; width:.72em; height:.72em; border-radius:50%; vertical-align:.02em; }
 .pt-surf.clay{ background:var(--clay); } .pt-surf.hard{ background:var(--hard); } .pt-surf.grass{ background:var(--grass); }
+
+/* ═════════ Palmarès et compte ═════════ */
+.prec-grille{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:6px; }
+.prec{ background:var(--panel, rgba(255,255,255,.04)); border:1px solid var(--line); border-radius:14px; padding:12px 10px; text-align:center; }
+.prec-v{ display:block; text-align:center; font-family:var(--disp); font-size:24px; line-height:1.1; color:var(--gold); }
+.pal-nom{ font-size:15.5px; font-weight:600; color:var(--txt); }
+.pal-tier{ font-size:11.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--marque-clair, var(--good)); }
+#full-body .p-meta a{ color:var(--marque-clair, var(--good)); }
+.prec-l{ font-size:11.5px; color:var(--txt2); margin-top:4px; letter-spacing:.02em; }
+.pal{ display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center; }
+.pal-top{ box-shadow:3px 0 0 var(--gold) inset; }
+.pal-ava{ width:46px; height:46px; border-radius:50%; overflow:hidden; background:rgba(255,255,255,.06); display:block; }
+.pal-ava svg{ display:block; width:46px; height:46px; }
+.pal-corps{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+.pal-meta{ font-size:11.5px; color:var(--txt3); }
+.pal .r-v{ font-family:var(--disp); font-size:20px; }
+.btn-compte{ font-size:13px; text-transform:none; letter-spacing:.01em; }
+.btn-compte.ok{ color:var(--good); }
+.btn-danger{ color:var(--bad); }
+.cp-boutons{ display:flex; flex-direction:column; align-items:center; gap:12px; margin:18px 0 14px; }
+.cp-google{ min-height:44px; display:flex; justify-content:center; width:100%; }
+.cp-apple{ display:flex; align-items:center; justify-content:center; gap:8px; width:100%; max-width:340px; height:44px;
+  border-radius:999px; border:0; background:#fff; color:#000; font:600 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; cursor:pointer; }
+.cp-apple svg{ width:18px; height:18px; margin-top:-2px; }
+.cp-apple.hidden{ display:none; }

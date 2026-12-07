@@ -76,6 +76,15 @@ db.exec(`
     joueur_id TEXT, semaine TEXT, score INTEGER, nom TEXT, rang INTEGER, titres INTEGER,
     pseudo TEXT, quand INTEGER, PRIMARY KEY (joueur_id, semaine)
   );
+  CREATE TABLE IF NOT EXISTS comptes (
+    id TEXT PRIMARY KEY, cle TEXT UNIQUE, fournisseur TEXT, cree_le INTEGER, vu_le INTEGER,
+    joueur_id TEXT, profil TEXT, profil_maj INTEGER DEFAULT 0,
+    sauvegarde BLOB, sauvegarde_maj INTEGER DEFAULT 0
+  );
+  CREATE TABLE IF NOT EXISTS sessions (
+    jeton TEXT PRIMARY KEY, compte_id TEXT, cree_le INTEGER, vu_le INTEGER
+  );
+  CREATE INDEX IF NOT EXISTS i_sessions_compte ON sessions(compte_id);
   CREATE INDEX IF NOT EXISTS i_parties_joueur ON parties(joueur_id);
   CREATE INDEX IF NOT EXISTS i_parties_debut  ON parties(debut);
   CREATE INDEX IF NOT EXISTS i_evt_type       ON evenements(type, quand);
@@ -111,6 +120,127 @@ function tropVite(ip, cle, max, fenetreMs){
 setInterval(() => { const t = Date.now(); for (const [k, e] of debit) if (t - e.t0 > 3600e3) debit.delete(k); }, 600e3).unref();
 const MODES = ['express', 'full', ''];
 const jour = t => new Date(t).toISOString().slice(0, 10);
+
+/* ───────────── Comptes ─────────────
+   Connexion par Google ou Apple, et rien d'autre : pas de mot de passe à garder,
+   pas de formulaire. Le navigateur reçoit du fournisseur un jeton signé ; on en
+   vérifie la signature avec les clés publiques du fournisseur, puis on n'en retient
+   qu'une empreinte de l'identifiant. Ni adresse e-mail, ni nom, ni photo : le
+   compte ne sert qu'à retrouver sa progression d'un appareil à l'autre.
+
+   Sans GOOGLE_CLIENT_ID ni APPLE_CLIENT_ID, tout ceci reste éteint et le jeu ne
+   propose aucun bouton de connexion. Plusieurs identifiants peuvent être donnés,
+   séparés par des virgules (site web, application iOS, application Android). */
+const liste = v => String(v || '').split(',').map(x => x.trim()).filter(Boolean);
+const FOURN = {
+  google: { aud: liste(process.env.GOOGLE_CLIENT_ID), cles: 'https://www.googleapis.com/oauth2/v3/certs',
+            emetteurs: ['https://accounts.google.com', 'accounts.google.com'] },
+  apple:  { aud: liste(process.env.APPLE_CLIENT_ID), cles: 'https://appleid.apple.com/auth/keys',
+            emetteurs: ['https://appleid.apple.com'] }
+};
+// Hors production seulement : des clés de test, pour vérifier le parcours sans compte Google.
+if (!PROD && process.env.TEST_JWKS) FOURN.google.cles = process.env.TEST_JWKS;
+
+const clesCache = new Map();
+async function chercherCles(adresse, force){
+  const c = clesCache.get(adresse);
+  if (c && !force && Date.now() - c.t < 3600e3) return c.cles;
+  const r = await fetch(adresse, { signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error('clés indisponibles');
+  const cles = (await r.json()).keys || [];
+  clesCache.set(adresse, { t: Date.now(), cles });
+  return cles;
+}
+/* Renvoie l'identifiant stable du joueur chez le fournisseur, ou lève une erreur. */
+async function verifierJeton(nom, jeton){
+  const f = FOURN[nom];
+  if (!f || !f.aud.length) throw new Error('fournisseur');
+  const p = String(jeton || '').split('.');
+  if (p.length !== 3) throw new Error('jeton');
+  const lire = x => JSON.parse(Buffer.from(x, 'base64url').toString('utf8'));
+  const tete = lire(p[0]), corps = lire(p[1]);
+  if (tete.alg !== 'RS256' || !tete.kid) throw new Error('algorithme');
+  let cle = (await chercherCles(f.cles)).find(k => k.kid === tete.kid);
+  // Les fournisseurs renouvellent leurs clés : une clé inconnue mérite une relecture.
+  if (!cle) cle = (await chercherCles(f.cles, true)).find(k => k.kid === tete.kid);
+  if (!cle) throw new Error('clé inconnue');
+  const ok = crypto.verify('RSA-SHA256', Buffer.from(p[0] + '.' + p[1]),
+                           crypto.createPublicKey({ key: cle, format: 'jwk' }), Buffer.from(p[2], 'base64url'));
+  if (!ok) throw new Error('signature');
+  const t = Date.now() / 1000;
+  if (!f.emetteurs.includes(corps.iss)) throw new Error('émetteur');
+  if (![].concat(corps.aud).some(a => f.aud.includes(a))) throw new Error('destinataire');
+  if (!(Number(corps.exp) > t - 30)) throw new Error('jeton expiré');
+  if (Number(corps.iat) > t + 300) throw new Error('jeton futur');
+  if (!corps.sub) throw new Error('sujet');
+  return String(corps.sub);
+}
+const empreinte = x => crypto.createHash('sha256').update(String(x)).digest('hex');
+const SESSION_VIE = 180 * 864e5;
+function compteDe(jeton){
+  if (!jeton || typeof jeton !== 'string' || jeton.length > 100) return null;
+  const s = un('SELECT compte_id, vu_le FROM sessions WHERE jeton=?', empreinte(jeton));
+  if (!s) return null;
+  if (now() - s.vu_le > SESSION_VIE){ run('DELETE FROM sessions WHERE jeton=?', empreinte(jeton)); return null; }
+  if (now() - s.vu_le > 3600e3){
+    run('UPDATE sessions SET vu_le=? WHERE jeton=?', now(), empreinte(jeton));
+    run('UPDATE comptes SET vu_le=? WHERE id=?', now(), s.compte_id);
+  }
+  return un('SELECT * FROM comptes WHERE id=?', s.compte_id) || null;
+}
+const porteur = req => { const h = req.headers.authorization || ''; return h.startsWith('Bearer ') ? h.slice(7) : ''; };
+const PROFIL_MAX = 150000, SAUVEGARDE_MAX = 700000;
+/* Ce que dit la page légale, appliqué : un compte inutilisé depuis 24 mois disparaît. */
+function menage(){
+  try {
+    const limite = now() - 730 * 864e5;
+    run('DELETE FROM sessions WHERE vu_le < ?', now() - SESSION_VIE);
+    run('DELETE FROM comptes WHERE vu_le < ?', limite);
+    run('DELETE FROM sessions WHERE compte_id NOT IN (SELECT id FROM comptes)');
+  } catch (e){ console.warn('ménage des comptes impossible : ' + e.message); }
+}
+menage(); setInterval(menage, 24 * 3600e3).unref();
+
+async function connexion(d){
+  const nom = String(d.fournisseur || '');
+  const sujet = await verifierJeton(nom, d.jeton);
+  const cle = empreinte(nom + ':' + sujet);
+  let c = un('SELECT id FROM comptes WHERE cle=?', cle);
+  const nouveau = !c;
+  if (!c){
+    c = { id: 'c' + crypto.randomBytes(12).toString('hex') };
+    run('INSERT INTO comptes (id,cle,fournisseur,cree_le,vu_le,joueur_id) VALUES (?,?,?,?,?,?)',
+        c.id, cle, nom, now(), now(), String(d.joueur || '').slice(0, 40));
+  } else run('UPDATE comptes SET vu_le=? WHERE id=?', now(), c.id);
+  const jeton = crypto.randomBytes(32).toString('hex');
+  run('INSERT INTO sessions (jeton,compte_id,cree_le,vu_le) VALUES (?,?,?,?)', empreinte(jeton), c.id, now(), now());
+  return { ok: true, session: jeton, fournisseur: nom, nouveau };
+}
+
+/* La sauvegarde voyage compressée et en binaire : elle ne passe pas par api(). */
+function sauvegarde(req, res){
+  const c = compteDe(porteur(req));
+  if (!c) return json(res, 401, { erreur: 'session' });
+  if (req.method === 'GET'){
+    if (!c.sauvegarde || !c.sauvegarde.length) return json(res, 200, { vide: true, maj: c.sauvegarde_maj || 0 });
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Content-Encoding': 'gzip',
+                         'Cache-Control': 'no-store', 'X-Maj': String(c.sauvegarde_maj || 0) });
+    return res.end(Buffer.from(c.sauvegarde));
+  }
+  if (req.method !== 'POST') return json(res, 405, { erreur: 'méthode' });
+  const maj = Math.min(now(), Number(new URLSearchParams(req.url.split('?')[1] || '').get('maj')) || now());
+  const blocs = []; let n = 0;
+  req.on('data', ch => { n += ch.length; if (n > SAUVEGARDE_MAX) return req.destroy(); blocs.push(ch); });
+  req.on('end', () => {
+    try {
+      const b = Buffer.concat(blocs);
+      // Un corps vide efface : la carrière est finie ou a été remplacée.
+      if (b.length && !(b[0] === 0x1f && b[1] === 0x8b)) return json(res, 400, { erreur: 'format' });
+      run('UPDATE comptes SET sauvegarde=?, sauvegarde_maj=?, vu_le=? WHERE id=?', b.length ? b : null, maj, now(), c.id);
+      json(res, 200, { ok: true, maj });
+    } catch (e){ json(res, 500, { erreur: e.message }); }
+  });
+}
 
 /* ───────────── API ───────────── */
 function api(req, res, url, corps){
@@ -212,6 +342,44 @@ function api(req, res, url, corps){
                    WHERE semaine=? ORDER BY score DESC, rang ASC LIMIT 100`, sem);
     const total = un(`SELECT COUNT(*) c FROM defis WHERE semaine=?`, sem).c;
     return json(res, 200, { semaine: sem, top, total });
+  }
+
+  if (url === '/api/config')
+    return json(res, 200, { google: FOURN.google.aud[0] || '', apple: FOURN.apple.aud[0] || '' });
+
+  if (url === '/api/connexion'){
+    if (tropVite(ip, 'connexion', 30, 3600e3)) return json(res, 429, { erreur:'trop de connexions' });
+    connexion(d).then(r => json(res, 200, r))
+                .catch(e => json(res, 401, { erreur: 'connexion refusée', detail: e.message }));
+    return;
+  }
+
+  if (url.startsWith('/api/compte')){
+    const c = compteDe(d.session);
+    if (!c) return json(res, 401, { erreur:'session' });
+    if (url === '/api/compte'){
+      let profil = null; try { profil = JSON.parse(c.profil || 'null'); } catch (e){}
+      return json(res, 200, { ok:true, fournisseur: c.fournisseur, cree: c.cree_le, profil,
+                              profilMaj: c.profil_maj || 0, sauvegardeMaj: c.sauvegarde_maj || 0,
+                              sauvegardeIci: !!(c.sauvegarde && c.sauvegarde.length) });
+    }
+    if (url === '/api/compte/profil'){
+      const txt = JSON.stringify(d.profil || null);
+      if (txt.length > PROFIL_MAX) return json(res, 413, { erreur:'profil trop gros' });
+      run('UPDATE comptes SET profil=?, profil_maj=?, vu_le=? WHERE id=?', txt, now(), now(), c.id);
+      return json(res, 200, { ok:true, profilMaj: now() });
+    }
+    if (url === '/api/compte/deconnexion'){
+      run('DELETE FROM sessions WHERE jeton=?', empreinte(d.session));
+      return json(res, 200, { ok:true });
+    }
+    /* Suppression à la demande du joueur : le compte, sa progression et ses sessions. */
+    if (url === '/api/compte/supprimer'){
+      run('DELETE FROM sessions WHERE compte_id=?', c.id);
+      run('DELETE FROM comptes WHERE id=?', c.id);
+      return json(res, 200, { ok:true });
+    }
+    return json(res, 404, { erreur:'inconnu' });
   }
 
   if (url === '/api/evt'){
@@ -441,13 +609,15 @@ http.createServer((req, res) => {
   const url = decodeURIComponent(req.url.split('?')[0]);
 
   if (url.startsWith('/api/')){
-    if ((url === '/api/classement' || url === '/api/defi') && req.method === 'GET'){
+    if (url === '/api/compte/sauvegarde') return sauvegarde(req, res);
+    if ((url === '/api/classement' || url === '/api/defi' || url === '/api/config') && req.method === 'GET'){
       const qs = {}; (req.url.split('?')[1] || '').split('&').forEach(p => { const [k, v] = p.split('='); if (k) qs[decodeURIComponent(k)] = decodeURIComponent(v || ''); });
       try { return api(req, res, url, qs); } catch (e){ return json(res, 500, { erreur:e.message }); }
     }
     if (req.method !== 'POST') return json(res, 405, { erreur:'POST attendu' });
     let corps = '';
-    req.on('data', ch => { corps += ch; if (corps.length > 8000) req.destroy(); });
+    const plafond = url === '/api/compte/profil' ? PROFIL_MAX + 2000 : 8000;
+    req.on('data', ch => { corps += ch; if (corps.length > plafond) req.destroy(); });
     req.on('end', () => {
       let d = null;
       try { d = JSON.parse(corps || '{}'); } catch (e){ return json(res, 400, { erreur:'json' }); }

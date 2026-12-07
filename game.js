@@ -145,7 +145,8 @@ function home(){
     };
   } else bc.classList.add('hidden');
   document.querySelector('.home-meta').textContent =
-    `${badges.length}/${BADGES.length} badges · ${pan.length} carrière${pan.length>1?'s':''} au Panthéon`;
+    `${badges.length}/${BADGES.length} badges · ${pan.length} ${pan.length>1?TR('carrières au palmarès'):TR('carrière au palmarès')}`;
+  compteAccueil();
   // La série et le défi du jour, visibles dès l'accueil : la raison de revenir.
   const se = Serie.lire(), zs = $('home-serie');
   if (zs){
@@ -161,7 +162,7 @@ function home(){
   if (bs){ bs.textContent = Son.actif ? '🔊' : '🔇'; bs.onclick = () => { bs.textContent = Son.bascule() ? '🔊' : '🔇'; Son.jouer('gagne'); }; }
   $('btn-start').onclick = pickPseudo;
   $('btn-badges').onclick = () => fullScreen(badgesHtml(), home);
-  $('btn-pantheon').onclick = () => fullScreen(pantheonHtml(), home);
+  $('btn-pantheon').onclick = () => fullScreen(palmaresHtml(), home);
   if ($('btn-mondial')) $('btn-mondial').onclick = () => classementScreen(null, home);
   if ($('btn-defi')) $('btn-defi').onclick = defiScreen;
 
@@ -2253,9 +2254,18 @@ function endCareer(){
   c.badges.forEach(b => { if (!badges.includes(b)) badges.push(b); });
   Store.set('badges', badges);
   const pan = Store.get('pantheon', []);
-  pan.unshift({ name:c.me.name, flag:c.me.nation.flag, score, tier:tier.label,
-    slams:c.me.titles.slam, best:c.me.bestRank, age:c.me.age, earned:c.earned });
-  pan.length = Math.min(pan.length, 40); Store.set('pantheon', pan);
+  /* Une carrière n'entre qu'une fois au palmarès, même si l'écran de fin est rouvert
+     (retour depuis le partage ou le classement). */
+  if (!c.auPalmares){
+    c.auPalmares = true;
+    pan.unshift({ id:'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), quand:Date.now(),
+      name:c.me.name, flag:c.me.nation.flag, score, tier:tier.label,
+      slams:c.me.titles.slam, best:c.me.bestRank, age:c.me.age, earned:c.earned,
+      titres:Object.values(c.me.titles).reduce((a, b) => a + b, 0), w:c.me.wins, l:c.me.losses,
+      no1:c.weeksNo1 || 0, saisons:c.seasons.length, diff:c.diff || 0, mode:c.mode || '', look:lookDe(c) });
+    pan.length = Math.min(pan.length, 100); Store.set('pantheon', pan);
+    if (window.Compte && Compte.connecte) Compte.synchroniser().catch(() => {});
+  }
 
   const t = c.me.titles;
   const pal = [['💎 Grands Chelems',t.slam],['🎪 Masters',t.finals],['🥈 Masters 1000',t.m1000],
@@ -2287,12 +2297,16 @@ function endCareer(){
         <div class="bd">${b.desc}</div></div>`; }).join('')}</div>`:''}
     <button class="btn btn-primary" id="share">📣 ${TR('PARTAGER CETTE CARRIÈRE')}</button>
     <button class="btn btn-ghost" id="mondial">🌍 ${TR('CLASSEMENT DES VRAIS JOUEURS')}</button>
+    <button class="btn btn-ghost hidden" id="garder">💾 ${TR('SAUVEGARDER MON PALMARÈS')}</button>
     <button class="btn btn-ghost" id="again">${TR('NOUVELLE CARRIÈRE')}</button>
     <button class="btn btn-ghost" id="hm">${TR('MENU PRINCIPAL')}</button>`);
   $('mondial').onclick = () => classementScreen(score, endCareer);
   $('share').onclick = () => shareScreen(c, endCareer);
   $('again').onclick = pickPseudo;
   $('hm').onclick = home;
+  if (window.Compte && !Compte.connecte) Compte.charger().then(k => {
+    if ((k.google || k.apple) && $('garder')){ $('garder').classList.remove('hidden'); $('garder').onclick = () => compteScreen(endCareer); }
+  });
 }
 
 /* ══════════════════ DÉFI DE LA SEMAINE ══════════════════
@@ -2505,15 +2519,128 @@ function badgesHtml(){
             <div class="bn">${has?b.name:'???'}</div><div class="bd">${b.desc}</div></div>`; }).join('') + `</div>`;
     }).join('');
 }
-function pantheonHtml(){
+/* ══════════════════ PALMARÈS ══════════════════
+   Ce qui reste d'une carrière à l'autre : toutes les carrières terminées, et les
+   records qu'elles ont laissés. Gardé dans le navigateur, et en ligne si le
+   joueur s'est connecté. */
+function palmaresHtml(){
   const list = Store.get('pantheon', []);
-  return `<h2 class="pick-title">PANTHÉON</h2>` + (list.length
-    ? list.map(p => `<div class="panel"><div class="row">
-        <span class="r-main"><span class="r-t">${p.flag} ${esc(p.name)}</span>
-        <span class="r-s">${p.tier}</span></span><span class="r-v">${p.score}</span></div>
-        <div class="p-meta">${p.slams} Grand${p.slams>1?'s':''} Chelem${p.slams>1?'s':''} ·
-          meilleur classement #${p.best||'—'} · ${M$(p.earned||0)} · retraite à ${p.age} ans</div></div>`).join('')
-    : `<div class="empty">Aucune carrière terminée pour l'instant.</div>`);
+  if (!list.length)
+    return `<div class="week-hero"><div class="week-when">${TR('PALMARÈS')}</div>
+      <div class="week-what">${TR('Tout reste à écrire')}</div>
+      <div class="week-why">${TR('Chaque carrière menée jusqu\'à la retraite s\'inscrit ici, avec ses titres et son score. Vos records se construisent d\'une carrière à l\'autre.')}</div></div>`;
+  const max = f => Math.max(...list.map(f)), som = f => list.reduce((a, p) => a + (f(p) || 0), 0);
+  const rangs = list.map(p => p.best).filter(Boolean);
+  const meilleure = list.reduce((a, p) => p.score > a.score ? p : a, list[0]);
+  const se = Serie.lire();
+  const rec = [
+    [TR('Carrières terminées'), list.length],
+    [TR('Meilleur score'), max(p => p.score || 0)],
+    [TR('Meilleur classement'), rangs.length ? '#' + Math.min(...rangs) : '—'],
+    [TR('Grands Chelems'), som(p => p.slams)],
+    [TR('Titres'), som(p => p.titres != null ? p.titres : p.slams)],
+    [TR('Semaines n°1'), som(p => p.no1)],
+    [TR('Gains cumulés'), M$(som(p => p.earned))],
+    [TR('Record de série'), se.record + ' ' + TR('j')]
+  ];
+  const diffs = Career.DIFFS || [];
+  return `<div class="week-hero"><div class="week-when">${TR('PALMARÈS')}</div>
+      <div class="week-what">${list.length} ${list.length > 1 ? TR('carrières') : TR('carrière')}</div>
+      <div class="week-why">${TR('Votre meilleure')} : <b>${esc(meilleure.name)}</b> ${meilleure.flag || ''} — ${meilleure.score} ${TR('pts')}</div></div>
+    <div class="sec">${TR('VOS RECORDS')}</div>
+    <div class="prec-grille">${rec.map(r => `<div class="prec"><div class="prec-v">${r[1]}</div><div class="prec-l">${r[0]}</div></div>`).join('')}</div>
+    <div class="sec">${TR('VOS CARRIÈRES')}</div>` +
+    list.map(p => `<div class="panel pal${p === meilleure ? ' pal-top' : ''}">
+        ${p.look ? `<span class="pal-ava">${visageSvg(p.look, 46)}</span>` : `<span class="pal-ava pal-vide"></span>`}
+        <span class="pal-corps"><span class="pal-nom">${esc(p.name)} ${p.flag || ''}</span>
+          <span class="pal-tier">${esc(p.tier || '')}${p.diff ? ' · ' + TR('niveau') + ' ' + TR((diffs[p.diff] || {}).name || '') : ''}${p.mode === 'express' ? ' · Express' : ''}</span>
+          <span class="pal-meta">#${p.best || '—'} ${TR('au mieux')} · ${p.titres != null ? p.titres + ' ' + TR('titres') + ' · ' : ''}${p.slams} GC${p.no1 ? ' · ' + p.no1 + ' ' + TR('sem. n°1') : ''} · ${TR('retraite à')} ${p.age} ${TR('ans')}</span></span>
+        <span class="r-v">${p.score}</span></div>`).join('');
+}
+
+/* ══════════════════ COMPTE ══════════════════
+   Facultatif : on joue sans. Il ne sert qu'à garder la progression en ligne. */
+function compteAccueil(){
+  const z = $('home-compte'); if (!z || !window.Compte) return;
+  const dessine = k => {
+    if (!Compte.connecte && !(k.google || k.apple)){ z.innerHTML = ''; return; }
+    z.innerHTML = Compte.connecte
+      ? `<button class="btn btn-ghost btn-compte ok" id="btn-compte">💾 ${TR('Progression sauvegardée en ligne')}</button>`
+      : `<button class="btn btn-ghost btn-compte" id="btn-compte">💾 ${TR('Sauvegarder ma progression')}</button>`;
+    $('btn-compte').onclick = () => compteScreen(home);
+  };
+  Compte.charger().then(k => {
+    dessine(k);
+    // À l'accueil, aucune carrière n'est chargée en mémoire : c'est le bon moment pour
+    // récupérer ce qui a été joué ailleurs.
+    if (Compte.connecte && Date.now() - Compte.derniereSynchro > 60e3)
+      // home() ne relance pas de synchronisation : la dernière a moins d'une minute.
+      Compte.synchroniser(choixCarriere).then(() => { if ($('sc-home').classList.contains('active') || $('cc-ici')) home(); }).catch(() => {});
+  });
+}
+
+/* Deux carrières en cours, une ici et une sur le compte : le joueur choisit. */
+function choixCarriere(ici, laBas){
+  return new Promise(ok => {
+    const carte = (p, id, titre) => `<div class="sec">${titre}</div><div class="panel">
+        <div class="r-t">${esc(p ? p.name : '—')} ${p ? p.nation : ''}</div>
+        <div class="r-s">${p ? `${p.age} ${TR('ans')} · #${p.rank} ${TR('mondial')} · ${TR('semaine')} ${p.week} · ${p.year}` : ''}</div></div>
+      <button class="btn btn-ghost" id="${id}">${TR('GARDER CELLE-CI')}</button>`;
+    fullScreen(`<div class="week-hero"><div class="week-when">${TR('COMPTE')}</div>
+        <div class="week-what">${TR('Deux carrières en cours')}</div>
+        <div class="week-why">${TR('Une carrière est en cours sur cet appareil, une autre sur votre compte. Une seule peut être gardée ; l\'autre sera remplacée.')}</div></div>
+      ${carte(ici, 'cc-ici', TR('SUR CET APPAREIL'))}${carte(laBas, 'cc-la', TR('SUR VOTRE COMPTE'))}`);
+    $('cc-ici').onclick = () => ok('local');
+    $('cc-la').onclick = () => ok('serveur');
+  });
+}
+
+function compteScreen(retour){
+  retour = retour || home;
+  if (Compte.connecte){
+    const f = Compte.fournisseur === 'apple' ? 'Apple' : 'Google';
+    fullScreen(`<div class="week-hero"><div class="week-when">${TR('COMPTE')}</div>
+        <div class="week-what">${TR('Progression sauvegardée')}</div>
+        <div class="week-why">${TR('Connecté avec')} ${f}. ${TR('Votre palmarès, vos badges, votre série et votre carrière en cours sont gardés en ligne et vous suivent sur vos autres appareils.')}</div></div>
+      <div class="panel"><div class="row"><span class="r-main"><span class="r-t">${TR('État')}</span></span>
+        <span class="r-v" id="cp-etat">…</span></div></div>
+      <button class="btn btn-primary" id="cp-sync">🔄 ${TR('SYNCHRONISER MAINTENANT')}</button>
+      <button class="btn btn-ghost" id="cp-out">🚪 ${TR('SE DÉCONNECTER')}</button>
+      <button class="btn btn-ghost btn-danger" id="cp-del">${TR('SUPPRIMER MON COMPTE')}</button>
+      <div class="p-meta">${TR('Se déconnecter laisse votre progression sur cet appareil et sur le compte. Supprimer le compte efface ce qui est gardé en ligne ; ce qui est sur cet appareil y reste.')}</div>`, retour);
+    const etat = t => { if ($('cp-etat')) $('cp-etat').textContent = t; };
+    const sync = () => { etat(TR('Synchronisation…'));
+      Compte.synchroniser(choixCarriere).then(() => { if (!Compte.connecte) return compteScreen(retour);
+        if ($('cp-etat')) etat(TR('À jour')); else compteScreen(retour); })
+        .catch(() => etat(Compte.connecte ? TR('Hors ligne') : TR('Session expirée'))); };
+    $('cp-sync').onclick = sync;
+    $('cp-out').onclick = () => Compte.deconnecter().then(() => compteScreen(retour));
+    $('cp-del').onclick = () => {
+      if (!confirm(TR('Supprimer définitivement votre compte et la progression gardée en ligne ? Cette action ne peut pas être annulée.'))) return;
+      Compte.supprimer().then(() => compteScreen(retour)).catch(() => alert(TR('Suppression impossible pour le moment. Réessayez plus tard.')));
+    };
+    sync();
+    return;
+  }
+  fullScreen(`<div class="week-hero"><div class="week-when">${TR('COMPTE')}</div>
+      <div class="week-what">${TR('Gardez votre progression')}</div>
+      <div class="week-why">${TR('Palmarès, badges, série et carrière en cours : retrouvez tout sur un autre téléphone, ou si votre navigateur efface ses données.')}</div></div>
+    <div class="cp-boutons">
+      <div id="cp-google" class="cp-google"></div>
+      <button class="cp-apple hidden" id="cp-apple" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.9-.8-3.1-.8-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.200 1.200 9.500.8 1.100 1.700 2.400 3 2.400 1.200 0 1.700-.8 3.100-.8 1.500 0 1.900.8 3.100.8 1.300 0 2.100-1.200 2.900-2.300.900-1.300 1.300-2.600 1.300-2.700-.100 0-2.700-1-2.700-4.100zM14.300 5.800c.6-.8 1.100-1.900 1-3-.900 0-2.100.6-2.800 1.400-.6.7-1.100 1.800-1 2.900 1.100.1 2.100-.5 2.800-1.300z"/></svg><span>${TR('Continuer avec Apple')}</span></button>
+    </div>
+    <div id="cp-msg" class="p-meta"></div>
+    <div class="p-meta">${TR('Deux clics, aucun mot de passe. Nous ne conservons ni votre adresse e-mail, ni votre nom : seulement de quoi reconnaître votre compte. Vous pouvez le supprimer à tout moment depuis cet écran.')}
+      <a href="legal.html">${TR('En savoir plus')}</a></div>`, retour);
+  const msg = t => { if ($('cp-msg')) $('cp-msg').textContent = t; };
+  const fini = () => { msg(TR('Connexion réussie. Synchronisation…'));
+    Compte.synchroniser(choixCarriere).catch(() => {}).then(() => compteScreen(retour)); };
+  const rate = () => msg(TR('La connexion n\'a pas abouti. Réessayez.'));
+  // Les deux en parallèle : un service lent ou bloqué ne retarde pas l'autre.
+  const pa = Compte.boutonApple($('cp-apple'), fini, rate).catch(() => false)
+    .then(a => { if (a && $('cp-apple')) $('cp-apple').classList.remove('hidden'); return a; });
+  const pg = Compte.boutonGoogle($('cp-google'), fini, rate).catch(() => false);
+  Promise.all([pg, pa]).then(r => { if (!r[0] && !r[1]) msg(TR('Connexion indisponible pour le moment.')); });
 }
 
 home();
