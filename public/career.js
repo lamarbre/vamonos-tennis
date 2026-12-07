@@ -316,7 +316,9 @@ function train(c, trainingId, intensityId){
   const gain = BAL.trainGain * tr.gain * it.mult * room
              * trajFactor(c.me.age, c.me.peak) * coachMult
              * (0.72 + c.fitness / 300) * (0.85 + c.moral / 500)
-             * (c.traits.includes('grinder') ? 1.12 : 1);
+             * (c.traits.includes('grinder') ? 1.12 : 1)
+             * (c._boost ? 2 : 1);          // séance doublée (coup de pouce), une semaine
+  c._boost = false;
 
   tr.attrs.forEach(k => {
     const before = c.me.attrs[k];

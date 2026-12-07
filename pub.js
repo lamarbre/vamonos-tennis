@@ -1,0 +1,122 @@
+/* ═══════════════════════ PUBLICITÉ ET ACHAT ═══════════════════════
+   Le jeu ne sait pas afficher une publicité : c'est l'application (iOS, Android)
+   qui le fait, avec AdMob. Ce module décide QUAND en demander une et attend la
+   réponse. Sur le site web, rien ne s'affiche : pas de pub, pas de bonus, pas
+   d'achat — le jeu reste exactement ce qu'il était.
+
+   Trois choses :
+   - l'interstitiel, obligatoire : à l'ouverture, au lancement d'une partie, à la
+     fin d'une saison. Jamais pendant un match, jamais deux à moins de deux
+     minutes d'écart, et aucun tant que le joueur n'a pas lancé sa première partie ;
+   - la vidéo récompensée, facultative : le joueur la demande en échange d'un
+     coup de pouce, six fois par jour au plus ;
+   - l'achat « sans pub » : plus d'interstitiel, et les coups de pouce sans vidéo.
+
+   Dialogue avec l'application : le jeu envoie { type, id, … } par
+   ReactNativeWebView.postMessage ; l'application répond en appelant
+   VamonosNatif.retour(id, { ok }). Pour essayer sans application :
+   ajouter ?pubtest=1 à l'adresse (fausses publicités de quelques secondes). */
+const Pub = (() => {
+
+const lire = k => { try { return localStorage.getItem(k); } catch (e){ return null; } };
+const ecrire = (k, v) => { try { localStorage.setItem(k, v); } catch (e){} };
+const dit = fr => (window.TR ? TR(fr) : fr);
+
+const natif = !!(window.ReactNativeWebView && window.ReactNativeWebView.postMessage);
+if (/[?&]pubtest=1/.test(location.search)) ecrire('vamonos_pub_test', '1');
+if (/[?&]pubtest=0/.test(location.search)) ecrire('vamonos_pub_test', '0');
+const test = !natif && lire('vamonos_pub_test') === '1';
+const actif = natif || test;
+
+const PLAFOND = 6, ECART = 120e3, PRIX = '5,99 €';
+let sansPub = lire('vamonos_sanspub') === '1';
+let prix = PRIX, dernier = 0, enCours = false;
+
+/* ───────────── Dialogue avec l'application ───────────── */
+const attente = new Map(); let suite = 0;
+function appel(type, donnees, delai){
+  return new Promise(ok => {
+    const id = 'p' + (++suite) + Date.now().toString(36);
+    // Une application qui ne répond pas ne doit jamais figer le jeu.
+    const garde = setTimeout(() => { attente.delete(id); ok({ ok:false, muet:true }); }, delai || 120e3);
+    attente.set(id, r => { clearTimeout(garde); ok(r || { ok:false }); });
+    try { window.ReactNativeWebView.postMessage(JSON.stringify(Object.assign({ type, id }, donnees || {}))); }
+    catch (e){ clearTimeout(garde); attente.delete(id); ok({ ok:false }); }
+  });
+}
+window.VamonosNatif = {
+  retour(id, r){ const f = attente.get(id); if (f){ attente.delete(id); f(r); } },
+  sansPub(v){ sansPub = !!v; ecrire('vamonos_sanspub', v ? '1' : '0'); },
+  prix(p){ if (p) prix = String(p); }
+};
+
+/* ───────────── Fausse publicité (mode test) ───────────── */
+function fausse(titre, secondes, recompense){
+  return new Promise(ok => {
+    const d = document.createElement('div'); d.className = 'pub-test'; d.setAttribute('data-brut', '');
+    let n = secondes;
+    const dessine = () => { d.innerHTML = `<div class="pub-test-b"><div class="pub-test-t">${titre}</div>
+        <div class="pub-test-n">${n > 0 ? n : '✓'}</div>
+        <div class="pub-test-s">Mode test — dans l'application, une vraie publicité s'affiche ici.</div>
+        <button type="button" class="btn ${n > 0 ? 'btn-ghost' : 'btn-primary'}" id="pub-x">${n > 0 && recompense ? 'Fermer (pas de bonus)' : n > 0 ? '…' : 'Fermer'}</button></div>`;
+      const x = d.querySelector('#pub-x');
+      x.disabled = n > 0 && !recompense;
+      x.onclick = () => { clearInterval(h); d.remove(); ok({ ok: n <= 0 }); }; };
+    const h = setInterval(() => { n--; dessine(); if (n <= 0) clearInterval(h); }, 1000);
+    dessine(); document.body.appendChild(d);
+  });
+}
+const note = (quoi, lieu) => { try { if (window.Stats) Stats.evt('pub', quoi + ':' + lieu); } catch (e){} };
+
+/* ───────────── Interstitiel (obligatoire) ─────────────
+   Rend toujours la main : une publicité absente ou en panne ne bloque rien. */
+function interstitiel(lieu){
+  if (!actif || sansPub || enCours) return Promise.resolve(false);
+  // Rien avant la première partie lancée : la première impression du jeu est sans pub.
+  if (lire('vamonos_pub_pret') !== '1'){
+    if (lieu === 'partie') ecrire('vamonos_pub_pret', '1');
+    return Promise.resolve(false);
+  }
+  if (Date.now() - dernier < ECART) return Promise.resolve(false);
+  enCours = true; dernier = Date.now();
+  const p = natif ? appel('pub', { format:'interstitiel', lieu }, 90e3) : fausse('PUBLICITÉ', 3, false);
+  return p.then(r => { enCours = false; dernier = Date.now(); note('interstitiel', lieu); return !!(r && r.ok); });
+}
+
+/* ───────────── Vidéo récompensée (facultative) ───────────── */
+const jour = () => new Date().toLocaleDateString('sv');
+function compteur(){
+  let o = null; try { o = JSON.parse(lire('vamonos_bonus') || 'null'); } catch (e){}
+  return o && o.jour === jour() ? o : { jour: jour(), n: 0 };
+}
+const restant = () => Math.max(0, PLAFOND - compteur().n);
+const peutRecompense = () => actif && !enCours && restant() > 0;
+/* Rend true si le joueur a gagné son bonus. */
+function recompense(lieu){
+  if (!peutRecompense()) return Promise.resolve(false);
+  const gagne = () => { const o = compteur(); o.n++; ecrire('vamonos_bonus', JSON.stringify(o)); note('bonus', lieu); return true; };
+  if (sansPub) return Promise.resolve(gagne());
+  enCours = true;
+  const p = natif ? appel('pub', { format:'recompense', lieu }, 180e3) : fausse('VIDÉO BONUS', 5, true);
+  // Une vidéo vue repousse d'autant le prochain interstitiel.
+  return p.then(r => { enCours = false; if (!(r && r.ok)) return false; dernier = Date.now(); return gagne(); });
+}
+
+/* ───────────── Achat « sans pub » ───────────── */
+function acheter(){
+  if (!actif || sansPub) return Promise.resolve(sansPub);
+  const p = natif ? appel('achat', { produit:'sans_pub' }, 600e3)
+                  : Promise.resolve({ ok: confirm('Mode test : simuler l\'achat « sans pub » ?') });
+  return p.then(r => { if (r && r.ok){ window.VamonosNatif.sansPub(true); note('achat', 'sans_pub'); } return sansPub; });
+}
+function restaurer(){
+  if (!natif) return Promise.resolve(sansPub);
+  return appel('restaurer', {}, 60e3).then(r => { if (r && r.ok) window.VamonosNatif.sansPub(true); return sansPub; });
+}
+if (natif) appel('pret', {}, 5e3);   // l'application répond en appelant sansPub() et prix()
+
+return { interstitiel, recompense, peutRecompense, acheter, restaurer,
+  get actif(){ return actif; }, get test(){ return test; }, get natif(){ return natif; },
+  get sansPub(){ return sansPub; }, get restant(){ return restant(); }, get prix(){ return prix; }, PLAFOND };
+})();
+window.Pub = Pub;

@@ -139,14 +139,23 @@ function home(){
       // Un plan de saison ne vaut que pour son année : reprendre une sauvegarde faite
       // sur l'écran de bilan doit ramener au choix du plan, pas relancer l'année écoulée
       // avec son quota de matchs clés déjà épuisé.
-      if (c.mode === 'express')
-        return (c.express && c.express.year === c.world.year) ? exRun() : exPlan();
-      setTab('week');
+      Pub.interstitiel('partie').then(() => {
+        if (c.mode === 'express')
+          return (c.express && c.express.year === c.world.year) ? exRun() : exPlan();
+        setTab('week');
+      });
     };
   } else bc.classList.add('hidden');
   document.querySelector('.home-meta').textContent =
     `${badges.length}/${BADGES.length} badges · ${pan.length} ${pan.length>1?TR('carrières au palmarès'):TR('carrière au palmarès')}`;
   compteAccueil();
+  const zp = $('home-pub');
+  if (zp){
+    zp.innerHTML = !Pub.actif ? '' : Pub.sansPub
+      ? `<p class="home-sanspub">✓ ${TR('Version sans publicité')}</p>`
+      : `<button class="btn btn-ghost btn-compte" id="btn-sanspub">${TR('Jouer sans publicité')} — ${Pub.prix}</button>`;
+    if ($('btn-sanspub')) $('btn-sanspub').onclick = () => sansPubScreen(home);
+  }
   // La série et le défi du jour, visibles dès l'accueil : la raison de revenir.
   const se = Serie.lire(), zs = $('home-serie');
   if (zs){
@@ -202,7 +211,7 @@ function home(){
 /* Un pseudo, et rien d'autre. Pas de compte, pas de mot de passe, pas d'adresse :
    juste de quoi apparaître au Panthéon et distinguer deux joueurs. */
 function pickPseudo(){
-  G.retirages = 0; G.lookGarde = null; G.nomGarde = null;
+  G.retirages = 0; G.retiragesBonus = 0; G.lookGarde = null; G.nomGarde = null;
   const actuel = (window.Stats && Stats.pseudo) || '';
   G.back = [];
   fullScreen(`<div class="week-hero">
@@ -277,7 +286,7 @@ function launch(){
     c.look = G.lookGarde || lookAlea(c.me.gender);
     if (G.nomGarde) c.me.name = G.nomGarde;
     G.tab = 'week'; G.back = [];
-    if (G.draft && G.draft.rapide){ demarrerPartie(); return exRapideIntro(); }
+    if (G.draft && G.draft.rapide){ demarrerPartie(); return Pub.interstitiel('partie').then(exRapideIntro); }
     ficheJoueur();
   });
 }
@@ -507,7 +516,7 @@ function mainTexte(lk){
 function ficheJoueur(){
   const c = G.c, me = c.me, lk = lookDe(c);
   if (window.Stats) Stats.voir('fiche-joueur');
-  const reste = Math.max(0, 3 - (G.retirages || 0));
+  const reste = Math.max(0, 3 + (G.retiragesBonus || 0) - (G.retirages || 0));
   const forts = ATTRS.slice().sort((a, b) => me.attrs[b.k] - me.attrs[a.k]).slice(0, 3);
   fullScreen(`<div class="fiche">
       <div class="week-when">${TR('VOTRE JOUEUR')}</div>
@@ -525,6 +534,7 @@ function ficheJoueur(){
     </div>
     <button class="btn btn-primary" id="fgo">🎾 ${TR('COMMENCER LA CARRIÈRE')}</button>
     <button class="btn btn-ghost" id="fre"${reste ? '' : ' disabled'}>🎲 ${TR('Retirer mon talent')} (${reste})</button>
+    ${!reste && !G.retiragesBonus && Pub.peutRecompense() ? `<button class="btn btn-ghost btn-bonus" id="frebonus">🎬 ${TR('3 retirages de plus')}${bonusSuffixe()}</button>` : ''}
     <p class="p-meta" style="margin-top:12px">${TR('Le talent fixe votre plafond pour toute la carrière. Gaucher : service +1, échange −0,5. Revers à une main : volée +1,5, retour −1. Droitier à deux mains : neutre.')}</p>`, home);
 
   const marque = () => {
@@ -545,9 +555,12 @@ function ficheJoueur(){
     me.name = nomSaisi();
     G.lookGarde = null; G.nomGarde = null;
     demarrerPartie();
-    if (c.mode === 'express') return exPlan();
-    setTab('week');
+    Pub.interstitiel('partie').then(() => { if (c.mode === 'express') return exPlan(); setTab('week'); });
   };
+  if ($('frebonus')) $('frebonus').onclick = () => Pub.recompense('retirages').then(ok => {
+    if (!ok) return;
+    G.retiragesBonus = 3; me.name = nomSaisi(); ficheJoueur();
+  });
   $('fre').onclick = () => {
     if (reste <= 0) return;
     G.retirages = (G.retirages || 0) + 1;
@@ -714,7 +727,58 @@ function setTab(tab){
     setTab(ORDRE[j]);
   }, { passive:true });
 })();
-const body = h => { $('tab-body').innerHTML = h; };
+const body = h => { $('tab-body').innerHTML = h; bonusInjecte($('tab-body'), G.tab); };
+
+/* ══════════════════ COUPS DE POUCE ══════════════════
+   Facultatifs, contre une vidéo (ou gratuits en version sans pub), six par jour.
+   Jamais dans le défi du jour : tout le monde y joue à armes égales. */
+function creeMatch(a, b, o){ const m = MatchEngine.create(a, b, o); m._re = [a, b, o]; return m; }
+function bonusSuffixe(){ return Pub.sansPub ? '' : ` <span class="bonus-vid">${TR('vidéo')}</span>`; }
+const BONUS = {
+  prime: { ou:['week', 'plan'], si:c => c.money < 0,
+    titre:() => TR('Prime de sponsor'), desc:c => TR('Un partenaire renfloue votre caisse :') + ' +' + M$(primeDe(c)),
+    fait:c => { const p = primeDe(c); c.money += p; return TR('Prime versée :') + ' +' + M$(p); } },
+  soins: { ou:['week', 'plan'], si:c => Career.isInjured(c) && Career.injuryWeeksLeft(c) > 1,
+    titre:() => TR('Soins intensifs'), desc:() => TR('Deux semaines d\'indisponibilité en moins.'),
+    fait:c => { c.me.injuredUntil = Math.max(c.world.absWeek + 1, c.me.injuredUntil - 2); return TR('Retour avancé de deux semaines.'); } },
+  boost: { ou:['train'], si:c => !c._boost && !Career.entryFor(c, c.world.week) && !Career.isInjured(c),
+    titre:() => TR('Séance doublée'), desc:() => TR('Votre prochaine semaine d\'entraînement compte double.'),
+    fait:c => { c._boost = true; return TR('Séance doublée : choisissez votre travail de la semaine.'); } }
+};
+/* La moitié de la dette, entre 5 et 50 k€ : de quoi repartir, pas de quoi s'enrichir. */
+function primeDe(c){ return Math.min(0.05, Math.max(0.005, -c.money * 0.5)); }
+function bonusInjecte(racine, ou){
+  const c = G.c; if (!racine || !c || c.defi || c.retired) return;
+  const msg = G.bonusMsg; G.bonusMsg = null;
+  const liste = Pub.peutRecompense() ? Object.keys(BONUS).filter(k => BONUS[k].ou.includes(ou) && BONUS[k].si(c)) : [];
+  if (!liste.length && !msg) return;
+  const d = document.createElement('div'); d.className = 'bonus';
+  d.innerHTML = (msg ? `<div class="bonus-ok">✓ ${esc(msg)}</div>` : '') + liste.map(k =>
+    `<button type="button" class="bonus-b" data-bonus="${k}"><span class="bonus-i">🎬</span>
+      <span class="r-main"><span class="bonus-t">${BONUS[k].titre()}${bonusSuffixe()}</span>
+      <span class="bonus-d">${BONUS[k].desc(c)}</span></span></button>`).join('') +
+    (liste.length ? `<div class="bonus-n">${TR('Coups de pouce restants aujourd\'hui :')} ${Pub.restant}/${Pub.PLAFOND}</div>` : '');
+  const avant = racine.querySelector('.btn-primary, .pick-row, .sec');
+  if (avant && avant.parentNode === racine) racine.insertBefore(d, avant); else racine.appendChild(d);
+  d.querySelectorAll('[data-bonus]').forEach(b => b.onclick = () => Pub.recompense(b.dataset.bonus).then(ok => {
+    if (!ok) return;
+    G.bonusMsg = BONUS[b.dataset.bonus].fait(c);
+    autosave(true);
+    if (ou === 'plan') exPlan(); else setTab(G.tab);
+  }));
+}
+
+function sansPubScreen(retour){
+  fullScreen(`<div class="week-hero"><div class="week-when">${TR('SANS PUBLICITÉ')}</div>
+      <div class="week-what">${TR('Jouez sans interruption')}</div>
+      <div class="week-why">${TR('Un seul achat, pour toujours : plus aucune publicité imposée, et tous les coups de pouce sans regarder de vidéo.')}</div></div>
+    <button class="btn btn-primary" id="sp-go">${TR('ACHETER')} — ${Pub.prix}</button>
+    <button class="btn btn-ghost" id="sp-re">${TR('RESTAURER UN ACHAT')}</button>
+    <div class="p-meta" id="sp-msg">${TR('Paiement unique, sans abonnement. Déjà acheté sur un autre appareil ? Touchez « Restaurer un achat ».')}</div>`, retour);
+  const suite = ok => { if (ok) return retour(); if ($('sp-msg')) $('sp-msg').textContent = TR('Achat non finalisé.'); };
+  $('sp-go').onclick = () => Pub.acheter().then(suite);
+  $('sp-re').onclick = () => Pub.restaurer().then(ok => { if (ok) return retour(); if ($('sp-msg')) $('sp-msg').textContent = TR('Aucun achat à restaurer.'); });
+}
 
 /* ══════════════════ ONGLET SEMAINE ══════════════════ */
 function tabWeek(){
@@ -794,6 +858,7 @@ function tabWeek(){
 
 function exPlan(){
   const c = G.c;
+  G.bonusPlan = true;
   if (window.Stats) Stats.voir('plan-saison');
   G.ui.exPlan = G.ui.exPlan || 'points';
   // On garde une compatibilité avec les parties commencées avant les axes de travail :
@@ -989,7 +1054,7 @@ function exKeyMatch(r){
   });
 
   $('play').onclick = () => {
-    const m = MatchEngine.create(c.me, opp, {
+    const m = creeMatch(c.me, opp, {
       surface: r.t.surf,
       // Sur le circuit féminin, tout se joue en deux sets gagnants — Chelems compris.
       bo5: c.me.gender === 'w' ? false : (st.davis ? true : !!tier.bo5),
@@ -1062,7 +1127,7 @@ function exSeasonEnd(r){
   // id distinct de celui du match : le bouton « CONTINUER » de l'écran de match reste
   // dans le DOM, et comme sc-match précède sc-full, getElementById('next') tombait sur
   // lui. Le bouton visible du bilan se retrouvait sans gestionnaire — clic sans effet.
-  $('exnext').onclick = () => (c.me.age > BAL.ageMax || c.flags.wants_retire) ? endCareer() : exPlan();
+  $('exnext').onclick = () => Pub.interstitiel('saison').then(() => (c.me.age > BAL.ageMax || c.flags.wants_retire) ? endCareer() : exPlan());
   $('detail').onclick = () => { G.exReturn = () => exSeasonEnd(r); setTab('prog'); };
   $('exshare').onclick = () => shareScreen(c, () => exSeasonEnd(r));
   if ($('stop')) $('stop').onclick = () => { if (confirm('Mettre un terme à votre carrière ?')) endCareer(); };
@@ -1881,7 +1946,7 @@ function startMatch(opp, isDavis){
   const c = G.c, st = c.tour, t = st.t;
   G.davisMatch = !!isDavis;
   const seed = Career.seedOf(st, opp);
-  const m = MatchEngine.create(c.me, opp, {
+  const m = creeMatch(c.me, opp, {
     surface: t.surf,
     bo5: c.me.gender === 'w' ? false : (isDavis ? true : (!!TIERS[t.tier].bo5 && st.phase === 'main')),
     tournament: t.name,
@@ -2053,7 +2118,18 @@ function renderMatch(){
     if (!m._vibre){ m._vibre = true; vibre(won ? [40, 60, 40, 60, 120] : 150); Son.jouer(won ? 'victoire' : 'defaite'); }
     ctrl.innerHTML = statsHtml(m) +
       `<button class="btn ${won?'btn-primary':'btn-ghost'}" id="next">
-        ${won ? TR('VICTOIRE — CONTINUER') : TR('DÉFAITE — CONTINUER')}</button>`;
+        ${won ? TR('VICTOIRE — CONTINUER') : TR('DÉFAITE — CONTINUER')}</button>` +
+      (!won && !c.defi && !m._rejoue && m._re && Pub.peutRecompense()
+        ? `<button class="btn btn-ghost btn-bonus" id="rejouer">🎬 ${TR('Rejouer ce match')}${bonusSuffixe()}</button>` : '');
+    if ($('rejouer')) $('rejouer').onclick = () => Pub.recompense('rejouer').then(ok => {
+      if (!ok) return;
+      const n = creeMatch(m._re[0], m._re[1], m._re[2]);
+      n._rejoue = true;                                   // une seule seconde chance par match
+      if (m.maxMoments) n.maxMoments = m.maxMoments;
+      G.match = n;
+      if (G.exMatch) MatchEngine.playAll(n);
+      renderMatch(); window.scrollTo(0, 0);
+    });
     $('next').onclick = () => {
       c.fitness = Math.max(0, c.fitness - Career.matchCost(m.minutes));
       const inj = Career.matchWear(c, m.minutes, m.surface);
@@ -2233,7 +2309,7 @@ function seasonScreen(s){
         </div>`; })()}
     <button class="btn btn-primary" id="ok">SAISON ${s.year+1}</button>
     ${Career.retirementPressure(c) ? `<button class="btn btn-ghost" id="stop">🎾 RACCROCHER LA RAQUETTE</button>` : ''}`);
-  $('ok').onclick = () => (c.me.age > BAL.ageMax || c.flags.wants_retire) ? endCareer() : setTab('week');
+  $('ok').onclick = () => Pub.interstitiel('saison').then(() => (c.me.age > BAL.ageMax || c.flags.wants_retire) ? endCareer() : setTab('week'));
   if ($('stop')) $('stop').onclick = () => {
     if (confirm('Mettre un terme à votre carrière maintenant ?')) endCareer();
   };
@@ -2506,6 +2582,7 @@ function fullScreen(html, back){
   window.scrollTo(0, 0);
   const sc = $('sc-full'); if (sc) sc.scrollTop = 0;
   if (back) $('fb').onclick = back;
+  if (G.bonusPlan){ G.bonusPlan = false; bonusInjecte($('full-body'), 'plan'); }
 }
 function badgesHtml(){
   const owned = Store.get('badges', []);
@@ -2644,3 +2721,4 @@ function compteScreen(retour){
 }
 
 home();
+Pub.interstitiel('ouverture');

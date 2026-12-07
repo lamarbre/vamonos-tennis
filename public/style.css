@@ -885,3 +885,23 @@ body{
   border-radius:999px; border:0; background:#fff; color:#000; font:600 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; cursor:pointer; }
 .cp-apple svg{ width:18px; height:18px; margin-top:-2px; }
 .cp-apple.hidden{ display:none; }
+
+/* ═════════ Coups de pouce et publicité ═════════ */
+.bonus{ margin:0 0 14px; display:flex; flex-direction:column; gap:8px; }
+.bonus-b{ display:flex; align-items:center; gap:12px; width:100%; text-align:left; cursor:pointer; color:var(--txt);
+  background:linear-gradient(90deg, rgba(239,192,80,.13), rgba(239,192,80,.03)); border:1px solid rgba(239,192,80,.35);
+  border-radius:14px; padding:11px 14px; font:inherit; }
+.bonus-i{ color:var(--gold); font-size:20px; flex:none; }
+.bonus-t{ display:block; font-weight:600; font-size:14.5px; }
+.bonus-d{ display:block; font-size:12.5px; color:var(--txt2); margin-top:2px; }
+.bonus-vid{ display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; font-size:10px; font-weight:600;
+  letter-spacing:.06em; text-transform:uppercase; background:rgba(239,192,80,.18); color:var(--gold); vertical-align:middle; }
+.bonus-n{ font-size:11.5px; color:var(--txt3); text-align:center; }
+.bonus-ok{ font-size:13px; color:var(--good); background:rgba(74,200,120,.09); border:1px solid rgba(74,200,120,.3); border-radius:12px; padding:9px 12px; }
+.btn-bonus{ border-color:rgba(239,192,80,.4); color:var(--gold); }
+.home-sanspub{ text-align:center; font-size:12.5px; color:var(--good); margin:0 0 12px; }
+.pub-test{ position:fixed; inset:0; z-index:9999; background:rgba(3,8,14,.96); display:flex; align-items:center; justify-content:center; padding:24px; }
+.pub-test-b{ text-align:center; max-width:320px; }
+.pub-test-t{ font-family:var(--disp); letter-spacing:.2em; color:var(--txt2); font-size:13px; }
+.pub-test-n{ font-family:var(--disp); font-size:84px; color:var(--gold); line-height:1.2; }
+.pub-test-s{ font-size:13px; color:var(--txt3); margin-bottom:18px; }
