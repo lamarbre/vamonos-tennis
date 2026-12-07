@@ -424,7 +424,7 @@ const json = (res, code, o) => { res.writeHead(code, { 'Content-Type':'applicati
                                  res.end(JSON.stringify(o)); };
 const MIME = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8',
   '.css':'text/css; charset=utf-8', '.json':'application/json; charset=utf-8', '.svg':'image/svg+xml',
-  '.png':'image/png', '.jpg':'image/jpeg', '.ico':'image/x-icon', '.xml':'application/xml',
+  '.png':'image/png', '.woff2':'font/woff2', '.jpg':'image/jpeg', '.ico':'image/x-icon', '.xml':'application/xml',
   '.txt':'text/plain; charset=utf-8' };
 
 function autorise(req){

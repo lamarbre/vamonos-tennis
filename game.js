@@ -1341,8 +1341,8 @@ function tabRank(){
     const isMe = p.isHuman, isRival = p.id === c.rival.id;
     return `<div class="draw-line${isMe?' me':''}">
       <span class="dl-r">#${p.rank}</span>
-      <span>${p.nation.flag} ${esc(p.name)}${isRival?' <span class="seed">rival</span>':''}
-        <span class="seed">${p.age} ans · ${p.style.short}</span></span>
+      <span style="min-width:0"><span class="rg-nom">${p.nation.flag} ${esc(p.name)}${isRival?' <span class="seed">rival</span>':''}</span>
+        <span class="rg-meta">${p.age} ans · ${p.style.short}</span></span>
       <span class="r-v">${p.points}</span></div>`;
   };
   const around = w.ranking.slice(Math.max(0, me-4), me+4);
