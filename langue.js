@@ -25,6 +25,10 @@ function t(fr){
 function choisir(l){
   if (!DISPO.includes(l)) return;
   try { localStorage.setItem('vamonos_langue', l); } catch (e){}
+  /* Sur le site, chaque langue a son adresse (/en/, /es/…) : on y va, pour que le lien
+     partagé ensuite soit dans la bonne langue. Dans l'application, on reste où l'on est. */
+  const accueil = /^\/((en|es|de|it|pt)\/)?(index\.html)?$/.test(location.pathname);
+  if (accueil && !window.ReactNativeWebView){ location.href = l === 'fr' ? '/' : '/' + l + '/'; return; }
   location.reload();
 }
 

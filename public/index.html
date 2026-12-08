@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
-<title>VAMONOS TENNIS — Simulateur de carrière de tennis</title>
-<meta name="description" content="Un simulateur de carrière de joueur de tennis. Un circuit vivant de 1150 joueurs, un classement sur 46 semaines glissantes, des matchs joués jeu par jeu, l'entraînement, le staff, les blessures et l'argent. Des juniors à la retraite.">
+<title>Vamonos Tennis — Jeu de tennis gratuit : simulateur de carrière</title>
+<meta name="description" content="Jeu de tennis gratuit en ligne : vivez une carrière de joueur pro, de 16 ans à la retraite. 1 150 joueurs, classement mondial, matchs joués jeu par jeu, Grands Chelems. Navigateur, Android et iPhone.">
 <meta name="theme-color" content="#0E2A1E">
-<link rel="icon" type="image/png" href="icone.png?v=64">
-<link rel="apple-touch-icon" href="icone-512.png?v=64">
+<link rel="icon" type="image/png" href="icone.png?v=65">
+<link rel="apple-touch-icon" href="icone-512.png?v=65">
 <link rel="canonical" href="https://www.vamonostennis.com/">
 
 <!-- Aperçu au partage. Sans ces balises, un lien envoyé sur WhatsApp, X ou Discord
@@ -35,18 +35,21 @@
 (function(){
   var l=''; try{ l=localStorage.getItem('vamonos_langue')||''; }catch(e){}
   var D=['fr','en','es','de','it','pt'];
+  var P=window.__PAGE_LANGUE;
+  /* Une page de langue (/en/, /es/…) impose sa langue, sauf choix déjà fait par le joueur. */
+  if(D.indexOf(l)<0 && P && D.indexOf(P)>=0) l=P;
   if(D.indexOf(l)<0){
     var n=String((navigator.languages&&navigator.languages[0])||navigator.language||'fr').slice(0,2).toLowerCase();
     l = D.indexOf(n)>=0 ? n : 'en';
   }
   window.__LANGUE=l;
   if(l!=='fr'){
-    document.write('<scr'+'ipt src="traductions.'+l+'.js?v=64"></scr'+'ipt>');
-    document.write('<scr'+'ipt src="traductions2.'+l+'.js?v=64"></scr'+'ipt>');
+    document.write('<scr'+'ipt src="traductions.'+l+'.js?v=65"></scr'+'ipt>');
+    document.write('<scr'+'ipt src="traductions2.'+l+'.js?v=65"></scr'+'ipt>');
   }
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=64">
+<link rel="stylesheet" href="style.css?v=65">
 </head>
 <body>
 <div id="app">
@@ -63,7 +66,7 @@
       <button id="btn-son" type="button" aria-label="Son">🔊</button>
     </div>
     <div class="home-hero">
-      <div class="home-mark"><img src="logo.png?v=64" alt="Vamonos Tennis"></div>
+      <h1 class="home-mark"><img src="logo.png?v=65" alt="Vamonos Tennis — jeu de tennis gratuit et simulateur de carrière"></h1>
       <p class="home-tag" data-tr="home.tag">Un circuit vivant de 1 150 joueurs. Un classement sur 46 semaines glissantes.
         Des matchs joués jeu par jeu.<br><b>De vos 16 ans à la retraite, une semaine après l'autre.</b></p>
     </div>
@@ -94,6 +97,15 @@
         cas, <b>chaque saison</b>, il faut défendre les points de l'an dernier, payer le staff et
         surveiller sept zones du corps qui s'usent.
       </div>
+    </div>
+    <div class="panel home-seo">
+      <h2 class="panel-h" data-tr="home.seo.t">UN JEU DE TENNIS GRATUIT, DE 16 ANS À LA RETRAITE</h2>
+      <div class="panel-b" data-tr="home.seo"><b>Vamonos Tennis</b> est un <b>jeu de tennis gratuit</b> où vous vivez
+        toute une carrière de joueur professionnel. Ce <b>simulateur de tennis</b> mêle matchs et gestion, comme un
+        <b>tennis manager</b> : vous choisissez vos tournois, votre entraînement et votre équipe, puis vous jouez vos
+        matchs face à 1 150 adversaires, sur terre battue, dur et gazon. Visez le top 100, les Grands Chelems et la
+        place de numéro 1 mondial. Le jeu se lance directement dans le navigateur, sans téléchargement ni inscription,
+        et existe aussi en application <b>Android</b> et <b>iPhone</b>.</div>
     </div>
     <p class="home-meta"></p>
     <p class="home-legal"><a href="legal.html" data-tr="Mentions légales et confidentialité">Mentions légales et confidentialité</a></p>
@@ -152,26 +164,26 @@
 
 </div>
 
-<script src="alea.js?v=64"></script>
-<script src="data.js?v=64"></script>
-<script src="events.js?v=64"></script>
-<script src="events2.js?v=64"></script>
-<script src="tour.js?v=64"></script>
-<script src="match.js?v=64"></script>
-<script src="world.js?v=64"></script>
-<script src="career.js?v=64"></script>
-<script src="save.js?v=64"></script>
-<script src="langue.js?v=64"></script>
-<script src="share.js?v=64"></script>
-<script src="suivi.js?v=64"></script>
-<script src="mesure.js?v=64"></script>
-<script src="compte.js?v=64"></script>
-<script src="pub.js?v=64"></script>
-<script src="graphisme.js?v=64"></script>
-<script src="direct.js?v=64"></script>
-<script src="moderation.js?v=64"></script>
-<script src="ligues.js?v=64"></script>
-<script src="game.js?v=64"></script>
-<script src="icones.js?v=64"></script>
+<script src="alea.js?v=65"></script>
+<script src="data.js?v=65"></script>
+<script src="events.js?v=65"></script>
+<script src="events2.js?v=65"></script>
+<script src="tour.js?v=65"></script>
+<script src="match.js?v=65"></script>
+<script src="world.js?v=65"></script>
+<script src="career.js?v=65"></script>
+<script src="save.js?v=65"></script>
+<script src="langue.js?v=65"></script>
+<script src="share.js?v=65"></script>
+<script src="suivi.js?v=65"></script>
+<script src="mesure.js?v=65"></script>
+<script src="compte.js?v=65"></script>
+<script src="pub.js?v=65"></script>
+<script src="graphisme.js?v=65"></script>
+<script src="direct.js?v=65"></script>
+<script src="moderation.js?v=65"></script>
+<script src="ligues.js?v=65"></script>
+<script src="game.js?v=65"></script>
+<script src="icones.js?v=65"></script>
 </body>
 </html>

@@ -8,6 +8,7 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { DatabaseSync } = require('node:sqlite');
+const SEO = require('./seo');
 
 const DIR   = __dirname;
 const PORT  = Number(process.argv[2] || process.env.PORT) || 8124;
@@ -934,6 +935,9 @@ http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type':'text/html; charset=utf-8', 'Cache-Control':'no-store' });
     return res.end(admin());
   }
+
+  // Accueil par langue, robots.txt et sitemap.xml (voir seo.js).
+  if (req.method === 'GET' && SEO.servir(req, res, url, DIR)) return;
 
   let rel = url === '/' || url === '' ? '/index.html' : url;
   const f = path.join(DIR, path.normalize(rel).replace(/^([.][.][/\\])+/, ''));

@@ -1036,3 +1036,8 @@ body.avec-banniere{ padding-top:50px; }
 .store-lien .store-ico{ font-size:18px; color:var(--marque-clair); }
 .store-lien span:last-child{ display:flex; flex-direction:column; align-items:flex-start; line-height:1.15; }
 .store-lien small{ font-size:10.5px; font-weight:500; letter-spacing:.06em; opacity:.75; text-transform:uppercase; }
+
+/* ─────────── Référencement : titre et présentation de l'accueil ─────────── */
+h1.home-mark{ font-size:inherit; font-weight:inherit; line-height:normal; padding:0; }
+.home-seo h2.panel-h{ margin:0; font-size:inherit; font-weight:inherit; }
+.home-seo .panel-b{ font-size:13px; line-height:1.55; color:var(--txt2); }

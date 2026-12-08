@@ -956,5 +956,9 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "Nation, style de jeu, formation, niveau de difficulté.":"Nación, estilo de juego, formación, nivel de dificultad.",
 
 /* ── lien Google Play ── */
-"Disponible sur":"Disponible en"
+"Disponible sur":"Disponible en",
+
+/* ── référencement : présentation de l'accueil ── */
+"home.seo.t":"UN JUEGO DE TENIS GRATIS, DE LOS 16 AÑOS A LA RETIRADA",
+"home.seo":"<b>Vamonos Tennis</b> es un <b>juego de tenis gratis</b> en el que vives toda una carrera de tenista profesional. Este <b>simulador de tenis</b> combina partidos y gestión, como un <b>tennis manager</b>: eliges tus torneos, tu entrenamiento y tu equipo, y luego juegas tus partidos contra 1150 rivales en tierra batida, pista dura y hierba. Apunta al top 100, a los Grand Slams y al número 1 mundial. El juego funciona directamente en el navegador, sin descargas ni registro, y también está disponible como app para <b>Android</b> y <b>iPhone</b>."
 });
