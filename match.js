@@ -142,15 +142,17 @@ function playPoint(m, big){
   }
 
   /* Longueur d'échange, fatigue, gagnants et fautes directes */
+  let len = 0, fin = kind;
   if (kind === 'rally'){
     const aggro = 0.5 + ((ts.aggro||0) + (tr.aggro||0)) * 0.5;
-    let len = Math.max(1, Math.round(
+    len = Math.max(1, Math.round(
       (2.2 + R() * 6.5) * SURF_RALLY[m.surface] * (1.35 - aggro * 0.7)));
     ss.rallyLen += len; ss.rallies++;
     const wStats = m.stats[winner], lStats = m.stats[1 - winner];
     const roll = R();
-    if (roll < 0.30 + (tacOf(m.tac[winner]).aggro || 0)) wStats.winners++;
-    else if (roll < 0.66) lStats.ue++;
+    if (roll < 0.30 + (tacOf(m.tac[winner]).aggro || 0)){ wStats.winners++; fin = 'winner'; }
+    else if (roll < 0.66){ lStats.ue++; fin = 'ue'; }
+    else fin = 'forced';
 
     // Coût énergétique : long échange, surface lente, endurance faible.
     for (let i = 0; i < 2; i++){
@@ -166,7 +168,25 @@ function playPoint(m, big){
 
   m.stats[winner].pts++;
   m.minutes += 0.58 + (kind === 'rally' ? 0.10 : 0);
-  return { winner, kind };
+  return { winner, kind, len, fin };
+}
+
+/* Le déroulé d'un point, pour l'affichage en direct (direct.js). Seuls les matchs
+   du joueur tiennent ce journal (m.trace) : les milliers de matchs simulés du
+   circuit n'en ont pas. Aucun tirage au sort ici : le défi du jour reste identique
+   pour tout le monde. */
+function noterPoint(m, res, big){
+  if (!m.trace) return null;
+  const e = { srv: m.server, w: res.winner, kind: res.kind, fin: res.fin || res.kind, len: res.len || 0,
+              cote: m.tb ? (m.tb.pts[0] + m.tb.pts[1]) % 2 : (m.pt[0] + m.pt[1]) % 2, big: !!big };
+  m.trace.push(e);
+  if (m.trace.length > 400) m.trace.splice(0, m.trace.length - 400);
+  return e;
+}
+function apresPoint(m, e){
+  if (!e) return;
+  // Jeu terminé (m.g_ remis à zéro) : on n'affiche plus les points de l'ancien jeu.
+  e.score = { sets: m.sets.map(s => s.g.slice()), g: m.g.slice(), pts: (m.over || !m.g_) ? '' : pointLabel(m), over: m.over };
 }
 
 /* ───────────── Un jeu ───────────── */
@@ -286,14 +306,15 @@ function resolveMoment(m, optId){
   const winner = iWin ? 0 : 1;
   const srv = m.server, ss = m.stats[srv];
 
-  let kind = 'rally', txt;
+  let kind = 'rally', txt, fin, len = 0;
   if (opt.kind === 'ace' && iWin && srv === 0 && R() < 0.55){ ss.aces++; kind = 'ace'; }
   else if (opt.kind === 'ace' && !iWin && srv === 0 && R() < 0.35){ ss.df++; kind = 'df'; }
+  fin = kind;
   if (srv === 0) (kind === 'df' ? ss.srv2++ : ss.srv1++); else ss.srv1++;
   if (kind === 'rally'){
     const wS = m.stats[winner], lS = m.stats[1-winner];
-    if (R() < 0.42) wS.winners++; else if (R() < 0.6) lS.ue++;
-    const len = Math.max(1, Math.round((3 + R()*7) * SURF_RALLY[m.surface]));
+    if (R() < 0.42){ wS.winners++; fin = 'winner'; } else if (R() < 0.6){ lS.ue++; fin = 'ue'; } else fin = 'forced';
+    len = Math.max(1, Math.round((3 + R()*7) * SURF_RALLY[m.surface]));
     m.fatigue[0] = clamp(m.fatigue[0] + len * 0.06, 0, 100);
     m.fatigue[1] = clamp(m.fatigue[1] + len * 0.06, 0, 100);
   }
@@ -316,7 +337,10 @@ function resolveMoment(m, optId){
                 score: pointLabel(m) });
 
   // On inscrit le point comme n'importe quel autre.
-  return scorePoint(m, { winner, kind });
+  const e = noterPoint(m, { winner, kind, fin, len }, true);
+  const ligne = scorePoint(m, { winner, kind });
+  apresPoint(m, e);
+  return ligne;
 }
 
 /* Comptabilise un point et cloture le jeu s'il est fini. */
@@ -399,7 +423,9 @@ function playGame(m){
     if (res.kind === 'df' && (bp || sp))
       g.notable.push('Double faute au pire moment.');
 
+    const e = noterPoint(m, res, bp || sp);
     const line = scorePoint(m, res);
+    apresPoint(m, e);
     if (line) return line;
     if (m.over) return null;
   }

@@ -906,5 +906,12 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "pas encore joué aujourd'hui":"non ha ancora giocato oggi",
 "aucune carrière terminée ce mois-ci":"nessuna carriera conclusa questo mese",
 "aucune carrière terminée":"nessuna carriera conclusa",
-"RELEVER LE DÉFI DU JOUR":"ACCETTA LA SFIDA DEL GIORNO"
+"RELEVER LE DÉFI DU JOUR":"ACCETTA LA SFIDA DEL GIORNO",
+
+/* ── 1.2 : match en direct ── */
+"ACE":"ACE",
+"COUP GAGNANT":"VINCENTE",
+"FAUTE DIRECTE":"ERRORE GRATUITO",
+"FAUTE PROVOQUÉE":"ERRORE FORZATO",
+"POINT":"PUNTO"
 });

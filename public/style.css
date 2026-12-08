@@ -984,3 +984,24 @@ body.avec-banniere{ padding-top:50px; }
 .lg-rejoindre{ display:flex; gap:8px; margin:6px 0 10px; }
 .lg-rejoindre .champ{ flex:1; text-transform:uppercase; letter-spacing:2px; margin:0; }
 .lg-rejoindre .btn{ width:auto; margin:0; padding:0 16px; }
+
+/* ═════════ 1.2 — Match en direct (PixiJS) ═════════ */
+.direct{ position:relative; border-radius:var(--radius); overflow:hidden; margin:0 0 10px;
+  border:1px solid var(--line); background:#0D1922; line-height:0; }
+.direct canvas{ display:block; width:100%; height:auto; }
+.dr-score{ position:absolute; left:8px; top:8px; line-height:1.25; font-size:12px; background:rgba(8,14,20,.82);
+  border-radius:8px; padding:5px 8px; color:#fff; font-variant-numeric:tabular-nums; }
+.dr-l{ display:flex; gap:6px; align-items:center; }
+.dr-l b{ min-width:12px; text-align:center; font-weight:700; color:var(--txt2); }
+.dr-l b.dr-g{ color:#fff; }
+.dr-n{ min-width:64px; max-width:96px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600; }
+.dr-p{ margin-top:2px; color:var(--gold); font-family:var(--disp); letter-spacing:1px; text-align:right; }
+.dr-pop{ position:absolute; left:50%; top:42%; transform:translate(-50%,-50%) scale(.6); opacity:0; pointer-events:none;
+  font-family:var(--disp); font-size:22px; letter-spacing:2px; line-height:1.1; padding:6px 14px; border-radius:10px;
+  background:rgba(8,14,20,.78); white-space:nowrap; }
+.dr-pop.ok{ color:#7CF0A6; } .dr-pop.ko{ color:#FF8A7E; }
+.dr-pop.vu{ animation:dr-pop 1.1s ease forwards; }
+@keyframes dr-pop{ 0%{opacity:0;transform:translate(-50%,-50%) scale(.6)} 15%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}
+  25%{transform:translate(-50%,-50%) scale(1)} 80%{opacity:1} 100%{opacity:0;transform:translate(-50%,-50%) scale(1)} }
+.dr-passer{ position:absolute; right:8px; bottom:8px; line-height:1; font-size:12px; padding:6px 10px; border-radius:999px;
+  border:0; background:rgba(8,14,20,.75); color:#fff; cursor:pointer; }

@@ -757,7 +757,15 @@ const body = h => { $('tab-body').innerHTML = h; bonusInjecte($('tab-body'), G.t
 /* ══════════════════ COUPS DE POUCE ══════════════════
    Facultatifs, contre une vidéo (ou gratuits en version sans pub), six par jour.
    Jamais dans le défi du jour : tout le monde y joue à armes égales. */
-function creeMatch(a, b, o){ const m = MatchEngine.create(a, b, o); m._re = [a, b, o]; return m; }
+function creeMatch(a, b, o){ const m = MatchEngine.create(a, b, o); m._re = [a, b, o]; m.trace = []; return m; }
+/* Les points viennent d'être joués par le moteur : on les montre sur le court en
+   direct, puis on met l'écran à jour. Un appui sur « Passer » saute à la fin. */
+function animerPuis(m, points, vitesse){
+  const ctrl = $('match-ctrl');
+  ctrl.innerHTML = `<button class="btn btn-ghost" id="dpasser">⏩ ${TR('Passer')}</button>`;
+  $('dpasser').onclick = () => Direct.passer();
+  Direct.jouer(points, m, { vitesse }, () => { if (G.match === m) renderMatch(); });
+}
 function bonusSuffixe(){ return Pub.sansPub ? '' : ` <span class="bonus-vid">${TR('vidéo')}</span>`; }
 const BONUS = {
   prime: { ou:['week', 'plan'], si:c => c.money < 0,
@@ -2134,6 +2142,14 @@ function renderMatch(){
       <div class="mh-p"><i class="mh-vis">${visageSvg(lookPour(b), 40)}</i><b>${esc(b.name)}</b><span>#${b.rank} · ${b.nation.flag}</span></div>
     </div></div>`;
 
+  // Le court en direct (PixiJS), si le joueur l'a laissé activé.
+  const zd = $('match-direct');
+  if (zd && window.Direct){
+    const veut = Direct.actif && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    zd.classList.toggle('hidden', !veut);
+    if (veut) Direct.monter(zd, m).then(ok => { if (!ok) zd.classList.add('hidden'); else Direct.rafraichir(m); });
+  }
+
   const row = i => {
     const sets = m.sets.map(s => `<b>${s.g[i]}</b>`).join('');
     const pad = Array(Math.max(0, 5 - m.sets.length)).fill('<b></b>').join('');
@@ -2170,8 +2186,9 @@ function renderMatch(){
           /Sûr/i.test(o.hint)?' safe':' gold'}">${TR(o.hint)}</span>`:''}${esc(TR(o.label))}
           <span class="chance">${o.pct} %</span></div>`);
       b.onclick = () => {
-        const srv = m.server;
+        const srv = m.server, i0 = m.trace ? m.trace.length : 0;
         MatchEngine.resolveMoment(m, o.id);
+        if (window.Direct && Direct.pret() && m.trace) return animerPuis(m, m.trace.slice(i0), 1);
         pointAnime(m, srv, renderMatch);
       };
       $('mopts').appendChild(b);
@@ -2240,12 +2257,16 @@ function renderMatch(){
       <button class="btn btn-ghost" id="gs">${TR('JOUER LE SET')}</button></div>
       <button class="btn btn-ghost" id="ga">${TR('SIMULER LE RESTE DU MATCH')}</button>
       <div class="chips"><span class="chip">${TR('Fatigue vous')} ${Math.round(m.fatigue[0])} · ${TR('lui')} ${Math.round(m.fatigue[1])}</span>
-      <span class="chip" id="tacnow">${TR('Plan :')} ${TACTICS.find(t=>t.id===m.tac[0]).name}</span></div>`;
+      <span class="chip" id="tacnow">${TR('Plan :')} ${TACTICS.find(t=>t.id===m.tac[0]).name}</span>
+      ${window.Direct ? `<span class="chip" id="direct-tg" style="cursor:pointer">🎥 ${TR('Direct')} ${Direct.actif ? '✓' : '✗'}</span>` : ''}</div>`;
     $('g1').onclick = () => {
       if (G.exMatch) return simuleVite(m, false);   // on file au prochain point décisif
+      const i0 = m.trace ? m.trace.length : 0;
       MatchEngine.playGame(m);
+      if (window.Direct && Direct.pret() && m.trace) return animerPuis(m, m.trace.slice(i0), 2.2);
       renderMatch();
     };
+    if ($('direct-tg')) $('direct-tg').onclick = () => { Direct.basculer(); renderMatch(); };
     $('gs').onclick = () => simuleVite(m, true);
     $('ga').onclick = () => simuleVite(m, false);
     $('tacnow').style.cursor = 'pointer';
@@ -2670,6 +2691,7 @@ function fullScreen(html, back){
   // capté par le résidu et l'écran affiché se retrouvait avec des boutons morts.
   // Les deux entrées vers sc-match passent par renderMatch(), qui reconstruit tout.
   const mc = $('match-ctrl'); if (mc) mc.innerHTML = '';
+  if (window.Direct) Direct.demonter();             // le court en direct ne tourne pas hors du match
   $('full-body').innerHTML = (back ? `<button class="btn-back" id="fb">${TR('← Retour')}</button>` : '') + html;
   show('sc-full');
   // Sans ça, on arrive au milieu d'un écran long en gardant le défilement du précédent,

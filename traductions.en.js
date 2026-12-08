@@ -906,5 +906,12 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "pas encore joué aujourd'hui":"hasn't played today yet",
 "aucune carrière terminée ce mois-ci":"no career finished this month",
 "aucune carrière terminée":"no career finished yet",
-"RELEVER LE DÉFI DU JOUR":"TAKE TODAY'S CHALLENGE"
+"RELEVER LE DÉFI DU JOUR":"TAKE TODAY'S CHALLENGE",
+
+/* ── 1.2 : match en direct ── */
+"ACE":"ACE",
+"COUP GAGNANT":"WINNER",
+"FAUTE DIRECTE":"UNFORCED ERROR",
+"FAUTE PROVOQUÉE":"FORCED ERROR",
+"POINT":"POINT"
 });
