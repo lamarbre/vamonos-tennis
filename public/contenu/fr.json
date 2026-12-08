@@ -1,0 +1,304 @@
+{
+  "lang": "fr",
+  "ui": {
+    "play_now": "Jouer gratuitement maintenant",
+    "guides_title": "Guides et conseils",
+    "home_label": "Accueil",
+    "read_also": "À lire aussi",
+    "faq_title": "Questions fréquentes",
+    "breadcrumb_home": "Vamonos Tennis",
+    "free_badge": "Gratuit · Navigateur · Android · iPhone"
+  },
+  "pages": {
+    "manager": {
+      "slug": "tennis-manager",
+      "title": "Tennis manager : menez votre carrière pro | Vamonos Tennis",
+      "description": "Tennis manager gratuit : gérez la carrière d'un joueur pro de 16 ans à la retraite. Calendrier, staff, argent, blessures et matchs décisifs. Jouez !",
+      "h1": "Tennis manager : gérez votre carrière de joueur pro",
+      "nav": "Tennis manager",
+      "intro": "<p>Vous cherchez un <b>tennis manager</b> où vous ne dirigez pas un club, mais votre propre destin ? Dans Vamonos Tennis, vous êtes le joueur. De vos 16 ans jusqu'à la retraite, vous bâtissez une carrière professionnelle complète : calendrier, entraînement, staff, finances, blessures et matchs décisifs. Un jeu de gestion de tennis gratuit, jouable dans votre navigateur, sur Android et bientôt sur iPhone.</p>",
+      "sections": [
+        {
+          "h2": "Un tennis manager centré sur un seul joueur : vous",
+          "html": "<p>La plupart des jeux de gestion sportive vous confient une équipe entière. Ici, tout tourne autour d'une seule personne. Vous créez votre joueur ou votre joueuse, choisissez le circuit masculin ou féminin, puis vous prenez toutes les décisions d'une vie de pro. Chaque choix a un prix : une semaine d'entraînement intense fait progresser, mais pèse sur le corps ; un tournoi de plus rapporte des points, mais entame votre fraîcheur.</p><p>Votre profil repose sur 8 attributs (service, retour, coup droit, revers, volée, vitesse, endurance, mental), un style de jeu, une formation d'origine et une hygiène de vie. Votre talent, noté en étoiles, fixe le plafond de votre progression.</p>"
+        },
+        {
+          "h2": "Staff, argent et calendrier : le cœur du jeu de gestion",
+          "html": "<p>Comme dans tout bon jeu de gestion de tennis, l'argent est le nerf de la guerre. Entraîneur, préparateur physique, kiné, préparateur mental, agent : votre staff vous fait gagner du terrain, mais il coûte cher. Primes de tournoi et sponsors doivent suivre, et donner des cours permet aussi de renflouer les caisses.</p><ul><li><b>Calendrier</b> : ITF, Challenger, tournois 250 et 500, Masters 1000, 4 Grands Chelems, Masters de fin d'année, Coupe Davis et Jeux Olympiques.</li><li><b>Entraînement</b> : quatre axes (Mon jeu, Mon physique, Ma tête, Ma faiblesse) et trois intensités.</li><li><b>Corps</b> : 7 zones qui s'usent, une jauge de fraîcheur et des blessures qui peuvent vous écarter plusieurs semaines.</li></ul>"
+        },
+        {
+          "h2": "Un circuit vivant et un classement exigeant",
+          "html": "<p>Vous n'êtes pas seul : 1 150 joueurs générés progressent, se blessent, vieillissent et prennent leur retraite autour de vous. Un rival grandit en même temps que vous, et les événements de carrière (sponsors, médias, vie personnelle, rivalités) vous imposent des choix. Le classement mondial se calcule sur 46 semaines glissantes : chaque point gagné l'an dernier doit être défendu. Monter est difficile, rester au sommet l'est encore plus.</p>"
+        },
+        {
+          "h2": "Des matchs où vos décisions comptent",
+          "html": "<p>Ce tennis manager ne se limite pas aux menus. Avant chaque rencontre, vous consultez la fiche de l'adversaire et choisissez un plan de jeu : Jeu équilibré, Prendre la balle tôt, Reculer et user, Miser sur le service, Agresser le retour ou Chercher le filet. Le match avance jeu par jeu sur un court animé, et vous pouvez changer de plan en route. Sur les balles de break, de set ou de match, à vous de trancher : coup sûr ou coup risqué, avec le pourcentage de réussite affiché.</p>"
+        },
+        {
+          "h2": "Express ou carrière complète : à votre rythme",
+          "html": "<p>Peu de temps ? Le mode <b>Express</b> vous fait choisir un plan par saison, le circuit fait le reste et vous ne jouez que les matchs décisifs : une carrière entière en 10 à 15 minutes. Envie de tout contrôler ? La <b>carrière complète</b> vous fait vivre les 46 semaines une par une, chaque match joué jeu par jeu. Vous pouvez passer de l'un à l'autre en cours de carrière.</p>"
+        }
+      ],
+      "faq": [
+        { "q": "Ce tennis manager est-il vraiment gratuit ?", "a": "Oui. Sur le site, le jeu est gratuit, sans publicité et sans téléchargement. Sur Android et iPhone, il est gratuit avec publicités, et un achat unique « Sans publicité » à 5,99 € retire les pubs imposées." },
+        { "q": "Est-ce un jeu où l'on gère un club ?", "a": "Non. Vous incarnez un seul joueur ou une seule joueuse et gérez sa carrière de 16 ans à la retraite : entraînement, staff, calendrier, argent et matchs." },
+        { "q": "Combien de temps dure une carrière ?", "a": "Une vingtaine de saisons. En Express, comptez 10 à 15 minutes ; en carrière complète, plusieurs heures." },
+        { "q": "Faut-il créer un compte ?", "a": "Non. Le compte (connexion Apple ou Google) est facultatif : il sert uniquement à sauvegarder votre progression en ligne et à la retrouver sur plusieurs appareils." },
+        { "q": "Les joueurs du circuit sont-ils réels ?", "a": "Non, les 1 150 joueurs du circuit portent des noms fictifs. Le classement mondial des joueurs de Vamonos Tennis, lui, réunit de vraies personnes." }
+      ]
+    },
+    "simulateur": {
+      "slug": "simulateur-de-tennis",
+      "title": "Simulateur de tennis : votre carrière pro | Vamonos Tennis",
+      "description": "Simulateur de tennis gratuit : créez votre joueur, affrontez un circuit vivant de 1 150 joueurs et visez les Grands Chelems, de 16 ans à la retraite.",
+      "h1": "Simulateur de tennis : vivez une carrière de joueur pro",
+      "nav": "Simulateur de tennis",
+      "intro": "<p>Vamonos Tennis est un <b>simulateur de tennis</b> centré sur la carrière : vous incarnez un joueur ou une joueuse de 16 ans et vous le menez jusqu'à la retraite, sur une vingtaine de saisons. Classement, surfaces, fatigue, blessures, rivalités : tout est simulé pour que chaque carrière raconte une histoire différente. Gratuit, il se lance dans le navigateur, sur Android et bientôt sur iPhone.</p>",
+      "sections": [
+        {
+          "h2": "Un jeu de carrière de tennis, de 16 ans à la retraite",
+          "html": "<p>Tout commence par la création de votre joueur. Vous choisissez le circuit masculin, avec des Grands Chelems en trois sets gagnants, ou le circuit féminin, en deux sets gagnants. Puis vous dessinez votre profil :</p><ul><li>un style parmi quatre : Attaquant de fond de court, Contreur infatigable, Serveur-volleyeur ou Joueur complet ;</li><li>une formation d'origine, de l'Académie américaine au Court public fissuré ;</li><li>une hygiène de vie : Vie de moine, Équilibré ou Vivre le circuit ;</li><li>des détails qui comptent, comme jouer gaucher ou le revers à une main.</li></ul><p>Votre talent, en étoiles, fixe votre plafond. Trois niveaux de difficulté, Normal, Difficile et Légende, ajustent le défi.</p>"
+        },
+        {
+          "h2": "Une simulation de tennis crédible et vivante",
+          "html": "<p>Un bon jeu de simulation de tennis a besoin d'un monde crédible. Ici, 1 150 joueurs générés évoluent en parallèle : ils progressent, se blessent, vieillissent et finissent par raccrocher. Le classement mondial porte sur 46 semaines glissantes, ce qui oblige à défendre chaque année les points acquis la saison précédente.</p><p>Le calendrier suit la hiérarchie du tennis pro : tournois ITF et Challenger, catégories 250 et 500, Masters 1000, quatre Grands Chelems, Masters de fin d'année, Coupe Davis par nations et Jeux Olympiques. Trois surfaces, terre battue, dur et gazon, favorisent ou pénalisent votre style : le Serveur-volleyeur brille sur gazon, le Contreur infatigable sur terre.</p>"
+        },
+        {
+          "h2": "Des matchs simulés jeu par jeu",
+          "html": "<p>Sur le court, le simulateur de tennis déroule chaque rencontre jeu par jeu, sur un court animé. Avant le premier point, vous étudiez la fiche de votre adversaire et fixez un plan de jeu, modifiable en plein match. Aux moments clés (balles de break, de set ou de match), vous choisissez entre un coup sûr et un coup risqué, avec son pourcentage de réussite. Une seule décision peut faire basculer un tournoi.</p>"
+        },
+        {
+          "h2": "Le corps, le staff et les imprévus",
+          "html": "<p>La simulation ne s'arrête pas aux matchs. Votre corps compte 7 zones qui s'usent (épaule, coude, poignet, dos, hanche, genou, cheville), et votre fraîcheur baisse au fil des semaines. Trop tirer sur la corde, c'est risquer une blessure et plusieurs semaines d'arrêt. Votre staff (entraîneur, préparateur physique, kiné, préparateur mental, agent) vous aide, à condition de pouvoir le payer. Les événements de carrière ajoutent leur part d'imprévu : sponsors, médias, vie personnelle, et un rival qui progresse en même temps que vous.</p>"
+        },
+        {
+          "h2": "Deux façons de vivre votre carrière de tennis",
+          "html": "<p>En <b>Express</b>, vous choisissez un plan par saison (Chasser les points, Tout pour les grands rendez-vous, Miser sur ma surface, Faire rentrer de l'argent ou Préserver le corps) et vous ne jouez que les matchs décisifs : une carrière en 10 à 15 minutes. En <b>carrière complète</b>, vous gérez les 46 semaines une par une. Et pour rejouer chaque jour, le défi du jour met tout le monde aux commandes du même joueur, sur le même circuit.</p>"
+        }
+      ],
+      "faq": [
+        { "q": "En quoi un simulateur de tennis diffère-t-il d'un jeu d'arcade ?", "a": "Dans un jeu d'arcade, vous frappez la balle vous-même. Dans Vamonos Tennis, vous prenez les décisions d'un joueur pro : préparation, plan de jeu, choix aux moments décisifs. Le résultat dépend de vos attributs et de vos choix." },
+        { "q": "Peut-on incarner une joueuse ?", "a": "Oui. Vous choisissez le circuit féminin, où les Grands Chelems se jouent en deux sets gagnants, ou le circuit masculin, en trois sets gagnants." },
+        { "q": "Les joueurs du circuit sont-ils réels ?", "a": "Non, les 1 150 joueurs portent des noms fictifs, mais ils évoluent tout au long de votre carrière." },
+        { "q": "Sur quelles plateformes jouer ?", "a": "Dans le navigateur sur www.vamonostennis.com, sur Android via Google Play, et bientôt sur iPhone via l'App Store." },
+        { "q": "Le jeu est-il disponible en français ?", "a": "Oui, ainsi qu'en anglais, espagnol, allemand, italien et portugais." }
+      ]
+    },
+    "gratuit": {
+      "slug": "jeu-de-tennis-gratuit",
+      "title": "Jeu de tennis gratuit en ligne | Vamonos Tennis",
+      "description": "Jeu de tennis gratuit en ligne, sans téléchargement ni compte : menez une carrière pro dans votre navigateur, ou sur Android et iPhone. Lancez-vous !",
+      "h1": "Jeu de tennis gratuit en ligne, sans téléchargement",
+      "nav": "Jeu de tennis gratuit",
+      "intro": "<p>Envie d'un <b>jeu de tennis gratuit</b> qui ne se résume pas à renvoyer la balle ? Vamonos Tennis vous fait vivre une carrière de joueur professionnel, de 16 ans à la retraite. Sur le site, c'est un jeu de tennis en ligne qui se lance directement dans le navigateur : sans téléchargement, sans compte et sans publicité.</p>",
+      "sections": [
+        {
+          "h2": "Un jeu de tennis en ligne, sans téléchargement",
+          "html": "<p>Ouvrez www.vamonostennis.com, créez votre joueur et c'est parti. Pas d'installation, pas d'inscription obligatoire, pas de publicité sur la version web : un navigateur suffit.</p><p>Si vous voulez retrouver votre carrière sur plusieurs appareils, vous pouvez créer un compte facultatif avec Apple ou Google. Il sert uniquement à sauvegarder votre progression en ligne. Sans compte, vous jouez tout de suite, sans rien remplir.</p>"
+        },
+        {
+          "h2": "Gratuit sur le web, Android et iPhone",
+          "html": "<ul><li><b>Site web</b> : gratuit, sans téléchargement, sans compte, sans publicité.</li><li><b>Android</b> (Google Play) : gratuit avec publicités.</li><li><b>iPhone</b> (App Store, bientôt) : gratuit avec publicités.</li></ul><p>Sur mobile, un achat unique « Sans publicité » à 5,99 € retire les pubs imposées. Le jeu est disponible en français, anglais, espagnol, allemand, italien et portugais.</p>"
+        },
+        {
+          "h2": "Ce que cache ce jeu de tennis gratuit",
+          "html": "<p>Gratuit ne veut pas dire léger. Vamonos Tennis est un vrai jeu de carrière :</p><ul><li>un circuit vivant de 1 150 joueurs qui progressent, se blessent et prennent leur retraite ;</li><li>un classement mondial sur 46 semaines glissantes, où il faut défendre ses points ;</li><li>des tournois ITF et Challenger jusqu'aux Masters 1000, aux 4 Grands Chelems, à la Coupe Davis et aux Jeux Olympiques ;</li><li>trois surfaces, quatre styles de jeu et 8 attributs à développer ;</li><li>un staff à payer, un corps à ménager et des événements de carrière à trancher.</li></ul><p>En match, vous choisissez votre plan de jeu et, aux moments décisifs, un coup sûr ou un coup risqué.</p>"
+        },
+        {
+          "h2": "Une partie rapide ou une longue carrière",
+          "html": "<p>Avec le mode <b>Express</b>, une carrière entière tient en 10 à 15 minutes : un plan par saison, le circuit fait le reste et vous ne jouez que les matchs décisifs. Idéal pour une soirée. Avec la <b>carrière complète</b>, vous gérez les 46 semaines une par une et jouez chaque match jeu par jeu, pendant plusieurs heures. Vous pouvez changer de rythme en cours de route.</p>"
+        },
+        {
+          "h2": "Des raisons de revenir chaque jour",
+          "html": "<p>Ce jeu de tennis en ligne se renouvelle tous les jours. Le défi du jour donne à tout le monde le même joueur et le même circuit, avec un classement du jour. Vous pouvez aussi grimper au classement mondial des vrais joueurs, créer une ligue entre amis grâce à un code à 6 caractères, débloquer 36 badges et garder la trace de toutes vos carrières dans votre palmarès.</p>"
+        }
+      ],
+      "faq": [
+        { "q": "Faut-il télécharger quelque chose ?", "a": "Non. Sur www.vamonostennis.com, le jeu se joue directement dans le navigateur. Des applications existent aussi pour Android, et bientôt pour iPhone." },
+        { "q": "Dois-je créer un compte pour jouer ?", "a": "Non. Le compte Apple ou Google est facultatif et sert seulement à sauvegarder votre progression en ligne pour la retrouver sur un autre appareil." },
+        { "q": "Y a-t-il des publicités ?", "a": "Pas sur le site web. Les applications mobiles sont gratuites avec publicités ; l'achat unique « Sans publicité » à 5,99 € retire les pubs imposées." },
+        { "q": "Peut-on jouer à plusieurs ?", "a": "Il n'y a pas de multijoueur en temps réel, mais vous pouvez vous mesurer aux autres via le défi du jour, le classement mondial et les ligues entre amis." },
+        { "q": "Combien de temps dure une partie ?", "a": "Une carrière Express prend 10 à 15 minutes. Une carrière complète demande plusieurs heures." }
+      ]
+    },
+    "numero1": {
+      "slug": "guide-numero-1-mondial",
+      "title": "Devenir numéro 1 mondial : le guide | Vamonos Tennis",
+      "description": "Comment devenir numéro 1 mondial dans Vamonos Tennis : défendre vos points, bâtir votre calendrier, exploiter vos surfaces et bien choisir votre staff.",
+      "h1": "Comment devenir numéro 1 mondial",
+      "nav": "Devenir numéro 1",
+      "intro": "<p>Atteindre la première place mondiale est l'objectif ultime de toute carrière dans Vamonos Tennis. Le talent ne suffit pas : il faut comprendre le classement, choisir ses tournois, ménager son corps et investir au bon moment. Voici nos conseils concrets pour devenir <b>numéro 1 mondial</b>, que vous jouiez en Express ou en carrière complète.</p>",
+      "sections": [
+        {
+          "h2": "Comprendre le classement sur 46 semaines glissantes",
+          "html": "<p>Le classement mondial additionne vos points sur 46 semaines glissantes. Concrètement, les points gagnés lors d'un tournoi tombent un an plus tard. Si vous avez atteint la finale d'un Masters 1000 la saison passée, vous devez faire aussi bien pour ne pas reculer.</p><ul><li>Repérez les tournois où vous avez beaucoup à défendre et arrivez-y frais.</li><li>Une mauvaise semaine sur un gros tournoi coûte plus cher qu'une défaite précoce sur un petit.</li><li>Pour monter, il faut gagner plus que ce que vous perdez chaque semaine.</li></ul>"
+        },
+        {
+          "h2": "Construire un calendrier intelligent",
+          "html": "<p>En début de carrière, les tournois ITF et Challenger sont votre terrain de jeu : ils permettent d'engranger des points et de l'expérience. Dès que votre classement le permet, visez les 250 et les 500, puis les Masters 1000 et les 4 Grands Chelems, qui pèsent le plus. Le Masters de fin d'année récompense les meilleurs de la saison.</p><p>Ne jouez pas tout : enchaîner les semaines use votre fraîcheur et augmente le risque de blessure. Un futur numéro 1 mondial sait aussi se reposer avant les grands rendez-vous. La Coupe Davis et les Jeux Olympiques ajoutent du prestige, mais pensez à leur place dans votre saison.</p>"
+        },
+        {
+          "h2": "Jouer sur les surfaces qui vous réussissent",
+          "html": "<p>Chaque style a ses surfaces fétiches. L'Attaquant de fond de court est fort sur dur, le Contreur infatigable sur terre battue, le Serveur-volleyeur sur gazon. Le Joueur complet n'a pas de faiblesse, mais il est le plus long à construire. Chargez votre calendrier sur vos surfaces fortes pour accumuler les points, et allégez-le là où vous êtes vulnérable.</p>"
+        },
+        {
+          "h2": "Investir dans le bon staff au bon moment",
+          "html": "<p>Le staff coûte cher, et l'argent ne tombe pas du ciel : primes de tournoi, sponsors et, en carrière complète, cours donnés. Priorisez selon vos besoins :</p><ul><li><b>Entraîneur</b> : pour progresser plus vite dans vos attributs.</li><li><b>Préparateur physique et kiné</b> : pour tenir sur la durée et récupérer des blessures.</li><li><b>Préparateur mental</b> : pour les moments qui décident des matchs.</li><li><b>Agent</b> : pour décrocher sponsors et invitations, utiles quand votre classement ne suffit pas encore.</li></ul>"
+        },
+        {
+          "h2": "Choisir le bon plan de saison en Express",
+          "html": "<p>En Express, votre plan de saison oriente tout. <b>Chasser les points</b> fait grimper au classement ; <b>Tout pour les grands rendez-vous</b> concentre l'énergie sur les plus gros tournois ; <b>Miser sur ma surface</b> exploite votre point fort. Quand le budget est serré, <b>Faire rentrer de l'argent</b> permet de financer le staff, et <b>Préserver le corps</b> sauve une saison menacée par l'usure. Alterner les plans au fil des années est souvent la clé pour devenir numéro 1 mondial.</p>"
+        },
+        {
+          "h2": "Gagner les points qui comptent",
+          "html": "<p>Avant chaque match, lisez la fiche de l'adversaire et adaptez votre plan de jeu : Miser sur le service contre un relanceur moyen, Agresser le retour face à un serveur fragile, Reculer et user contre un joueur peu endurant. Aux balles de break, de set ou de match, le pourcentage de réussite vous guide : le coup sûr limite les risques, le coup risqué peut renverser un match mal engagé. Surveillez aussi votre rival, qui progresse en même temps que vous.</p>"
+        }
+      ],
+      "faq": [
+        { "q": "Combien de temps faut-il pour devenir numéro 1 mondial ?", "a": "Cela dépend de votre talent, de vos choix et du niveau de difficulté. Une carrière dure une vingtaine de saisons : il faut généralement plusieurs saisons de progression avant de viser le sommet." },
+        { "q": "Pourquoi mon classement baisse-t-il alors que je gagne des matchs ?", "a": "Parce que les points de l'année précédente expirent après 46 semaines. Si vous gagnez moins que ce que vous aviez à défendre, vous reculez." },
+        { "q": "Le niveau de difficulté change-t-il l'objectif ?", "a": "L'objectif reste le même, mais en Difficile et en Légende, la route vers la première place est nettement plus exigeante qu'en Normal." }
+      ]
+    },
+    "style": {
+      "slug": "guide-style-de-jeu",
+      "title": "Bien choisir son style de jeu au tennis | Vamonos Tennis",
+      "description": "Bien choisir son style de jeu dans Vamonos Tennis : forces et faiblesses des 4 styles selon la surface, formation, hygiène de vie, gaucher et talent.",
+      "h1": "Bien choisir son style de jeu",
+      "nav": "Choisir son style",
+      "intro": "<p>Le <b>style de jeu</b> que vous choisissez à la création de votre joueur oriente toute votre carrière : vos surfaces fortes, votre calendrier idéal et la façon dont vous progresserez. Ajoutez-y la formation d'origine, l'hygiène de vie, la main forte et le revers, et vous obtenez un profil unique. Voici comment faire les bons choix.</p>",
+      "sections": [
+        {
+          "h2": "Les 4 styles de jeu et leurs surfaces",
+          "html": "<ul><li><b>Attaquant de fond de court</b> : il prend l'initiative depuis la ligne et brille sur dur.</li><li><b>Contreur infatigable</b> : il renvoie tout et use l'adversaire. Redoutable sur terre battue, il souffre sur gazon.</li><li><b>Serveur-volleyeur</b> : il vit de son service et monte au filet. Il est fort sur gazon, mais faible sur terre.</li><li><b>Joueur complet</b> : aucune faiblesse et le plafond le plus haut, mais c'est le style le plus dur à construire.</li></ul>"
+        },
+        {
+          "h2": "Quel style de jeu pour débuter ?",
+          "html": "<p>Pour une première carrière, l'Attaquant de fond de court est un choix rassurant : fort sur dur, sans faiblesse marquée sur une surface. Le Contreur infatigable et le Serveur-volleyeur sont plus tranchés : ils dominent sur leur surface, mais vous obligent à bien construire votre calendrier pour limiter la casse ailleurs. Le Joueur complet s'adresse plutôt aux joueurs patients : sa progression demande du temps, mais il peut aller plus haut que tous les autres.</p>"
+        },
+        {
+          "h2": "Formation d'origine et hygiène de vie",
+          "html": "<p>Votre formation d'origine raconte d'où vient votre joueur et façonne son profil de départ. Cinq parcours sont proposés :</p><ul><li>Académie américaine ;</li><li>Club familial ;</li><li>Centre national ;</li><li>Court public fissuré ;</li><li>Venu d'un autre sport.</li></ul><p>L'hygiène de vie complète le portrait : <b>Vie de moine</b>, <b>Équilibré</b> ou <b>Vivre le circuit</b>. Choisissez-les en cohérence avec votre style de jeu et avec la carrière que vous voulez raconter. Un gamin parti d'un court public fissuré qui gravit les échelons à force de discipline, ou un produit d'académie qui profite pleinement de la vie sur le circuit : à vous de décider quel joueur vous voulez devenir, et d'en assumer les conséquences au fil des saisons.</p>"
+        },
+        {
+          "h2": "Gaucher et revers à une main",
+          "html": "<p>Deux détails peuvent tout changer. Jouer <b>gaucher</b> apporte +1 au service, un vrai atout pour un Serveur-volleyeur ou un Attaquant de fond de court. Le <b>revers à une main</b> donne +1,5 en volée mais coûte 1 point au retour : parfait pour un joueur qui monte au filet, plus risqué pour un Contreur qui vit de ses retours.</p>"
+        },
+        {
+          "h2": "Les 8 attributs à développer",
+          "html": "<p>Quel que soit votre style de jeu, votre joueur se définit par 8 attributs : service, retour, coup droit, revers, volée, vitesse, endurance et mental. Un Serveur-volleyeur aura tout intérêt à soigner service et volée ; un Contreur infatigable misera sur la vitesse, l'endurance et le retour. À l'entraînement, l'axe <b>Ma faiblesse</b> permet de combler un trou dans votre jeu, tandis que <b>Mon jeu</b>, <b>Mon physique</b> et <b>Ma tête</b> renforcent le reste.</p>"
+        },
+        {
+          "h2": "Le talent : votre plafond",
+          "html": "<p>Le talent, affiché en étoiles, fixe le plafond de progression de votre joueur. Un joueur très talentueux peut aller plus loin, mais le talent seul ne fait pas une carrière : l'entraînement, le staff et la gestion du corps décident de la vitesse à laquelle vous approchez ce plafond. Combiné au niveau de difficulté (Normal, Difficile ou Légende), il détermine l'ampleur du défi qui vous attend.</p>"
+        }
+      ],
+      "faq": [
+        { "q": "Quel est le meilleur style de jeu ?", "a": "Aucun n'est meilleur dans l'absolu. Le Joueur complet a le plafond le plus haut, mais il est le plus dur à construire. Les autres styles dominent sur leur surface de prédilection." },
+        { "q": "Vaut-il mieux être gaucher ?", "a": "Être gaucher donne +1 au service, un bonus intéressant pour tous les styles, surtout ceux qui s'appuient sur la mise en jeu." },
+        { "q": "Le revers à une main est-il un bon choix ?", "a": "Il apporte +1,5 en volée mais retire 1 point au retour. Il convient bien aux joueurs qui montent au filet, moins à ceux qui vivent de leurs retours." }
+      ]
+    },
+    "corps": {
+      "slug": "guide-blessures-fatigue",
+      "title": "Gérer fatigue et blessures au tennis | Vamonos Tennis",
+      "description": "Gérer la fatigue et les blessures dans Vamonos Tennis : fraîcheur, 7 zones du corps, intensité d'entraînement, repos, kiné et calendrier bien dosé.",
+      "h1": "Gérer la fatigue et les blessures",
+      "nav": "Fatigue et blessures",
+      "intro": "<p>Dans Vamonos Tennis, votre corps est votre outil de travail. Une carrière se joue sur une vingtaine de saisons, et la <b>fatigue</b> comme les <b>blessures</b> peuvent ruiner des mois d'efforts. Bien gérer sa fraîcheur, doser l'entraînement et savoir s'arrêter à temps, c'est ce qui sépare les carrières longues des carrières brisées.</p>",
+      "sections": [
+        {
+          "h2": "La fraîcheur : votre jauge de fatigue",
+          "html": "<p>La fraîcheur mesure votre niveau de fatigue. Elle baisse avec les matchs et les entraînements, et remonte avec le repos. Un joueur peu frais s'expose davantage aux blessures. Avant un grand tournoi, arriver avec une bonne fraîcheur vaut souvent mieux qu'une semaine d'entraînement de plus.</p>"
+        },
+        {
+          "h2": "Les 7 zones du corps",
+          "html": "<p>Votre corps est découpé en 7 zones qui s'usent au fil de la carrière :</p><ul><li>épaule ;</li><li>coude ;</li><li>poignet ;</li><li>dos ;</li><li>hanche ;</li><li>genou ;</li><li>cheville.</li></ul><p>Surveillez-les régulièrement. Une zone très usée est un signal d'alerte : une blessure peut vous rendre indisponible plusieurs semaines, avec à la clé des points perdus et des tournois manqués.</p>"
+        },
+        {
+          "h2": "Doser l'intensité de l'entraînement",
+          "html": "<p>L'entraînement se règle sur trois intensités : légère, normale ou intense. L'intensité forte fait progresser plus vite, mais elle charge davantage le corps. Alternez : enchaîner les semaines intenses use vos articulations et votre fraîcheur, alors qu'une semaine légère au bon moment permet de continuer à progresser sans prendre de risques inutiles. L'axe <b>Mon physique</b> vous aide aussi à travailler votre endurance.</p>"
+        },
+        {
+          "h2": "Repos et kiné : vos meilleurs alliés",
+          "html": "<p>Le repos n'est pas une semaine perdue. Il recharge votre fraîcheur et soulage le corps. Le <b>kiné</b>, membre clé de votre staff, aide à récupérer de la fatigue et des blessures. Le <b>préparateur physique</b> complète le dispositif. Leur coût est réel, mais une blessure longue coûte souvent bien plus cher en points et en primes.</p>"
+        },
+        {
+          "h2": "Un calendrier qui respecte votre corps",
+          "html": "<p>Ne vous inscrivez pas à tout. Choisissez vos tournois en fonction de vos objectifs et prévoyez des semaines de repos, en particulier avant les Grands Chelems et les Masters 1000. En Express, le plan de saison <b>Préserver le corps</b> est fait pour les saisons où l'usure s'accumule : il met votre santé au premier plan pour que votre carrière dure plus longtemps.</p>"
+        },
+        {
+          "h2": "Les erreurs à éviter",
+          "html": "<ul><li><b>Jouer blessé ou épuisé</b> : un tournoi de plus avec une fraîcheur au plus bas peut se payer par une longue absence.</li><li><b>S'entraîner en intense toute l'année</b> : la progression est rapide, mais le corps finit par lâcher.</li><li><b>Négliger le kiné pour économiser</b> : l'économie est souvent de courte durée.</li><li><b>Oublier l'âge</b> : au fil des saisons, votre joueur vieillit, comme tous ceux du circuit, et chaque semaine de récupération compte davantage.</li></ul><p>Gérer la fatigue et les blessures, c'est accepter de perdre un peu à court terme pour gagner beaucoup sur la durée.</p>"
+        }
+      ],
+      "faq": [
+        { "q": "Comment éviter les blessures ?", "a": "Gardez une bonne fraîcheur, alternez les intensités d'entraînement, placez des semaines de repos et appuyez-vous sur un kiné. Surveillez les zones du corps les plus usées." },
+        { "q": "Combien de temps dure une blessure ?", "a": "Une blessure vous rend indisponible pendant plusieurs semaines, selon sa gravité. Le repos et le kiné aident à récupérer." },
+        { "q": "Le plan Préserver le corps freine-t-il ma progression ?", "a": "Il privilégie la santé plutôt que la course aux points. C'est un choix utile quand votre corps est usé, pour protéger la suite de votre carrière." }
+      ]
+    },
+    "rythme": {
+      "slug": "guide-express-ou-carriere-complete",
+      "title": "Express ou carrière complète : quel mode ? | Vamonos Tennis",
+      "description": "Express ou carrière complète ? Comparez les deux rythmes de Vamonos Tennis : une carrière en 15 minutes ou 46 semaines gérées une à une. À vous !",
+      "h1": "Express ou carrière complète : quel mode choisir ?",
+      "nav": "Express ou complète",
+      "intro": "<p>Vamonos Tennis propose deux rythmes pour vivre votre carrière de joueur pro. Le mode <b>Express</b> va à l'essentiel, la <b>carrière complète</b> vous laisse tout gérer. Bonne nouvelle : vous n'êtes pas enfermé dans votre choix, puisqu'il est possible de changer de rythme en cours de carrière.</p>",
+      "sections": [
+        {
+          "h2": "Le mode Express : une carrière en une soirée",
+          "html": "<p>En Express, vous fixez un plan par saison et le circuit fait le reste. Vous n'intervenez que sur les matchs décisifs. Résultat : une carrière entière, de 16 ans à la retraite, en 10 à 15 minutes. Cinq plans de saison sont proposés :</p><ul><li>Chasser les points ;</li><li>Tout pour les grands rendez-vous ;</li><li>Miser sur ma surface ;</li><li>Faire rentrer de l'argent ;</li><li>Préserver le corps.</li></ul>"
+        },
+        {
+          "h2": "La carrière complète : chaque semaine compte",
+          "html": "<p>En carrière complète, vous vivez les 46 semaines de la saison une par une. Vous construisez votre calendrier, choisissez entre entraînement, repos ou cours donnés pour gagner de l'argent, et réglez l'axe et l'intensité de chaque séance. Chaque match se joue jeu par jeu, avec votre plan de jeu et vos choix aux moments décisifs. Comptez plusieurs heures pour une carrière.</p>"
+        },
+        {
+          "h2": "Express ou carrière complète : le comparatif",
+          "html": "<ul><li><b>Durée</b> : 10 à 15 minutes en Express, plusieurs heures en carrière complète.</li><li><b>Contrôle</b> : un plan par saison en Express, chaque semaine en carrière complète.</li><li><b>Matchs</b> : seulement les décisifs en Express, tous jeu par jeu en carrière complète.</li><li><b>Pour qui</b> : les joueurs pressés ou curieux pour l'Express, les passionnés de gestion pour la carrière complète.</li></ul>"
+        },
+        {
+          "h2": "Changer de rythme en cours de route",
+          "html": "<p>Vous avez commencé en Express et votre joueur s'approche du sommet ? Passez en carrière complète pour gérer vous-même la course à la première place. À l'inverse, si une période vous semble moins palpitante, repassez en Express pour avancer plus vite. Ce va-et-vient permet d'adapter le jeu à votre emploi du temps.</p>"
+        },
+        {
+          "h2": "Ce qui ne change pas d'un mode à l'autre",
+          "html": "<p>Express ou carrière complète, le cœur du jeu reste le même. Vous évoluez sur le même circuit vivant de 1 150 joueurs, avec un classement mondial sur 46 semaines glissantes, les mêmes tournois, des ITF aux Grands Chelems, et les trois surfaces. Votre joueur garde ses 8 attributs, son style, son talent et son corps à ménager. Les événements de carrière, le rival et le staff sont présents dans les deux rythmes. Seule change la quantité de décisions que vous prenez vous-même, semaine après semaine.</p>"
+        },
+        {
+          "h2": "Notre conseil",
+          "html": "<p>Pour une première découverte, lancez une carrière Express : en une soirée, vous comprenez le circuit, le classement et l'importance des plans de saison. Ensuite, tentez une carrière complète pour profiter de toute la profondeur du jeu. Et pour une dose quotidienne, le défi du jour vous attend.</p>"
+        }
+      ],
+      "faq": [
+        { "q": "Peut-on passer d'Express à carrière complète ?", "a": "Oui, vous pouvez changer de rythme en cours de carrière, dans un sens comme dans l'autre." },
+        { "q": "Joue-t-on des matchs en mode Express ?", "a": "Oui, mais seulement les matchs décisifs. Le reste de la saison est géré par le circuit selon le plan que vous avez choisi." },
+        { "q": "Quel mode est le plus difficile ?", "a": "La difficulté dépend surtout du niveau choisi (Normal, Difficile ou Légende). La carrière complète demande plus de décisions, donc plus de maîtrise." }
+      ]
+    },
+    "faq": {
+      "slug": "faq",
+      "title": "FAQ : toutes vos questions sur le jeu | Vamonos Tennis",
+      "description": "FAQ Vamonos Tennis : gratuité, compte, sauvegarde, plateformes, langues, défi du jour, ligues entre amis, achat sans pub et modes de jeu. Réponses ici.",
+      "h1": "Questions fréquentes sur Vamonos Tennis",
+      "nav": "FAQ",
+      "intro": "<p>Vous avez une question sur Vamonos Tennis ? Retrouvez ici les réponses aux questions les plus fréquentes sur le jeu, les plateformes, la sauvegarde et les modes de jeu.</p>",
+      "sections": [],
+      "faq": [
+        { "q": "Vamonos Tennis est-il gratuit ?", "a": "Oui. Sur le site www.vamonostennis.com, le jeu est gratuit, sans téléchargement et sans publicité. Les applications Android et iPhone sont gratuites avec publicités." },
+        { "q": "Faut-il créer un compte ?", "a": "Non. Vous pouvez jouer sans compte. Un compte facultatif, via Apple ou Google, sert uniquement à sauvegarder votre progression en ligne." },
+        { "q": "Comment sauvegarder ma progression ?", "a": "En vous connectant avec Apple ou Google, votre progression est sauvegardée en ligne et vous la retrouvez sur plusieurs appareils." },
+        { "q": "Sur quelles plateformes peut-on jouer ?", "a": "Dans le navigateur sur www.vamonostennis.com, sur Android via Google Play, et bientôt sur iPhone via l'App Store." },
+        { "q": "Dans quelles langues le jeu est-il disponible ?", "a": "En français, anglais, espagnol, allemand, italien et portugais." },
+        { "q": "Combien de temps dure une carrière ?", "a": "Une carrière va de 16 ans à la retraite, soit une vingtaine de saisons. En Express, comptez 10 à 15 minutes ; en carrière complète, plusieurs heures." },
+        { "q": "Qu'est-ce que le défi du jour ?", "a": "Chaque jour, tout le monde joue avec le même joueur sur le même circuit. Un classement du jour départage les participants." },
+        { "q": "Comment fonctionnent les ligues entre amis ?", "a": "Vous créez une ligue et partagez son code à 6 caractères avec vos amis pour comparer vos résultats." },
+        { "q": "Y a-t-il des publicités, et comment les retirer ?", "a": "Le site web n'a pas de publicité. Sur Android et iPhone, un achat unique « Sans publicité » à 5,99 € retire les pubs imposées." },
+        { "q": "Quelle est la différence entre Express et carrière complète ?", "a": "En Express, vous choisissez un plan par saison et ne jouez que les matchs décisifs. En carrière complète, vous gérez les 46 semaines une par une et jouez chaque match jeu par jeu. Vous pouvez changer de rythme en cours de carrière." },
+        { "q": "Quels sont les niveaux de difficulté ?", "a": "Trois niveaux : Normal, Difficile et Légende. Le talent de votre joueur, en étoiles, fixe en plus son plafond de progression." },
+        { "q": "Existe-t-il un classement des vrais joueurs ?", "a": "Oui. En plus du classement du circuit, un classement mondial réunit les vrais joueurs de Vamonos Tennis, et 36 badges sont à débloquer." }
+      ]
+    }
+  }
+}

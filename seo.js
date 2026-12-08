@@ -67,6 +67,105 @@ function donneesStructurees(l){
   }).replace(/</g, '\\u003c');
 }
 
+/* ───────────── Pages de contenu : atterrissage par expression, guides, FAQ ─────────────
+   contenu/<langue>.json : { ui, pages: { id: { slug, title, description, h1, nav, intro, sections, faq } } }.
+   Les mêmes ids d'une langue à l'autre relient les traductions (hreflang). */
+const ORDRE = ['manager', 'simulateur', 'gratuit', 'numero1', 'style', 'corps', 'rythme', 'faq'];
+const GUIDES = ['numero1', 'style', 'corps', 'rythme'];
+let contenus = null;
+function contenu(dir){
+  if (contenus) return contenus;
+  contenus = {};
+  for (const l of LANGUES){
+    try { contenus[l] = JSON.parse(fs.readFileSync(path.join(dir, 'contenu', l + '.json'), 'utf8')); } catch (e){}
+  }
+  return contenus;
+}
+const urlPage = (l, p) => SITE + '/' + l + '/' + p.slug + '/';
+const txt = h => String(h || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+
+function pageContenu(dir, l, id){
+  const C = contenu(dir), c = C[l], p = c && c.pages[id];
+  if (!p) return null;
+  const ui = c.ui || {};
+  const autres = LANGUES.filter(k => C[k] && C[k].pages[id]);
+  const accueil = urlDe(l);
+  const ld = [{
+    '@context':'https://schema.org', '@type': GUIDES.includes(id) ? 'Article' : 'WebPage',
+    headline: p.h1, name: p.title, description: p.description, inLanguage: l, url: urlPage(l, p),
+    image: SITE + '/og.jpg', publisher:{ '@type':'Organization', name:'DB CORP.', url:SITE },
+    about:{ '@type':'VideoGame', name:'Vamonos Tennis', url: accueil }
+  }, {
+    '@context':'https://schema.org', '@type':'BreadcrumbList', itemListElement:[
+      { '@type':'ListItem', position:1, name: ui.breadcrumb_home || 'Vamonos Tennis', item: accueil },
+      { '@type':'ListItem', position:2, name: p.nav || p.h1, item: urlPage(l, p) }]
+  }];
+  if (p.faq && p.faq.length) ld.push({ '@context':'https://schema.org', '@type':'FAQPage',
+    mainEntity: p.faq.map(f => ({ '@type':'Question', name: txt(f.q), acceptedAnswer:{ '@type':'Answer', text: txt(f.a) } })) });
+  const liens = ORDRE.filter(k => k !== id && c.pages[k])
+    .map(k => `<li><a href="/${l}/${c.pages[k].slug}/">${esc(c.pages[k].nav || c.pages[k].h1)}</a></li>`).join('');
+  const cta = `<p class="cta"><a href="/${l === 'fr' ? '' : l + '/'}">▶ ${esc(ui.play_now || 'Jouer')}</a></p>`;
+  return `<!DOCTYPE html>
+<html lang="${l}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(p.title)}</title>
+<meta name="description" content="${esc(p.description)}">
+<link rel="canonical" href="${urlPage(l, p)}">
+${autres.map(k => `<link rel="alternate" hreflang="${k}" href="${urlPage(k, C[k].pages[id])}">`).join('\n')}
+${C.en && C.en.pages[id] ? `<link rel="alternate" hreflang="x-default" href="${urlPage('en', C.en.pages[id])}">` : ''}
+<link rel="icon" type="image/png" href="/icone.png">
+<meta name="theme-color" content="#0E2A1E">
+<meta property="og:type" content="${GUIDES.includes(id) ? 'article' : 'website'}">
+<meta property="og:site_name" content="Vamonos Tennis">
+<meta property="og:locale" content="${TEXTES[l].locale}">
+<meta property="og:url" content="${urlPage(l, p)}">
+<meta property="og:title" content="${esc(p.title)}">
+<meta property="og:description" content="${esc(p.description)}">
+<meta property="og:image" content="${SITE}/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0B1A13;color:#E3ECE7;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:#5BD68A}header{max-width:760px;margin:0 auto;padding:18px 20px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header img{width:170px;height:auto;display:block}.langues a{display:inline-block;margin-left:8px;font-size:13px;text-decoration:none;color:#8FB3A0}.langues a.actif{color:#fff;font-weight:700}
+main{max-width:760px;margin:0 auto;padding:10px 20px 40px}.fil{font-size:13px;color:#8FB3A0}.fil a{color:#8FB3A0}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:14px 0 8px;color:#fff}h2{font-size:22px;margin:34px 0 8px;color:#fff}
+.badge{display:inline-block;font-size:13px;color:#0B1A13;background:#5BD68A;border-radius:99px;padding:3px 12px;font-weight:600}
+.cta{margin:22px 0}.cta a{display:inline-block;background:linear-gradient(#5BD68A,#2E9B5C);color:#06130C;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:12px;font-size:18px}
+ul{padding-left:22px}li{margin:4px 0}details{background:#122A1E;border:1px solid #1E4433;border-radius:10px;padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:600;color:#fff}
+.autres{background:#122A1E;border-radius:12px;padding:6px 18px 12px;margin-top:30px}footer{max-width:760px;margin:0 auto;padding:20px;font-size:13px;color:#8FB3A0;border-top:1px solid #1E4433}footer a{color:#8FB3A0;margin-right:14px}
+</style>
+${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
+</head>
+<body>
+<header><a href="/${l === 'fr' ? '' : l + '/'}"><img src="/logo.png" alt="Vamonos Tennis" width="170" height="60"></a>
+<nav class="langues">${autres.map(k => `<a href="/${k}/${C[k].pages[id].slug}/" hreflang="${k}"${k === l ? ' class="actif"' : ''}>${k.toUpperCase()}</a>`).join('')}</nav></header>
+<main>
+<nav class="fil"><a href="/${l === 'fr' ? '' : l + '/'}">${esc(ui.breadcrumb_home || 'Vamonos Tennis')}</a> › ${esc(p.nav || p.h1)}</nav>
+<h1>${esc(p.h1)}</h1>
+<p class="badge">${esc(ui.free_badge || '')}</p>
+${p.intro || ''}
+${cta}
+${(p.sections || []).map(x => `<h2>${esc(x.h2)}</h2>\n${x.html}`).join('\n')}
+${p.faq && p.faq.length ? `<h2>${esc(ui.faq_title || 'FAQ')}</h2>\n${p.faq.map(f => `<details><summary>${esc(txt(f.q))}</summary>${/^\s*</.test(f.a) ? f.a : '<p>' + f.a + '</p>'}</details>`).join('\n')}` : ''}
+${cta}
+<div class="autres"><h2>${esc(ui.read_also || '')}</h2><ul>${liens}</ul></div>
+</main>
+<footer><a href="/${l === 'fr' ? '' : l + '/'}">${esc(ui.home_label || 'Vamonos Tennis')}</a><a href="${LIEN_PLAY}">Google Play</a><a href="/${l === 'fr' ? 'legal.html' : 'legal-' + l + '.html'}">Legal</a> © DB CORP.</footer>
+</body>
+</html>`;
+}
+
+/* Les liens vers les pages de contenu, posés sur l'accueil de chaque langue. */
+function blocGuides(dir, l){
+  const c = contenu(dir)[l];
+  if (!c) return '';
+  return `<nav class="panel home-guides"><div class="panel-h">${esc(c.ui.guides_title || '')}</div><div class="panel-b">`
+    + ORDRE.filter(k => c.pages[k]).map(k => `<a href="/${l}/${c.pages[k].slug}/">${esc(c.pages[k].nav || c.pages[k].h1)}</a>`).join(' · ')
+    + '</div></nav>';
+}
+
 const cache = new Map();
 function page(dir, l){
   if (cache.has(l)) return cache.get(l);
@@ -99,20 +198,32 @@ function page(dir, l){
     const j = h.indexOf(fin, i + debut.length);
     h = h.slice(0, i + debut.length) + D[cle] + h.slice(j);
   }
+  h = h.replace('    <p class="home-meta"></p>', () => '    ' + blocGuides(dir, l) + '\n    <p class="home-meta"></p>');
   cache.set(l, h);
   return h;
 }
 
-function sitemap(){
+function sitemap(dir){
   const alt = LANGUES.map(k => `    <xhtml:link rel="alternate" hreflang="${k}" href="${urlDe(k)}"/>`).join('\n')
     + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${urlDe('en')}"/>`;
   const legal = l => SITE + '/' + (l === 'fr' ? 'legal.html' : 'legal-' + l + '.html');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${LANGUES.map(l => `  <url>\n    <loc>${urlDe(l)}</loc>\n${alt}\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>`).join('\n')}
+${pagesSitemap(dir)}
 ${LANGUES.map(l => `  <url>\n    <loc>${legal(l)}</loc>\n    <changefreq>yearly</changefreq>\n    <priority>0.2</priority>\n  </url>`).join('\n')}
 </urlset>
 `;
+}
+
+function pagesSitemap(dir){
+  const C = contenu(dir), out = [];
+  for (const id of ORDRE){
+    const ls = LANGUES.filter(k => C[k] && C[k].pages[id]);
+    const alt = ls.map(k => `    <xhtml:link rel="alternate" hreflang="${k}" href="${urlPage(k, C[k].pages[id])}"/>`).join('\n');
+    for (const l of ls) out.push(`  <url>\n    <loc>${urlPage(l, C[l].pages[id])}</loc>\n${alt}\n    <changefreq>monthly</changefreq>\n    <priority>${GUIDES.includes(id) || id === 'faq' ? '0.6' : '0.8'}</priority>\n  </url>`);
+  }
+  return out.join('\n');
 }
 
 const ROBOTS = `User-agent: *
@@ -131,8 +242,22 @@ function servir(req, res, url, dir){
   }
   if (url === '/sitemap.xml'){
     res.writeHead(200, { 'Content-Type':'application/xml; charset=utf-8', 'Cache-Control':'public, max-age=3600' });
-    res.end(sitemap()); return true;
+    res.end(sitemap(dir)); return true;
   }
+  const mc = /^\/(fr|en|es|de|it|pt)\/([a-z0-9-]+)\/?$/.exec(url);
+  if (mc){
+    const c = contenu(dir)[mc[1]];
+    const id = c && Object.keys(c.pages).find(k => c.pages[k].slug === mc[2]);
+    if (id){
+      if (!url.endsWith('/')){ res.writeHead(301, { Location: url + '/' }); res.end(); return true; }
+      const html = pageContenu(dir, mc[1], id);
+      if (html){
+        res.writeHead(200, { 'Content-Type':'text/html; charset=utf-8', 'Cache-Control':'public, max-age=600', 'Content-Language': mc[1] });
+        res.end(html); return true;
+      }
+    }
+  }
+  if (url === '/fr' || url === '/fr/'){ res.writeHead(301, { Location: '/' }); res.end(); return true; }
   const m = /^\/(en|es|de|it|pt)(\/|\/index\.html)?$/.exec(url);
   if (m && !m[2]){ res.writeHead(301, { Location: '/' + m[1] + '/' }); res.end(); return true; }
   const l = m ? m[1] : (url === '/' || url === '' || url === '/index.html') ? 'fr' : null;
@@ -144,4 +269,4 @@ function servir(req, res, url, dir){
   return true;
 }
 
-module.exports = { servir, page, sitemap, LANGUES };
+module.exports = { servir, page, sitemap, pageContenu, LANGUES };

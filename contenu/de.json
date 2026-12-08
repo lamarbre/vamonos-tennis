@@ -1,0 +1,296 @@
+{
+  "lang": "de",
+  "ui": {
+    "play_now": "Jetzt kostenlos spielen",
+    "guides_title": "Guides und Tipps",
+    "home_label": "Startseite",
+    "read_also": "Lies auch",
+    "faq_title": "Häufige Fragen",
+    "breadcrumb_home": "Vamonos Tennis",
+    "free_badge": "Kostenlos · Browser · Android · iPhone"
+  },
+  "pages": {
+    "manager": {
+      "slug": "tennis-manager",
+      "title": "Tennis Manager Spiel kostenlos: Karriere | Vamonos Tennis",
+      "description": "Tennis Manager Spiel kostenlos im Browser: Führe deinen eigenen Profi von 16 Jahren bis zum Karriereende, mit Team, Turnierplan, Training und Rangliste.",
+      "h1": "Tennis Manager: Führe deinen Profi bis an die Weltspitze",
+      "nav": "Tennis Manager",
+      "intro": "<p>Du suchst einen <strong>Tennis Manager</strong>, in dem du nicht nur Zahlen hin- und herschiebst, sondern eine echte Laufbahn steuerst? In Vamonos Tennis bist du kein Vereinsboss: Du <b>bist</b> der Spieler. Mit 16 Jahren startest du ganz unten, planst jede Saison, stellst dein Team zusammen und kämpfst dich durch eine lebendige Tour – bis zum Rücktritt, rund zwanzig Saisons später. Kostenlos, direkt im Browser, auf Android und bald auch auf dem iPhone.</p>",
+      "sections": [
+        {
+          "h2": "Ein Tennis Manager Spiel, in dem du selbst auf dem Platz stehst",
+          "html": "<p>Die meisten Managerspiele lassen dich von der Tribüne aus zuschauen. Hier triffst du die Entscheidungen eines Profis: Welche Turniere spielst du, wann trainierst du, wann gönnst du dir eine Pause, und wie viel Geld steckst du in dein Umfeld? Jede Entscheidung hat Folgen für Rangliste, Konto und Körper.</p><ul><li><b>8 Attribute</b>: Aufschlag, Return, Vorhand, Rückhand, Volley, Schnelligkeit, Ausdauer und Mentales.</li><li><b>4 Spielstile</b>, vom offensiven Grundlinienspieler bis zum Allrounder.</li><li><b>Karriere-Ereignisse</b> mit echten Entscheidungen: Sponsoren, Medien, Privatleben, Rivalitäten.</li></ul>"
+        },
+        {
+          "h2": "Team, Geld und Turnierplan im Griff",
+          "html": "<p>Ohne Team kommst du nicht weit. Du heuerst einen Trainer, einen Fitnesstrainer, einen Physio, einen Mentaltrainer und einen Agenten an, der Sponsoren und Wildcards an Land zieht. Das alles kostet – und zwar richtig. Preisgelder und Sponsorenverträge halten dich über Wasser, und in der vollen Karriere kannst du in turnierfreien Wochen sogar Trainerstunden geben, um den nächsten Flug zu bezahlen.</p><p>Dein Kalender reicht von ITF-Turnieren und Challengern über die Kategorien 250 und 500 bis zu den Masters 1000, den vier Grand Slams, dem Saisonfinale, dem Davis Cup und den Olympischen Spielen. Gespielt wird auf Sand, Hartplatz und Rasen – und jeder Belag verlangt eine eigene Strategie.</p>"
+        },
+        {
+          "h2": "Eine Tour, die ohne dich weiterlebt",
+          "html": "<p>Um dich herum wachsen <b>1 150 generierte Spieler</b> mit erfundenen Namen heran: Sie werden besser, verletzen sich, altern und hören irgendwann auf. Die Weltrangliste läuft über 46 rollierende Wochen, also musst du jedes Jahr die Punkte des Vorjahres verteidigen. Und dann ist da noch dein Rivale, der parallel zu dir aufsteigt und dir immer wieder über den Weg läuft – meistens dann, wenn du ihn am wenigsten brauchen kannst.</p>"
+        },
+        {
+          "h2": "Zwei Tempos für deinen Tennis Manager",
+          "html": "<p>Im <b>Express-Modus</b> legst du pro Saison einen Plan fest – etwa „Punkte jagen“ oder „Alles für die großen Termine“ –, die Tour erledigt den Rest, und du greifst nur bei den entscheidenden Matches ein. Eine ganze Karriere dauert 10 bis 15 Minuten, perfekt für einen Abend. In der <b>vollen Karriere</b> spielst du alle 46 Wochen einzeln: Kalender, Training, Ruhe und jedes Match Spiel für Spiel. Du kannst mitten in der Laufbahn das Tempo wechseln.</p>"
+        },
+        {
+          "h2": "Kostenlos spielen, jeden Tag wiederkommen",
+          "html": "<p>Im Browser spielst du dieses Tennis Manager Spiel ohne Download, ohne Konto und ohne Werbung. Die Apps sind kostenlos mit Werbung; ein einmaliger Kauf „Ohne Werbung“ entfernt die eingeblendeten Anzeigen. Dazu kommen die Tages-Challenge, eine Weltrangliste der echten Spieler, Ligen mit Freunden und 36 Abzeichen.</p>"
+        }
+      ],
+      "faq": [
+        { "q": "Ist Vamonos Tennis ein klassischer Tennis Manager?", "a": "Fast: Du managst Kalender, Training, Team und Finanzen, steuerst aber keinen Verein, sondern deine eigene Karriere als Profi." },
+        { "q": "Kostet das Tennis Manager Spiel etwas?", "a": "Nein. Im Browser ist es komplett kostenlos und werbefrei. Die Apps sind kostenlos mit Werbung, ein einmaliger Kauf entfernt die Anzeigen." },
+        { "q": "Kann ich die Matches selbst spielen?", "a": "Ja. Du wählst vor dem Match einen Matchplan, und in den entscheidenden Momenten entscheidest du dich zwischen einem sicheren und einem riskanten Schlag." },
+        { "q": "Gibt es eine Damen-Tour?", "a": "Ja. Du kannst eine Karriere auf der Herren-Tour (Grand Slams über drei Gewinnsätze) oder auf der Damen-Tour (zwei Gewinnsätze) spielen." },
+        { "q": "Wie lange dauert eine Karriere?", "a": "Von 16 Jahren bis zum Rücktritt, also rund zwanzig Saisons. Im Express-Modus schaffst du das in 10 bis 15 Minuten, in der vollen Karriere brauchst du mehrere Stunden." }
+      ]
+    },
+    "simulateur": {
+      "slug": "tennis-simulator",
+      "title": "Tennis Simulator: dein Karriere-Spiel | Vamonos Tennis",
+      "description": "Tennis Simulator und Karriere Spiel in einem: Erstelle deinen Profi, trainiere, verteidige deine Punkte und spiele dich durch eine lebendige Tour. Gratis.",
+      "h1": "Tennis Simulator: Deine Karriere vom Nachwuchs bis zur Legende",
+      "nav": "Tennis Simulator",
+      "intro": "<p>Vamonos Tennis ist ein <strong>Tennis Simulator</strong>, der sich ganz auf eine Sache konzentriert: das Leben eines Profis über eine komplette Laufbahn. Du erschaffst deinen Spieler mit 16 Jahren, formst sein Spiel, managst seinen Körper und siehst zu, wie er sich – oder eben nicht – gegen eine ganze Generation durchsetzt. Ein Tennis Karriere Spiel mit Tiefgang, das du gratis im Browser oder auf dem Handy spielst.</p>",
+      "sections": [
+        {
+          "h2": "Was diesen Tennis Simulator ausmacht",
+          "html": "<p>Statt auf Reflexe setzt die Simulation auf Entscheidungen. Dein Spieler hat acht Attribute – Aufschlag, Return, Vorhand, Rückhand, Volley, Schnelligkeit, Ausdauer und Mentales –, und sein <b>Talent</b> in Sternen bestimmt, wie hoch er überhaupt kommen kann. Auch die Herkunft zählt: Amerikanische Akademie, Familienverein, Nationales Leistungszentrum, rissiger öffentlicher Platz oder Quereinsteiger aus einem anderen Sport. Linkshänder bekommen beim Aufschlag +1, eine einhändige Rückhand bringt +1,5 am Netz und kostet 1 Punkt beim Return.</p>"
+        },
+        {
+          "h2": "Matches, die du wirklich spürst",
+          "html": "<p>Vor jeder Partie siehst du das Profil deines Gegners und wählst einen Matchplan:</p><ul><li>Ausgewogenes Spiel</li><li>Den Ball früh nehmen</li><li>Zurückweichen und zermürben</li><li>Auf den Aufschlag setzen</li><li>Den Return attackieren</li><li>Das Netz suchen</li></ul><p>Das Match läuft Spiel für Spiel auf einem animierten Platz, und du kannst den Plan jederzeit anpassen. Bei Breakbällen, Satzbällen und Matchbällen liegt es an dir: sicherer Schlag oder riskanter Schlag, jeweils mit angezeigter Erfolgsquote. Genau hier entscheidet sich, ob du ein Turnier gewinnst oder mit leeren Händen abreist.</p>"
+        },
+        {
+          "h2": "Ein Tennis Karriere Spiel mit lebendiger Welt",
+          "html": "<p>Die Tour besteht aus 1 150 generierten Spielern mit fiktiven Namen, die sich entwickeln, verletzen, älter werden und zurücktreten. Die Weltrangliste rechnet über 46 rollierende Wochen, du musst also jedes Jahr deine Punkte verteidigen. Du spielst ITF, Challenger, 250er und 500er, Masters 1000, vier Grand Slams, das Saisonfinale, den Davis Cup für dein Land und die Olympischen Spiele – auf Sand, Hartplatz und Rasen. Dazu kommen Karriere-Ereignisse rund um Sponsoren, Medien und Privatleben sowie ein Rivale, der mit dir wächst.</p>"
+        },
+        {
+          "h2": "Wie realistisch ist die Tennis-Simulation?",
+          "html": "<p>Dein Körper ist in sieben Zonen aufgeteilt – Schulter, Ellbogen, Handgelenk, Rücken, Hüfte, Knie und Knöchel –, die sich abnutzen. Dazu kommt die Frische: Wer zu viel spielt oder zu hart trainiert, verletzt sich und fällt wochenlang aus. Das Team aus Trainer, Fitnesstrainer, Physio, Mentaltrainer und Agent kostet Geld, Preisgelder und Sponsoren müssen es tragen. Mit drei Schwierigkeitsstufen (Normal, Schwer, Legende) bestimmst du, wie gnädig der Simulator mit dir umgeht.</p>"
+        },
+        {
+          "h2": "Dein Tempo, deine Simulation",
+          "html": "<p>Nicht jeder hat jeden Abend Stunden Zeit. Darum kannst du wählen: Im <b>Express-Modus</b> legst du pro Saison einen Plan fest, die Tour spielt den Rest, und du greifst nur bei den entscheidenden Matches ein – eine ganze Karriere in 10 bis 15 Minuten. In der <b>vollen Karriere</b> erlebst du alle 46 Wochen einzeln, mit Kalender, Training, Ruhewochen und Trainerstunden, die du gibst, um Geld zu verdienen. Gewechselt werden kann jederzeit. Und wer sich messen will, findet in der Tages-Challenge, in Ligen mit Freunden und in der Rangliste der echten Spieler genug Ansporn.</p>"
+        }
+      ],
+      "faq": [
+        { "q": "Ist der Tennis Simulator kostenlos?", "a": "Ja. Im Browser spielst du gratis, ohne Konto und ohne Werbung. Auf Android und bald auf dem iPhone ist die App kostenlos mit Werbung." },
+        { "q": "Steuere ich jeden einzelnen Schlag?", "a": "Nein. Du gibst Matchplan und Taktik vor und triffst bei Break-, Satz- und Matchbällen die Wahl zwischen sicherem und riskantem Schlag." },
+        { "q": "Gibt es echte Spieler und Turniere?", "a": "Nein. Alle Spieler und Namen sind erfunden, die Turnierkategorien orientieren sich aber am echten Profitennis." },
+        { "q": "Kann ich als Spielerin antreten?", "a": "Ja, die Damen-Tour ist komplett spielbar, mit Grand Slams über zwei Gewinnsätze." },
+        { "q": "Wie unterscheidet sich das von einem Actionspiel?", "a": "Es ist ein Tennis Karriere Spiel: Es geht um Planung, Training, Körper und Entscheidungen über rund zwanzig Saisons, nicht um Reaktionszeit." }
+      ]
+    },
+    "gratuit": {
+      "slug": "kostenloses-tennisspiel",
+      "title": "Kostenloses Tennisspiel online im Browser | Vamonos Tennis",
+      "description": "Kostenloses Tennisspiel online: direkt im Browser spielen, ohne Download, ohne Konto und ohne Werbung. Starte deine Profikarriere in wenigen Sekunden.",
+      "h1": "Kostenloses Tennisspiel: online spielen, ohne Download",
+      "nav": "Kostenloses Tennisspiel",
+      "intro": "<p>Ein <strong>kostenloses Tennisspiel</strong>, das du sofort starten kannst? Öffne www.vamonostennis.com, und nach ein paar Klicks bist du ein 16-jähriges Talent mit großen Träumen. Kein Download, kein Konto, keine Werbung – nur du, dein Schläger und eine Tour voller Gegner, die dir nichts schenken.</p>",
+      "sections": [
+        {
+          "h2": "Tennisspiel online: direkt im Browser loslegen",
+          "html": "<p>Vamonos Tennis läuft komplett im Browser, auf dem Rechner genauso wie auf Tablet oder Smartphone. Du musst nichts installieren und dich nirgends registrieren. Wähle einen Namen, entscheide dich für die Herren- oder Damen-Tour und such dir ein Tempo aus. Wer es eilig hat, startet eine Express-Karriere und spielt nach wenigen Sekunden.</p><ul><li>Ohne Download</li><li>Ohne Konto</li><li>Ohne Werbung im Browser</li><li>Auf Deutsch und fünf weiteren Sprachen</li></ul>"
+        },
+        {
+          "h2": "Was dich in diesem Browserspiel erwartet",
+          "html": "<p>Kein Arcade-Spaß für zwei Minuten, sondern eine ganze Laufbahn von 16 Jahren bis zum Rücktritt. Du trainierst mit den Schwerpunkten Mein Spiel, Meine Fitness, Mein Kopf und Meine Schwäche, stellst ein Team aus Trainer, Fitnesstrainer, Physio, Mentaltrainer und Agent zusammen und lebst von Preisgeldern und Sponsoren. Du kämpfst dich von ITF-Turnieren und Challengern bis zu den Masters 1000 und den vier Grand Slams hoch, spielst Davis Cup und Olympische Spiele. Die Weltrangliste mit 1 150 generierten Spielern zwingt dich, jedes Jahr deine Punkte zu verteidigen.</p>"
+        },
+        {
+          "h2": "Kostenloses Tennisspiel auch auf Android und iPhone",
+          "html": "<p>Lieber unterwegs? Die App gibt es kostenlos bei Google Play, im App Store für das iPhone folgt sie bald. In den Apps finanziert Werbung das Spiel; mit einem einmaligen Kauf „Ohne Werbung“ verschwinden die eingeblendeten Anzeigen. Wenn du willst, meldest du dich mit Apple oder Google an und sicherst deinen Fortschritt online, um auf mehreren Geräten weiterzuspielen. Pflicht ist das nicht.</p>"
+        },
+        {
+          "h2": "Jeden Tag ein Grund, wiederzukommen",
+          "html": "<p>Ein gutes Gratis-Spiel lebt von kleinen Ritualen. Bei der <b>Tages-Challenge</b> bekommen alle denselben Spieler und dieselbe Tour, und eine eigene Tagesrangliste zeigt, wer das Beste daraus gemacht hat. Es gibt eine Weltrangliste der echten Spieler, private Ligen mit Freunden über einen Code aus 6 Zeichen, 36 Abzeichen und eine Ehrentafel all deiner Karrieren. Spielen kannst du auf Deutsch, Englisch, Französisch, Spanisch, Italienisch und Portugiesisch.</p>"
+        },
+        {
+          "h2": "Kurz oder lang: Du bestimmst das Tempo",
+          "html": "<p>Manchmal hast du nur eine Kaffeepause, manchmal einen ganzen Sonntag. Im <b>Express-Modus</b> wählst du pro Saison einen Plan wie „Punkte jagen“ oder „Den Körper schonen“, die Tour erledigt den Rest, und du spielst nur die entscheidenden Matches – eine komplette Karriere in 10 bis 15 Minuten. In der <b>vollen Karriere</b> gehst du alle 46 Wochen einzeln durch und spielst jedes Match Spiel für Spiel, mit Matchplan und Entscheidungen bei Break-, Satz- und Matchbällen. Du kannst jederzeit wechseln, ohne etwas zu verlieren. So bleibt dieses Tennisspiel online genau so lang oder kurz, wie du es gerade brauchst.</p>"
+        }
+      ],
+      "faq": [
+        { "q": "Ist das Tennisspiel wirklich kostenlos?", "a": "Ja. Im Browser zahlst du nichts und siehst keine Werbung. Die Apps sind gratis mit Werbung, die du per einmaligem Kauf entfernen kannst." },
+        { "q": "Muss ich etwas herunterladen?", "a": "Nein. Im Browser startest du ohne Download. Nur wer die App möchte, lädt sie bei Google Play oder bald im App Store herunter." },
+        { "q": "Brauche ich ein Konto?", "a": "Nein. Ein Konto über Apple oder Google ist freiwillig und dient nur dazu, deinen Fortschritt online zu sichern und auf mehreren Geräten zu nutzen." },
+        { "q": "Kann ich gegen Freunde spielen?", "a": "Es gibt keinen Echtzeit-Mehrspielermodus, aber du kannst mit Freunden eine Liga gründen und dich in der Tages-Challenge messen." },
+        { "q": "Läuft das Spiel auf dem Handy?", "a": "Ja, im mobilen Browser und als App auf Android. Die iPhone-App erscheint bald im App Store." }
+      ]
+    },
+    "numero1": {
+      "slug": "guide-weltranglistenerster",
+      "title": "Weltranglistenerster werden: der Guide | Vamonos Tennis",
+      "description": "So wirst du Weltranglistenerster in Vamonos Tennis: Punkte verteidigen, Turnierplan bauen, Beläge nutzen und das richtige Team bezahlen. Konkrete Tipps.",
+      "h1": "Wie wirst du die Nummer 1 der Welt?",
+      "nav": "Nummer 1 werden",
+      "intro": "<p>Weltranglistenerster zu werden, ist das große Ziel jeder Karriere in Vamonos Tennis – und das schwerste. 1 150 Gegner wollen dasselbe, und die Rangliste vergisst nichts. Dieser Guide zeigt dir, wie du deinen Weg an die Spitze planst: vom ersten ITF-Turnier bis zu dem Moment, in dem dein Name ganz oben steht. Die Tipps gelten für Express und volle Karriere gleichermaßen.</p>",
+      "sections": [
+        {
+          "h2": "Verstehe die Rangliste: 46 rollierende Wochen",
+          "html": "<p>Die Weltrangliste zählt die Punkte der letzten 46 Wochen. Was du im Vorjahr in einer bestimmten Woche geholt hast, fällt ein Jahr später weg – es sei denn, du verteidigst es. Ein Finale bei einem Masters 1000 im Frühjahr ist also gleichzeitig ein Versprechen für das nächste Frühjahr. Schau dir vor jeder Saison an, wo deine dicken Punktepakete liegen, und plane genau dort deine beste Form ein. Umgekehrt sind Wochen, in denen du im Vorjahr früh ausgeschieden bist, eine Chance: Dort kannst du fast nur gewinnen.</p>"
+        },
+        {
+          "h2": "Baue deinen Turnierkalender klug",
+          "html": "<p>Am Anfang zählt jedes Match: ITF und Challenger bringen dich in die Hauptfelder der 250er und 500er. Sobald du dort bestehst, verschiebt sich der Fokus.</p><ul><li><b>Grand Slams und Masters 1000</b> liefern die meisten Punkte. Komm dort frisch an.</li><li><b>Das Saisonfinale</b> ist der Bonus für die Besten des Jahres.</li><li><b>Davis Cup und Olympische Spiele</b> sind Prestige, kosten aber Kraft – wäge ab.</li></ul><p>Plane bewusst Ruhewochen ein. Wer jede Woche spielt, kommt bei den großen Turnieren ausgelaugt an.</p>"
+        },
+        {
+          "h2": "Nutze die Beläge zu deinem Vorteil",
+          "html": "<p>Sand, Hartplatz und Rasen belohnen unterschiedliche Spieler. Ein offensiver Grundlinienspieler punktet auf Hartplatz, ein unermüdlicher Konterspieler auf Sand, ein Serve-and-Volley-Spieler auf Rasen. Spiele deine starken Wochen voll aus und sei auf deinem schwachen Belag nicht zu gierig: Lieber ein, zwei Turniere weglassen, als den Körper für wenige Punkte zu riskieren. Der Allrounder hat keine echte Schwäche und kann das ganze Jahr über angreifen.</p>"
+        },
+        {
+          "h2": "Investiere ins richtige Team",
+          "html": "<p>Ein guter Trainer beschleunigt deine Entwicklung, Fitnesstrainer und Physio halten deinen Körper zusammen, der Mentaltrainer hilft in engen Momenten, und der Agent bringt Sponsoren und Wildcards. Das Team ist teuer, also bau es schrittweise auf. Früh in der Karriere ist Geld knapp: Trainerstunden in der vollen Karriere oder der Express-Plan „Geld in die Kasse bringen“ verschaffen dir Luft.</p>"
+        },
+        {
+          "h2": "Wähle im Express-Modus den passenden Plan",
+          "html": "<p>Im Express-Modus entscheidest du pro Saison über die Richtung. „Punkte jagen“ maximiert deine Ranglistenpunkte, „Alles für die großen Termine“ setzt auf Grand Slams und Masters, „Auf meinen Belag setzen“ holt das Maximum aus deiner Lieblingsoberfläche. Bist du angeschlagen, ist „Den Körper schonen“ die klügere Wahl – eine verletzungsfreie Saison bringt dich langfristig weiter als Raubbau.</p>"
+        },
+        {
+          "h2": "Gewinne die entscheidenden Punkte",
+          "html": "<p>Am Ende entscheidet sich vieles bei Breakbällen, Satzbällen und Matchbällen. Lies das Gegnerprofil, wähle den passenden Matchplan und wechsle ihn, wenn es nicht läuft. Der riskante Schlag lohnt sich, wenn seine Erfolgsquote stimmt oder du nichts zu verlieren hast; mit Vorsprung reicht oft der sichere Schlag. Trainiere außerdem regelmäßig „Mein Kopf“: Das Mentale macht in diesen Momenten den Unterschied.</p><p>Vergiss auch deinen Rivalen nicht. Er steigt parallel zu dir auf und steht dir in den großen Momenten oft im Weg. Studiere sein Profil genau und such dir den Matchplan, der seine Schwächen trifft.</p>"
+        }
+      ],
+      "faq": [
+        { "q": "Wie lange dauert es, die Nummer 1 zu werden?", "a": "Das hängt von Talent, Schwierigkeit und deinen Entscheidungen ab. Mit hohem Talent ist es in einigen Saisons möglich, auf Legende ist es eine echte Herausforderung." },
+        { "q": "Warum falle ich in der Rangliste, obwohl ich gewinne?", "a": "Weil Punkte nach 46 Wochen verfallen. Hast du im Vorjahr in derselben Phase mehr geholt, verlierst du trotz Siegen Plätze." },
+        { "q": "Soll ich jede Woche ein Turnier spielen?", "a": "Nein. Zu viele Turniere zehren an Frische und Körper. Gezielte Pausen vor den großen Turnieren bringen am Ende mehr Punkte." }
+      ]
+    },
+    "style": {
+      "slug": "guide-spielstil",
+      "title": "Den richtigen Spielstil wählen: Guide | Vamonos Tennis",
+      "description": "Welcher Spielstil passt zu dir? Die 4 Stile, ihre Lieblingsbeläge, Herkunft, Lebensstil, Linkshänder und einhändige Rückhand: Unser Guide erklärt alles.",
+      "h1": "Den richtigen Spielstil wählen",
+      "nav": "Spielstil wählen",
+      "intro": "<p>Die Erstellung deines Spielers ist mehr als Kosmetik. Spielstil, Herkunft, Lebensstil und ein paar Details wie die Schlaghand bestimmen, auf welchen Belägen du glänzt, wie schnell du dich entwickelst und wo deine Grenzen liegen. Hier erfährst du, welche Kombination zu deiner Art zu spielen passt. Denn ein Spielstil, der zu deinem Turnierplan und deiner Geduld passt, bringt dich weiter als jede noch so gute Einzelwertung – und er entscheidet mit darüber, ob du eines Tages die Grand Slams auf allen drei Belägen gewinnen kannst.</p>",
+      "sections": [
+        {
+          "h2": "Die vier Spielstile im Überblick",
+          "html": "<ul><li><b>Offensiver Grundlinienspieler</b>: Druck von der Grundlinie, schnelle Punkte. Besonders stark auf Hartplatz, wo viele große Turniere stattfinden.</li><li><b>Unermüdlicher Konterspieler</b>: Läuft alles ab und zermürbt den Gegner. Auf Sand eine Macht, auf Rasen dagegen anfällig.</li><li><b>Serve-and-Volley-Spieler</b>: Aufschlag und sofort ans Netz. Auf Rasen gefürchtet, auf Sand dafür im Nachteil.</li><li><b>Allrounder</b>: Keine Schwäche und die höchste Obergrenze, aber am schwersten aufzubauen, weil er überall gut sein muss.</li></ul>"
+        },
+        {
+          "h2": "Welcher Spielstil für welchen Spielertyp?",
+          "html": "<p>Spielst du zum ersten Mal, ist der offensive Grundlinienspieler der bequemste Einstieg: Hartplatz prägt den Kalender, und du sammelst früh Punkte. Wer Geduld mag und die Sandplatzsaison liebt, wird mit dem Konterspieler glücklich. Der Serve-and-Volley-Spieler ist etwas für Spezialisten, die ihre Rasenwochen gezielt nutzen und den Rest des Jahres clever planen. Der Allrounder schließlich belohnt Erfahrung: Mit gutem Training und Geduld wird er der kompletteste Spieler der Tour.</p>"
+        },
+        {
+          "h2": "Herkunft und Lebensstil",
+          "html": "<p>Deine Ausbildung prägt den Start: Amerikanische Akademie, Familienverein, Nationales Leistungszentrum, rissiger öffentlicher Platz oder Quereinsteiger aus einem anderen Sport – jede Herkunft bringt andere Voraussetzungen mit. Beim Lebensstil wählst du zwischen <b>Mönchsleben</b>, <b>Ausgewogen</b> und <b>Die Tour leben</b>. Wer diszipliniert lebt, schont den Körper; wer das Tour-Leben in vollen Zügen genießt, zahlt dafür früher oder später einen Preis.</p>"
+        },
+        {
+          "h2": "Linkshänder und einhändige Rückhand",
+          "html": "<p>Zwei kleine Häkchen mit spürbarer Wirkung:</p><ul><li><b>Linkshändig</b>: +1 auf den Aufschlag. Ideal für Spieler, die über den Service kommen.</li><li><b>Einhändige Rückhand</b>: +1,5 auf den Volley, aber −1 beim Return. Passt hervorragend zum Serve-and-Volley-Spieler, weniger zum Konterspieler, der von guten Returns lebt.</li></ul>"
+        },
+        {
+          "h2": "Talent: deine Obergrenze",
+          "html": "<p>Das Talent in Sternen legt fest, wie weit sich dein Spieler entwickeln kann. Viele Sterne bedeuten eine hohe Decke, garantieren aber nichts: Ohne kluges Training, gesunden Körper und passenden Turnierplan bleibt Potenzial liegen. Wenig Talent macht dagegen jeden Erfolg umso süßer. Kombiniere das mit der Schwierigkeit – Normal, Schwer oder Legende –, um genau die Herausforderung zu bekommen, die du suchst.</p>"
+        },
+        {
+          "h2": "Passe deinen Stil im Match an",
+          "html": "<p>Dein Stil ist die Basis, der Matchplan die Feinjustierung. Ein Konterspieler fährt mit „Zurückweichen und zermürben“ gut, ein Serve-and-Volley-Spieler mit „Das Netz suchen“ oder „Auf den Aufschlag setzen“. Schau dir trotzdem jedes Gegnerprofil an: Manchmal ist „Den Return attackieren“ der Schlüssel gegen einen schwachen Aufschläger, und gegen einen Konterspieler kann „Den Ball früh nehmen“ ihm die Zeit rauben.</p><p>Auch das Training formt deinen Stil weiter. Mit dem Schwerpunkt „Meine Schwäche“ arbeitest du gezielt an deinem schlechtesten Attribut – besonders wichtig für den Allrounder, der nirgends abfallen darf. „Mein Spiel“ stärkt deine Schläge, „Meine Fitness“ Schnelligkeit und Ausdauer, „Mein Kopf“ das Mentale. Ein Konterspieler profitiert stark von Ausdauer, ein Serve-and-Volley-Spieler von Aufschlag und Volley, ein offensiver Grundlinienspieler von Vorhand und Rückhand. Wähle deine Schwerpunkte also passend zu deinem Stil und zu den Belägen, auf denen du Punkte holen willst.</p>"
+        }
+      ],
+      "faq": [
+        { "q": "Welcher Spielstil ist der beste?", "a": "Keiner ist objektiv der beste. Der Allrounder hat die höchste Obergrenze, ist aber am schwersten aufzubauen; die anderen drei glänzen auf ihrem Lieblingsbelag." },
+        { "q": "Lohnt sich die einhändige Rückhand?", "a": "Für Netzspieler ja, wegen +1,5 beim Volley. Wer viel über den Return kommt, verliert mit −1 eher, als er gewinnt." },
+        { "q": "Kann ich meinen Stil später ändern?", "a": "Der Stil wird bei der Erstellung festgelegt. Über Training und Matchpläne kannst du dein Spiel aber im Laufe der Karriere deutlich formen." }
+      ]
+    },
+    "corps": {
+      "slug": "guide-verletzungen-erschoepfung",
+      "title": "Erschöpfung und Verletzungen managen | Vamonos Tennis",
+      "description": "Erschöpfung und Verletzungen im Griff: So managst du Frische, sieben Körperzonen, Trainingsintensität, Ruhewochen und Physio für eine lange Karriere.",
+      "h1": "Erschöpfung und Verletzungen im Griff behalten",
+      "nav": "Verletzungen vermeiden",
+      "intro": "<p>Die größte Gefahr für deine Karriere steht nicht auf der anderen Seite des Netzes, sondern steckt in deinem eigenen Körper. In Vamonos Tennis nutzen sich Gelenke ab, die Frische schwindet, und eine Verletzung kann dich wochenlang außer Gefecht setzen. So bleibst du gesund und lange erfolgreich.</p>",
+      "sections": [
+        {
+          "h2": "Frische: dein wichtigster Wert gegen Erschöpfung",
+          "html": "<p>Die Frische zeigt, wie müde dein Spieler ist. Jedes Match und jede harte Trainingswoche zieht etwas ab. Mit wenig Frische spielst du schlechter, und das Verletzungsrisiko steigt. Behalte sie im Blick, vor allem vor Grand Slams und Masters 1000, wo lange Matches und viele Runden auf dich warten.</p>"
+        },
+        {
+          "h2": "Die sieben Körperzonen",
+          "html": "<p>Dein Körper ist in sieben Zonen aufgeteilt, die sich mit der Zeit abnutzen:</p><ul><li>Schulter</li><li>Ellbogen</li><li>Handgelenk</li><li>Rücken</li><li>Hüfte</li><li>Knie</li><li>Knöchel</li></ul><p>Ist eine Zone stark belastet, ist das ein Warnsignal. Ignorierst du es, droht eine Verletzung mit mehreren Wochen Pause – und damit verlorene Punkte, die du vielleicht hättest verteidigen müssen.</p>"
+        },
+        {
+          "h2": "Trainingsintensität klug dosieren",
+          "html": "<p>Beim Training wählst du einen Schwerpunkt – Mein Spiel, Meine Fitness, Mein Kopf oder Meine Schwäche – und eine Intensität: leicht, normal oder intensiv. Intensives Training bringt mehr Fortschritt, belastet den Körper aber deutlich stärker. Eine gute Faustregel: intensiv in Phasen ohne wichtige Turniere, leicht oder normal in den Wochen davor.</p><p>Achte dabei auf deine Körperzonen. Ist das Knie schon angeschlagen, ist eine intensive Fitnesswoche ein unnötiges Risiko. Denk langfristig: Die Abnutzung sammelt sich über die Jahre an, und was du heute zu viel belastest, fehlt dir später. Ein Spieler, der mit 30 noch gesund ist, kann die erfahrenste Phase seiner Laufbahn genießen – vorausgesetzt, er hat in jungen Jahren nicht alles verheizt.</p>"
+        },
+        {
+          "h2": "Ruhe und Physio gegen Verletzungen",
+          "html": "<p>Ruhewochen sind keine verlorene Zeit, sondern eine Investition. Sie füllen die Frische auf und geben den Körperzonen Zeit zur Erholung. Ein Physio beschleunigt das spürbar, und ein Fitnesstrainer macht deinen Körper belastbarer. Beide kosten Geld, ersparen dir aber teure Ausfälle. Auch dein Lebensstil spielt mit: Das Mönchsleben schont den Körper eher als „Die Tour leben“.</p>"
+        },
+        {
+          "h2": "Kalender und Express-Plan",
+          "html": "<p>Der beste Schutz vor Verletzungen ist ein vernünftiger Turnierplan. Lass kleinere Turniere aus, wenn du angeschlagen bist, und plane Pausen nach langen Turnierserien ein. Im Express-Modus gibt es dafür den Plan <b>„Den Körper schonen“</b>: Die Saison wird ruhiger gestaltet, damit du gesund in die nächste startest. Gerade im Herbst der Karriere kann das ein paar zusätzliche Jahre auf hohem Niveau bedeuten.</p><p>Behalte auch die Matchlänge im Hinterkopf. Lange Turnierwochen mit vielen Runden fordern mehr als ein frühes Aus, und Davis Cup oder Olympische Spiele kommen noch obendrauf. Denk daran, dass Grand Slams auf der Herren-Tour über drei Gewinnsätze gehen: Wer dort weit kommen will, braucht eine volle Frische, bevor das Turnier beginnt.</p>"
+        }
+      ],
+      "faq": [
+        { "q": "Wie lange fällt man nach einer Verletzung aus?", "a": "Je nach Schwere mehrere Wochen. In dieser Zeit kannst du nicht spielen, und Punkte aus dem Vorjahr verfallen ohne Verteidigung." },
+        { "q": "Lohnt sich intensives Training?", "a": "Ja, für schnellen Fortschritt. Kombiniere es aber mit Ruhe und Physio, sonst steigt das Verletzungsrisiko stark an." },
+        { "q": "Was hilft am schnellsten gegen Erschöpfung?", "a": "Eine Ruhewoche, idealerweise mit Physio im Team. Danach ist die Frische wieder da, und du gehst die nächsten Turniere ausgeruht an." }
+      ]
+    },
+    "rythme": {
+      "slug": "guide-express-oder-komplette-karriere",
+      "title": "Express oder komplette Karriere? | Vamonos Tennis",
+      "description": "Express oder komplette Karriere? Vergleiche beide Modi von Vamonos Tennis: eine Karriere an einem Abend oder jede Woche selbst gespielt. Finde dein Tempo.",
+      "h1": "Express oder komplette Karriere: Welcher Modus passt zu dir?",
+      "nav": "Express oder komplett",
+      "intro": "<p>Vamonos Tennis bietet zwei Tempos für dieselbe Welt: Express und die volle, also komplette Karriere. Beide nutzen dieselbe Tour, dieselbe Rangliste und dieselben Regeln. Der Unterschied liegt darin, wie viel du selbst in die Hand nimmst – und wie viel Zeit du mitbringst. Hier vergleichen wir beide Modi Punkt für Punkt, damit du weißt, welcher besser zu deinem Alltag, deiner Geduld und deiner Lust am Tüfteln passt.</p>",
+      "sections": [
+        {
+          "h2": "Express: eine ganze Karriere an einem Abend",
+          "html": "<p>Im Express-Modus legst du zu Beginn jeder Saison einen Plan fest. Die Tour spielt den Rest, und du greifst nur bei den entscheidenden Matches ein. Eine komplette Laufbahn von 16 Jahren bis zum Rücktritt dauert so 10 bis 15 Minuten. Zur Wahl stehen fünf Pläne:</p><ul><li><b>Punkte jagen</b>: maximal viele Ranglistenpunkte.</li><li><b>Alles für die großen Termine</b>: volle Konzentration auf die wichtigsten Turniere.</li><li><b>Auf meinen Belag setzen</b>: das Beste aus deiner Lieblingsoberfläche holen.</li><li><b>Geld in die Kasse bringen</b>: das Konto für Team und Reisen füllen.</li><li><b>Den Körper schonen</b>: gesund bleiben und Verletzungen vermeiden.</li></ul>"
+        },
+        {
+          "h2": "Komplette Karriere: jede Woche, jedes Match",
+          "html": "<p>In der vollen Karriere spielst du alle 46 Wochen einzeln. Du stellst deinen Kalender zusammen, entscheidest über Training und Ruhewochen und gibst Trainerstunden, um Geld zu verdienen. Jedes Match läuft Spiel für Spiel auf dem animierten Platz, mit Matchplan und Entscheidungen bei Break-, Satz- und Matchbällen. Für eine ganze Laufbahn brauchst du mehrere Stunden – dafür erlebst du jede Wendung hautnah.</p>"
+        },
+        {
+          "h2": "Express oder komplett: Welcher Modus für wen?",
+          "html": "<ul><li><b>Wenig Zeit, viel Neugier</b>: Express. Du probierst Spielstile aus und siehst schnell, wohin eine Karriere führt.</li><li><b>Tüftler und Planer</b>: volle Karriere. Hier zählt jede Woche, jeder Trainingsschwerpunkt, jede Turnierentscheidung.</li><li><b>Kurze Runde zwischendurch</b>: die Tages-Challenge, eine Express-Saison mit demselben Spieler für alle.</li></ul>"
+        },
+        {
+          "h2": "Wechseln ist jederzeit möglich",
+          "html": "<p>Du musst dich nicht für immer festlegen. Mitten in der Laufbahn kannst du vom Express-Modus zur vollen Karriere wechseln oder umgekehrt, ohne Fortschritt zu verlieren. Viele spielen die ersten Jahre im Express-Tempo und übernehmen dann die volle Kontrolle, wenn es um Grand Slams und die Nummer 1 geht. Andere lassen nach einer langen, intensiven Phase die letzten Saisons im Express-Modus ausklingen.</p>"
+        },
+        {
+          "h2": "Was in beiden Modi gleich bleibt",
+          "html": "<p>Egal, wofür du dich entscheidest: Die Grundregeln gelten immer. Jede Saison musst du die Punkte des Vorjahres verteidigen, dein Team bezahlen und darauf achten, dass sieben Körperzonen nicht zu schnell verschleißen. Die 1 150 generierten Spieler der Tour entwickeln sich in beiden Modi weiter, dein Rivale bleibt dir auf den Fersen, und Karriere-Ereignisse rund um Sponsoren, Medien und Privatleben fordern deine Entscheidung. Talent, Spielstil und Schwierigkeit wirken ebenfalls identisch. Der Express-Modus ist also keine abgespeckte Version, sondern dieselbe Karriere im Zeitraffer – und die komplette Karriere dieselbe Welt in Nahaufnahme.</p>"
+        }
+      ],
+      "faq": [
+        { "q": "Geht beim Wechsel des Modus etwas verloren?", "a": "Nein. Spieler, Rangliste, Geld und Team bleiben erhalten, du änderst nur das Tempo." },
+        { "q": "Ist Express leichter als die komplette Karriere?", "a": "Nicht unbedingt. Die Regeln sind dieselben, nur übernimmt die Tour mehr Entscheidungen. Die Schwierigkeit wählst du separat." },
+        { "q": "Kann ich im Express-Modus Matches spielen?", "a": "Ja, bei den entscheidenden Matches bekommst du die Kontrolle zurück und spielst sie selbst." }
+      ]
+    },
+    "faq": {
+      "slug": "faq",
+      "title": "FAQ: Häufige Fragen zum Tennisspiel | Vamonos Tennis",
+      "description": "Alle Antworten zu Vamonos Tennis: kostenlos, Konto, Speichern, Plattformen, Sprachen, Karrieredauer, Tages-Challenge, Ligen, Werbung und Schwierigkeit.",
+      "h1": "Häufige Fragen zu Vamonos Tennis",
+      "nav": "FAQ",
+      "intro": "<p>Hier findest du kurze Antworten auf die Fragen, die uns am häufigsten erreichen – vom Preis über das Speichern bis zu den Spielmodi.</p>",
+      "sections": [],
+      "faq": [
+        { "q": "Ist Vamonos Tennis kostenlos?", "a": "Ja. Im Browser auf www.vamonostennis.com ist das Spiel kostenlos und werbefrei. Die Apps für Android und iPhone sind ebenfalls kostenlos und werden durch Werbung finanziert." },
+        { "q": "Brauche ich ein Konto?", "a": "Nein. Du kannst sofort ohne Konto spielen. Eine Anmeldung mit Apple oder Google ist freiwillig." },
+        { "q": "Wie wird mein Fortschritt gespeichert?", "a": "Mit einem freiwilligen Konto über Apple oder Google sicherst du deinen Fortschritt online und spielst auf mehreren Geräten weiter." },
+        { "q": "Auf welchen Plattformen kann ich spielen?", "a": "Im Browser auf Computer, Tablet und Smartphone, als App bei Google Play für Android und bald im App Store für das iPhone." },
+        { "q": "In welchen Sprachen gibt es das Spiel?", "a": "Auf Deutsch, Englisch, Französisch, Spanisch, Italienisch und Portugiesisch." },
+        { "q": "Wie lange dauert eine Karriere?", "a": "Sie läuft von 16 Jahren bis zum Rücktritt, rund zwanzig Saisons. Im Express-Modus sind das 10 bis 15 Minuten, in der vollen Karriere mehrere Stunden." },
+        { "q": "Was ist die Tages-Challenge?", "a": "Jeden Tag bekommen alle denselben Spieler und dieselbe Tour. Du spielst eine Express-Saison und vergleichst dein Ergebnis in der Tagesrangliste." },
+        { "q": "Wie funktionieren Ligen mit Freunden?", "a": "Du gründest eine Liga und teilst ihren Code aus 6 Zeichen. Deine Freunde treten bei, und ihr vergleicht eure Ergebnisse. Einen Echtzeit-Mehrspielermodus gibt es nicht." },
+        { "q": "Gibt es Werbung und kann ich sie entfernen?", "a": "Im Browser gibt es keine Werbung. In den Apps entfernt ein einmaliger Kauf „Ohne Werbung“ die eingeblendeten Anzeigen." },
+        { "q": "Was ist der Unterschied zwischen Express und voller Karriere?", "a": "Im Express-Modus legst du pro Saison einen Plan fest und spielst nur die entscheidenden Matches. In der vollen Karriere steuerst du alle 46 Wochen und jedes Match selbst. Du kannst jederzeit wechseln." },
+        { "q": "Welche Schwierigkeitsstufen gibt es?", "a": "Drei: Normal, Schwer und Legende. Zusätzlich bestimmt das Talent deines Spielers, wie hoch er sich entwickeln kann." },
+        { "q": "Gibt es eine Rangliste der echten Spieler?", "a": "Ja. Neben der Weltrangliste im Spiel gibt es eine weltweite Rangliste der echten Spieler, dazu 36 Abzeichen und eine Ehrentafel aller Karrieren." }
+      ]
+    }
+  }
+}

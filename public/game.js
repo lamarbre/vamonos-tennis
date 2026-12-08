@@ -164,6 +164,8 @@ function home(){
   }
   /* Sur le site seulement : l'application existe aussi (dans l'appli, ce serait absurde).
      L'App Store s'ajoutera ici quand Apple aura validé la version iPhone. */
+  /* Les liens vers les guides : utiles sur le site, inutiles dans l'application. */
+  const hg = document.querySelector('.home-guides'); if (hg) hg.classList.toggle('hidden', !!Pub.natif);
   const zst = $('home-stores');
   if (zst) zst.innerHTML = Pub.natif ? '' : `<a class="btn btn-ghost store-lien" href="${LIEN_PLAY}" target="_blank" rel="noopener">
       <span class="store-ico" aria-hidden="true">▶</span><span><small>${TR('Disponible sur')}</small>Google Play</span></a>`;

@@ -1041,3 +1041,6 @@ body.avec-banniere{ padding-top:50px; }
 h1.home-mark{ font-size:inherit; font-weight:inherit; line-height:normal; padding:0; }
 .home-seo h2.panel-h{ margin:0; font-size:inherit; font-weight:inherit; }
 .home-seo .panel-b{ font-size:13px; line-height:1.55; color:var(--txt2); }
+.home-guides .panel-b{ font-size:13px; line-height:1.9; }
+.home-guides a{ color:var(--marque-clair); text-decoration:none; white-space:nowrap; }
+.home-guides a:hover{ text-decoration:underline; }

@@ -1,0 +1,413 @@
+{
+  "lang": "pt",
+  "ui": {
+    "play_now": "Jogar grátis agora",
+    "guides_title": "Guias e dicas",
+    "home_label": "Início",
+    "read_also": "Leia também",
+    "faq_title": "Perguntas frequentes",
+    "breadcrumb_home": "Vamonos Tennis",
+    "free_badge": "Grátis · Navegador · Android · iPhone"
+  },
+  "pages": {
+    "manager": {
+      "slug": "tennis-manager",
+      "title": "Tennis Manager: gerencie sua carreira | Vamonos Tennis",
+      "description": "Tennis manager grátis: crie seu jogador, monte a equipe, escolha os torneios e chegue ao topo do ranking. Jogue no navegador, sem download e sem cadastro.",
+      "h1": "Tennis Manager: o jogo de gerenciamento de tênis em que você é o jogador",
+      "nav": "Tennis manager",
+      "intro": "<p>Procurando um <b>tennis manager</b> diferente de tudo o que já jogou? No Vamonos Tennis você não administra um clube nem uma academia: você é o próprio tenista. Aos 16 anos, com poucos pontos no ranking e muita ambição, você decide onde jogar, como treinar, quem contratar e quando parar para descansar. Cada escolha pesa no ranking, na conta bancária e no corpo, até a aposentadoria, umas vinte temporadas depois.</p><p>É um jogo de gerenciamento de tênis gratuito que roda direto no navegador, sem download, sem conta obrigatória e sem anúncios no site.</p>",
+      "sections": [
+        {
+          "h2": "Um tennis manager em que você entra em quadra",
+          "html": "<p>Tudo começa com a criação do jogador. Você escolhe entre quatro estilos de jogo, uma formação de origem (da Academia americana à Quadra pública rachada), um estilo de vida e alguns detalhes que mudam tudo, como ser canhoto ou jogar com backhand de uma mão. O talento, em estrelas, define até onde você pode evoluir.</p><p>Depois, são oito atributos para desenvolver ao longo da carreira:</p><ul><li>saque e devolução;</li><li>forehand, backhand e voleio;</li><li>velocidade e resistência;</li><li>mental, decisivo nos pontos importantes.</li></ul>"
+        },
+        {
+          "h2": "Calendário, equipe e dinheiro: o lado gestão",
+          "html": "<p>Na Carreira completa, a temporada tem 46 semanas e você planeja cada uma delas. Torneios ITF e Challenger para começar, depois as categorias 250 e 500, os Masters 1000, os quatro Grand Slams, o Masters de fim de ano, a Copa Davis por seleções e os Jogos Olímpicos. Tudo isso em três pisos: saibro, quadra dura e grama.</p><p>Para crescer, você monta uma equipe: treinador, preparador físico, fisioterapeuta, preparador mental e um agente que traz patrocinadores e convites. Só que a equipe custa caro. Prêmios, patrocínios e até as aulas que você dá nas semanas livres mantêm as contas no azul. Neste tennis manager, cuidar do dinheiro faz parte do jogo tanto quanto ganhar partidas.</p>"
+        },
+        {
+          "h2": "Um circuito vivo com 1.150 adversários",
+          "html": "<p>Você nunca joga sozinho. O circuito reúne 1.150 jogadores gerados, com nomes fictícios, que evoluem, se machucam, envelhecem e se aposentam enquanto a sua carreira avança. O ranking mundial é calculado sobre 46 semanas corridas: os pontos do ano anterior precisam ser defendidos, senão você despenca.</p><p>No caminho aparecem eventos de carreira com escolhas narrativas (patrocinadores, imprensa, vida pessoal, rivalidades) e um rival que cresce junto com você, temporada após temporada.</p>"
+        },
+        {
+          "h2": "Partidas decididas nos momentos de pressão",
+          "html": "<p>Antes de cada partida, você consulta a ficha do adversário e define um plano de jogo: Jogo equilibrado, Pegar a bola cedo, Recuar e desgastar, Apostar no saque, Agredir na devolução ou Buscar a rede. Dá para mudar de plano no meio do jogo.</p><p>A partida avança game a game numa quadra animada. Nos momentos decisivos, como break points, set points e match points, é você quem escolhe: golpe seguro ou golpe arriscado, com a porcentagem de acerto na tela.</p>"
+        },
+        {
+          "h2": "Dois ritmos para o seu jogo de gerenciamento de tênis",
+          "html": "<p>No modo <b>Expresso</b>, você escolhe um plano por temporada, o circuito faz o resto e você só joga as partidas decisivas: uma carreira inteira leva de 10 a 15 minutos. Na <b>Carreira completa</b>, você vive as 46 semanas uma a uma, por várias horas. E pode trocar de ritmo no meio da carreira quando quiser.</p>"
+        }
+      ],
+      "faq": [
+        {
+          "q": "O Vamonos Tennis é um tennis manager gratuito?",
+          "a": "Sim. No site ele é totalmente grátis, sem anúncios e sem cadastro. Os aplicativos para Android e iPhone também são gratuitos, com anúncios que podem ser removidos com uma compra única."
+        },
+        {
+          "q": "Eu gerencio um clube ou um jogador?",
+          "a": "Um jogador: você mesmo. Você cuida da carreira de um único tenista, do calendário à equipe, passando pelo treino e pelas partidas."
+        },
+        {
+          "q": "Preciso baixar alguma coisa?",
+          "a": "Não. O jogo roda no navegador, no computador ou no celular. Se preferir, também existe o aplicativo para Android, e o de iPhone chega em breve."
+        },
+        {
+          "q": "Dá para jogar no circuito feminino?",
+          "a": "Sim. Você escolhe entre o circuito masculino, com Grand Slams em melhor de cinco sets, e o feminino, em melhor de três sets."
+        },
+        {
+          "q": "Existe modo multijogador?",
+          "a": "Não há partidas em tempo real contra outras pessoas, mas você pode disputar o desafio do dia, aparecer no ranking mundial dos jogadores reais e criar ligas com amigos."
+        }
+      ]
+    },
+    "simulateur": {
+      "slug": "simulador-de-tenis",
+      "title": "Simulador de tênis: carreira completa | Vamonos Tennis",
+      "description": "Simulador de tênis grátis: viva uma carreira profissional dos 16 anos à aposentadoria, com ranking, lesões e Grand Slams. Jogue no navegador ou no celular.",
+      "h1": "Simulador de tênis: viva uma carreira profissional do início ao fim",
+      "nav": "Simulador de tênis",
+      "intro": "<p>O Vamonos Tennis é um <b>simulador de tênis</b> focado em tudo o que acontece dentro e fora da quadra durante uma carreira inteira. Você cria um tenista de 16 anos e o acompanha por umas vinte temporadas: primeiros torneios, primeiros títulos, lesões, patrocinadores, rivalidades e, se tudo der certo, o topo do ranking mundial.</p><p>Não é um jogo de reflexo: é um jogo de carreira de tênis em que as decisões contam mais que os dedos. E é grátis, direto no navegador.</p>",
+      "sections": [
+        {
+          "h2": "Um simulador de tênis com circuito vivo",
+          "html": "<p>O coração da simulação é o circuito. São 1.150 jogadores gerados, com nomes fictícios, que progridem, se machucam, envelhecem e se aposentam. Ninguém fica parado esperando você: um juvenil desconhecido pode virar ameaça em duas temporadas.</p><p>O ranking mundial funciona com 46 semanas corridas. Os pontos conquistados há um ano saem da conta, então é preciso defender cada resultado. O calendário reúne ITF, Challenger, torneios 250 e 500, Masters 1000, quatro Grand Slams, Masters de fim de ano, Copa Davis e Jogos Olímpicos, em saibro, quadra dura e grama.</p>"
+        },
+        {
+          "h2": "Um corpo que sente cada temporada",
+          "html": "<p>Seu jogador tem sete zonas do corpo que se desgastam: ombro, cotovelo, punho, costas, quadril, joelho e tornozelo. O frescor cai com as partidas e os treinos intensos, e uma lesão pode deixar você semanas fora do circuito. Descanso e fisioterapeuta ajudam, mas ninguém escapa de pagar a conta de um calendário exagerado.</p><ul><li>treino leve, normal ou intenso: mais ganho, mais carga;</li><li>quatro eixos de treino: Meu jogo, Meu físico, Minha cabeça e Meu ponto fraco;</li><li>oito atributos, do saque ao mental.</li></ul>"
+        },
+        {
+          "h2": "Partidas simuladas game a game",
+          "html": "<p>Cada partida é simulada game a game numa quadra animada. Antes de entrar, você estuda a ficha do adversário e escolhe um plano: Jogo equilibrado, Pegar a bola cedo, Recuar e desgastar, Apostar no saque, Agredir na devolução ou Buscar a rede. Se não estiver funcionando, dá para mudar durante a partida.</p><p>Nos break points, set points e match points, a simulação para e passa a bola para você: golpe seguro ou arriscado, com a chance de sucesso exibida. É aí que se ganham os títulos.</p>"
+        },
+        {
+          "h2": "Um jogo de simulação de tênis com histórias",
+          "html": "<p>Além dos números, a carreira tem narrativa. Eventos com escolhas aparecem pelo caminho: uma proposta de patrocínio, uma polêmica com a imprensa, um dilema na vida pessoal. E há um rival que evolui ao mesmo tempo que você e cruza o seu caminho nos grandes torneios.</p><p>Com a equipe certa (treinador, preparador físico, fisioterapeuta, preparador mental e agente) e boa gestão do dinheiro, este simulador de tênis deixa você construir a carreira dos seus sonhos.</p>"
+        },
+        {
+          "h2": "Do modo Expresso à Carreira completa",
+          "html": "<p>Quer uma carreira numa noite? O modo <b>Expresso</b> resolve em 10 a 15 minutos: um plano por temporada e só as partidas decisivas. Prefere controlar tudo? A <b>Carreira completa</b> leva várias horas, semana a semana, com treino, descanso e aulas para ganhar dinheiro. Você pode alternar entre os dois a qualquer momento.</p>"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Que tipo de simulador de tênis é o Vamonos Tennis?",
+          "a": "Um simulador de carreira: você controla as decisões de um tenista profissional (calendário, treino, equipe, táticas) e as partidas são simuladas, com suas escolhas nos pontos decisivos."
+        },
+        {
+          "q": "Os jogadores e torneios são reais?",
+          "a": "Não. Os 1.150 jogadores têm nomes fictícios e os torneios seguem as categorias do circuito profissional, sem usar nomes oficiais."
+        },
+        {
+          "q": "Quanto tempo dura uma carreira?",
+          "a": "Dos 16 anos até a aposentadoria, umas vinte temporadas. No modo Expresso, isso leva de 10 a 15 minutos; na Carreira completa, várias horas."
+        },
+        {
+          "q": "Posso jogar no celular?",
+          "a": "Sim, pelo navegador ou pelo aplicativo Android. A versão para iPhone chega em breve na App Store."
+        },
+        {
+          "q": "Existem níveis de dificuldade?",
+          "a": "Sim, três: Normal, Difícil e Lenda. Na dificuldade Lenda, cada erro de planejamento custa caro."
+        }
+      ]
+    },
+    "gratuit": {
+      "slug": "jogo-de-tenis-gratis",
+      "title": "Jogo de tênis grátis no navegador | Vamonos Tennis",
+      "description": "Jogo de tênis grátis e online: carreira profissional no navegador, sem download, sem conta e sem anúncios. Também no Android. Comece sua carreira agora.",
+      "h1": "Jogo de tênis grátis e online, direto no navegador",
+      "nav": "Jogo de tênis grátis",
+      "intro": "<p>Quer um <b>jogo de tênis grátis</b> para abrir agora, sem instalar nada? O Vamonos Tennis roda no navegador do computador, do tablet ou do celular. Não precisa baixar, não precisa criar conta e, no site, não tem anúncio nenhum. Você entra, cria seu jogador e começa a carreira em menos de um minuto.</p>",
+      "sections": [
+        {
+          "h2": "Um jogo de tênis online sem download",
+          "html": "<p>Basta abrir o site e clicar em jogar. Como é um jogo de tênis online feito para o navegador, ele funciona em praticamente qualquer aparelho, sem ocupar espaço e sem atualização para baixar. Se você gosta de jogar no celular, também pode instalar o aplicativo Android pelo Google Play; a versão para iPhone chega em breve à App Store.</p><p>Nos aplicativos, o jogo também é gratuito, com anúncios. Uma compra única, “Sem anúncios”, remove os anúncios obrigatórios para sempre.</p>"
+        },
+        {
+          "h2": "O que você faz neste jogo de tênis grátis",
+          "html": "<p>Você é um tenista profissional, dos 16 anos à aposentadoria. Escolhe o estilo de jogo, monta o calendário, treina, contrata a equipe e disputa partidas game a game numa quadra animada. Nos break points e match points, decide entre um golpe seguro e um arriscado, vendo a porcentagem de acerto de cada um.</p><ul><li>1.150 adversários que evoluem, se machucam e se aposentam;</li><li>ITF, Challenger, 250, 500, Masters 1000 e quatro Grand Slams;</li><li>Copa Davis, Jogos Olímpicos e Masters de fim de ano;</li><li>saibro, quadra dura e grama;</li><li>circuito masculino ou feminino;</li><li>eventos de carreira e um rival que cresce junto com você.</li></ul>"
+        },
+        {
+          "h2": "Conta opcional para salvar sua carreira",
+          "html": "<p>Você não precisa de conta para jogar. Se quiser salvar o progresso online e continuar a carreira em outro aparelho, pode entrar com Apple ou Google. É só isso: a conta serve para salvar e sincronizar, nada mais. Sem formulário, sem e-mail de confirmação, sem complicação.</p>"
+        },
+        {
+          "h2": "Um jogo de tênis online para voltar todo dia",
+          "html": "<p>Além da carreira, o jogo tem conteúdo diário. O <b>desafio do dia</b> dá o mesmo jogador e o mesmo circuito para todo mundo, com um ranking do dia. Há também o ranking mundial dos jogadores reais, ligas entre amigos com um código de 6 caracteres, 36 badges para desbloquear e um histórico com todas as suas carreiras.</p><p>Não existem partidas multijogador em tempo real: a competição acontece pelos resultados.</p>"
+        },
+        {
+          "h2": "Rápido ou profundo, você escolhe",
+          "html": "<p>Pouco tempo? O modo <b>Expresso</b> fecha uma carreira em 10 a 15 minutos, com um plano por temporada e só as partidas decisivas. Tempo de sobra? A <b>Carreira completa</b> leva várias horas, semana a semana, com treinos, descanso e aulas para ganhar dinheiro. E você pode trocar de modo no meio do caminho. O jogo está disponível em português, inglês, espanhol, francês, alemão e italiano.</p>"
+        }
+      ],
+      "faq": [
+        {
+          "q": "O jogo é mesmo grátis?",
+          "a": "Sim. No site, é 100% gratuito e sem anúncios. Nos aplicativos, é gratuito com anúncios, e uma compra única “Sem anúncios” remove os anúncios obrigatórios."
+        },
+        {
+          "q": "Preciso fazer download?",
+          "a": "Não. É um jogo de tênis sem download que roda no navegador. O aplicativo Android é opcional."
+        },
+        {
+          "q": "Preciso criar uma conta?",
+          "a": "Não. A conta, com Apple ou Google, é opcional e serve apenas para salvar a carreira online e jogar em vários aparelhos."
+        },
+        {
+          "q": "Funciona no celular?",
+          "a": "Sim, no navegador do celular ou no aplicativo Android. A versão para iPhone chega em breve."
+        },
+        {
+          "q": "Posso jogar contra amigos?",
+          "a": "Não em tempo real, mas você pode criar uma liga entre amigos com um código de 6 caracteres e comparar resultados, além de disputar o desafio do dia."
+        }
+      ]
+    },
+    "numero1": {
+      "slug": "guia-numero-1-do-mundo",
+      "title": "Como ser número 1 do mundo: guia | Vamonos Tennis",
+      "description": "Como chegar a número 1 do mundo no Vamonos Tennis: defenda seus pontos, monte o calendário certo, use os pisos a seu favor e invista na equipe. Confira.",
+      "h1": "Como se tornar número 1 do mundo no Vamonos Tennis",
+      "nav": "Chegar a número 1",
+      "intro": "<p>Chegar a <b>número 1 do mundo</b> é o grande objetivo de qualquer carreira no Vamonos Tennis. Mas com 1.150 adversários evoluindo ao mesmo tempo que você, talento não basta: é preciso planejar. Este guia reúne dicas concretas para subir no ranking e, principalmente, para se manter lá em cima.</p>",
+      "sections": [
+        {
+          "h2": "Entenda o ranking de 46 semanas",
+          "html": "<p>O ranking mundial é calculado sobre 46 semanas corridas. Na prática, os pontos que você conquistou em um torneio saem da conta um ano depois. Se você foi campeão de um Masters 1000 na temporada passada e perde na estreia este ano, a queda é enorme.</p><ul><li>Antes de cada temporada, veja quais torneios renderam mais pontos no ano anterior.</li><li>Priorize defender esses resultados, mesmo que outro torneio pareça mais atraente.</li><li>Use as semanas em que você tem pouco a defender para descansar ou somar pontos extras.</li></ul>"
+        },
+        {
+          "h2": "Monte um calendário inteligente",
+          "html": "<p>No começo, os torneios ITF e Challenger são o seu caminho. Ganhar partidas ali vale mais do que levar pancada em chaves grandes. À medida que o ranking sobe, entram os 250 e 500, depois os Masters 1000 e os Grand Slams, que distribuem a maior parte dos pontos.</p><p>Não jogue tudo. Um calendário lotado derruba o frescor e abre caminho para lesões, e uma lesão longa custa muito mais pontos do que um torneio pulado. Reserve semanas de descanso antes dos grandes eventos.</p>"
+        },
+        {
+          "h2": "Jogue a favor do seu piso",
+          "html": "<p>Cada estilo tem seu terreno ideal: o Atacante de fundo de quadra brilha na quadra dura, o Contra-atacador incansável no saibro e o Sacador-voleador na grama. Concentre esforços nas temporadas do seu piso favorito e seja mais seletivo nas outras. Quem chega a número 1 do mundo costuma somar muitos pontos onde é forte e perder pouco onde é fraco.</p><p>No modo Expresso, o plano “Apostar no meu piso” faz exatamente isso por você.</p>"
+        },
+        {
+          "h2": "Invista na equipe no momento certo",
+          "html": "<p>Treinador, preparador físico, fisioterapeuta, preparador mental e agente fazem diferença, mas custam caro. No início da carreira, o dinheiro é curto: dar aulas nas semanas livres e escolher bem os torneios ajuda a pagar as contas. Conforme os prêmios e patrocinadores aparecem, reforce a equipe.</p><ul><li>O treinador acelera a evolução dos atributos.</li><li>Preparador físico e fisioterapeuta protegem o corpo.</li><li>O preparador mental pesa nos pontos decisivos.</li><li>O agente traz patrocínios e convites para torneios.</li></ul>"
+        },
+        {
+          "h2": "Ganhe os pontos que importam",
+          "html": "<p>Nas partidas, estude a ficha do adversário e escolha o plano de jogo que explora o ponto fraco dele. Contra um sacador forte, Agredir na devolução pode quebrar o ritmo; contra quem erra sob pressão, Recuar e desgastar funciona bem. Nos break points e match points, avalie a porcentagem: o golpe arriscado só vale a pena quando a recompensa justifica.</p>"
+        },
+        {
+          "h2": "Escolha o plano Expresso certo para ser número 1 do mundo",
+          "html": "<p>Se você joga no modo Expresso, o plano de temporada guia o circuito. “Caçar pontos” é o mais direto para subir no ranking. “Tudo pelos grandes eventos” mira Grand Slams e Masters 1000. “Fazer caixa” ajuda a financiar a equipe, e “Preservar o corpo” é a escolha sábia depois de uma lesão. Alterne conforme a fase da carreira para chegar ao topo e, principalmente, permanecer lá.</p>"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Quanto tempo leva para chegar a número 1 do mundo?",
+          "a": "Depende do talento, do estilo e da dificuldade. Com bom planejamento, dá para chegar ao topo no meio da carreira; na dificuldade Lenda, o caminho é bem mais longo."
+        },
+        {
+          "q": "Por que caí no ranking mesmo sem perder?",
+          "a": "Porque os pontos do ano anterior expiram após 46 semanas. Se você não jogou ou não repetiu o resultado, esses pontos saem da sua conta."
+        },
+        {
+          "q": "Vale a pena jogar todos os torneios?",
+          "a": "Não. Excesso de partidas derruba o frescor e aumenta o risco de lesão. É melhor escolher torneios que rendem pontos e respeitar as pausas."
+        }
+      ]
+    },
+    "style": {
+      "slug": "guia-estilo-de-jogo",
+      "title": "Como escolher seu estilo de jogo | Vamonos Tennis",
+      "description": "Atacante, contra-atacador, sacador-voleador ou completo? Saiba como escolher seu estilo de jogo, formação, estilo de vida e talento no Vamonos Tennis.",
+      "h1": "Como escolher o seu estilo de jogo no Vamonos Tennis",
+      "nav": "Estilo de jogo",
+      "intro": "<p>A criação do jogador define boa parte da sua carreira. O <b>estilo de jogo</b>, a formação de origem, o estilo de vida e alguns detalhes técnicos mudam os pisos em que você vai brilhar e o tipo de calendário que deve montar. Veja como acertar na escolha.</p>",
+      "sections": [
+        {
+          "h2": "Os quatro estilos de jogo",
+          "html": "<ul><li><b>Atacante de fundo de quadra</b>: domina a troca de bolas com golpes pesados e rende o máximo na quadra dura, o piso mais presente no calendário. Uma escolha segura para começar.</li><li><b>Contra-atacador incansável</b>: devolve tudo, desgasta o adversário e é muito forte no saibro. Em compensação, sofre na grama, onde os pontos são curtos.</li><li><b>Sacador-voleador</b>: saque potente e subida à rede. É temível na grama, mas sofre no saibro, onde a bola fica mais lenta.</li><li><b>Jogador completo</b>: não tem ponto fraco e possui o teto mais alto de todos, mas é o mais difícil de construir, porque precisa evoluir em todos os atributos.</li></ul>"
+        },
+        {
+          "h2": "Estilo de jogo e pisos: pense no calendário",
+          "html": "<p>Seu estilo de jogo determina onde você deve concentrar esforços. Um Contra-atacador incansável vai somar muitos pontos na temporada de saibro e pode ser seletivo na grama. Um Sacador-voleador faz o contrário. Já o Atacante de fundo de quadra aproveita a maior parte do ano em quadra dura.</p><p>O Jogador completo é versátil e pode disputar tudo, mas sua evolução é lenta no início. Se você quer resultados rápidos, comece com um estilo especializado; se quer o teto mais alto a longo prazo, aposte no completo.</p><p>Lembre também que o circuito pode ser masculino, com Grand Slams em melhor de cinco sets, ou feminino, em melhor de três: partidas longas valorizam ainda mais a resistência.</p>"
+        },
+        {
+          "h2": "Formação de origem",
+          "html": "<p>De onde vem o seu jogador muda o ponto de partida. Há cinco opções:</p><ul><li>Academia americana;</li><li>Clube da família;</li><li>Centro nacional;</li><li>Quadra pública rachada;</li><li>Vindo de outro esporte.</li></ul><p>Cada uma dá uma base diferente. Escolha a que combina com a história que você quer contar e com o estilo de jogo escolhido.</p>"
+        },
+        {
+          "h2": "Estilo de vida",
+          "html": "<p>A higiene de vida também conta. <b>Vida de monge</b> privilegia a disciplina e o corpo, <b>Equilibrado</b> é o meio-termo, e <b>Viver o circuito</b> aproveita tudo o que a vida de tenista oferece, com as consequências que isso traz. Pense no tamanho do calendário que você pretende jogar: quem vai encarar muitas semanas seguidas precisa cuidar do corpo.</p><p>Não existe escolha errada, mas existe escolha coerente: um Contra-atacador incansável que pretende jogar toda a temporada de saibro, semana após semana, vai agradecer por uma rotina mais regrada.</p>"
+        },
+        {
+          "h2": "Canhoto e backhand de uma mão",
+          "html": "<p>Dois detalhes técnicos fazem diferença:</p><ul><li><b>Canhoto</b>: ganha +1 no saque. Um bônus valioso, principalmente para sacadores.</li><li><b>Backhand de uma mão</b>: +1,5 no voleio, mas −1 na devolução. Combina muito bem com o Sacador-voleador, que vive na rede.</li></ul><p>Um Sacador-voleador canhoto e com backhand de uma mão, por exemplo, reúne vantagens que fazem muita diferença na grama.</p>"
+        },
+        {
+          "h2": "Talento e dificuldade",
+          "html": "<p>O talento, medido em estrelas, é o teto de evolução do jogador. Mais estrelas significam mais margem para crescer ao longo das temporadas. Some a isso o nível de dificuldade (Normal, Difícil ou Lenda) e você define o tamanho do desafio. Para a primeira carreira, um bom talento no Normal ajuda a entender o jogo; na Lenda, cada escolha da criação pesa muito mais.</p>"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Qual é o melhor estilo de jogo para iniciantes?",
+          "a": "O Atacante de fundo de quadra, porque é forte na quadra dura, o piso mais comum no calendário, e tem uma evolução mais simples de entender."
+        },
+        {
+          "q": "O Jogador completo é sempre a melhor escolha?",
+          "a": "Não necessariamente. Ele não tem fraquezas e tem o teto mais alto, mas é o mais difícil de construir e evolui mais devagar no começo."
+        },
+        {
+          "q": "Vale a pena escolher backhand de uma mão?",
+          "a": "Sim, se você joga muito na rede: o voleio ganha +1,5. A devolução perde 1 ponto, então pense duas vezes com um Contra-atacador."
+        }
+      ]
+    },
+    "corps": {
+      "slug": "guia-lesoes-cansaco",
+      "title": "Lesões e cansaço: guia do corpo | Vamonos Tennis",
+      "description": "Aprenda a controlar o cansaço e evitar lesões no Vamonos Tennis: frescor, 7 zonas do corpo, intensidade do treino, descanso, fisioterapeuta e calendário.",
+      "h1": "Como controlar o cansaço e evitar lesões",
+      "nav": "Lesões e cansaço",
+      "intro": "<p>Uma carreira longa se constrói com um corpo inteiro. No Vamonos Tennis, o <b>cansaço</b> e as <b>lesões</b> são tão importantes quanto o ranking: uma contusão séria pode deixar você semanas fora e custar os pontos que estava defendendo. Veja como cuidar do seu jogador.</p>",
+      "sections": [
+        {
+          "h2": "O frescor: seu medidor de cansaço",
+          "html": "<p>O frescor indica quanto o jogador está descansado. Ele cai a cada partida, a cada semana de treino intenso e a cada sequência de torneios. Um jogador sem frescor rende menos em quadra e fica mais exposto a lesões. Fique de olho nesse número antes de se inscrever em mais um torneio.</p><p>Chegar descansado a um grande torneio vale muitas vezes mais do que uma semana extra de treino.</p>"
+        },
+        {
+          "h2": "As 7 zonas do corpo",
+          "html": "<p>O desgaste é acompanhado por zona:</p><ul><li>ombro;</li><li>cotovelo;</li><li>punho;</li><li>costas;</li><li>quadril;</li><li>joelho;</li><li>tornozelo.</li></ul><p>Cada zona acumula desgaste ao longo das temporadas. Quando uma delas está no limite, o risco de lesão aumenta muito, e uma lesão significa semanas de afastamento. Por isso, acompanhar o estado de cada zona é tão importante quanto olhar o ranking.</p>"
+        },
+        {
+          "h2": "Intensidade do treino: a dose certa",
+          "html": "<p>Na Carreira completa, você escolhe o eixo de treino (Meu jogo, Meu físico, Minha cabeça ou Meu ponto fraco) e a intensidade: leve, normal ou intensa. O treino intenso traz mais ganho, mas também mais carga sobre o corpo.</p><ul><li>Use o treino intenso em semanas sem torneio e com frescor alto.</li><li>Prefira o leve ou o normal entre dois torneios seguidos.</li><li>Depois de uma lesão, volte de forma gradual.</li></ul>"
+        },
+        {
+          "h2": "Descanso e fisioterapeuta contra as lesões",
+          "html": "<p>Descansar também é jogar. Uma semana de repouso recupera o frescor e alivia as zonas desgastadas. O fisioterapeuta da sua equipe ajuda nessa recuperação e a manter o corpo funcionando. É um gasto que se paga: cada lesão evitada são semanas de pontos e prêmios garantidos.</p><p>Pense na equipe como um investimento de longo prazo. No início, quando o dinheiro é curto, descanse mais e escolha bem os torneios; assim que os prêmios e patrocínios aparecerem, contratar um fisioterapeuta e um preparador físico deve estar entre as prioridades.</p>"
+        },
+        {
+          "h2": "Um calendário que protege o corpo",
+          "html": "<p>Evitar lesões começa no planejamento. Não encadeie muitos torneios seguidos, reserve pausas antes dos Grand Slams e dos Masters 1000 e saiba abrir mão de um evento menor quando o corpo pede. No modo Expresso, o plano <b>Preservar o corpo</b> é feito para isso: ideal depois de uma lesão ou quando o cansaço começa a pesar.</p><p>O estilo de vida escolhido na criação, como Vida de monge ou Viver o circuito, também conta na hora de pensar na sua rotina.</p>"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Como saber se meu jogador está perto de se machucar?",
+          "a": "Observe o frescor e o desgaste das 7 zonas do corpo. Frescor baixo e uma zona muito desgastada indicam risco alto: hora de descansar."
+        },
+        {
+          "q": "O fisioterapeuta vale o investimento?",
+          "a": "Sim, principalmente quando você joga um calendário cheio. Ele ajuda na recuperação e a evitar semanas de afastamento."
+        },
+        {
+          "q": "Treinar no intenso é sempre melhor?",
+          "a": "Não. O ganho é maior, mas a carga no corpo também. Alterne as intensidades conforme o frescor e o calendário."
+        }
+      ]
+    },
+    "rythme": {
+      "slug": "guia-expresso-ou-carreira-completa",
+      "title": "Expresso ou carreira completa? | Vamonos Tennis",
+      "description": "Expresso ou carreira completa: qual modo escolher no Vamonos Tennis? Compare duração, controle e diversão e descubra o ritmo ideal para a sua carreira.",
+      "h1": "Expresso ou carreira completa: qual modo escolher?",
+      "nav": "Expresso ou completa",
+      "intro": "<p>O Vamonos Tennis oferece dois ritmos de jogo: o modo <b>Expresso</b> e a <b>Carreira completa</b>. Os dois contam a mesma história, de um tenista de 16 anos até a aposentadoria, mas de formas bem diferentes. Veja qual combina mais com você.</p>",
+      "sections": [
+        {
+          "h2": "O modo Expresso: uma carreira numa noite",
+          "html": "<p>No Expresso, você escolhe um plano por temporada e o circuito faz o resto. Você só entra em quadra nas partidas decisivas. Resultado: uma carreira inteira em 10 a 15 minutos.</p><p>Os planos disponíveis são:</p><ul><li><b>Caçar pontos</b>: foco total no ranking;</li><li><b>Tudo pelos grandes eventos</b>: mira os maiores torneios;</li><li><b>Apostar no meu piso</b>: concentra-se no piso favorito;</li><li><b>Fazer caixa</b>: prioriza o dinheiro;</li><li><b>Preservar o corpo</b>: poupa o físico para evitar lesões.</li></ul>"
+        },
+        {
+          "h2": "A Carreira completa: controle total",
+          "html": "<p>Na Carreira completa, você vive as 46 semanas da temporada uma a uma. Monta o calendário, escolhe entre treino, descanso ou aulas para ganhar dinheiro, contrata a equipe e joga cada partida game a game, com plano de jogo e decisões nos pontos importantes. Uma carreira leva várias horas, e cada temporada tem suas próprias histórias.</p><p>É também o modo em que a gestão aparece por inteiro: você acompanha o frescor, o desgaste das sete zonas do corpo, o saldo bancário e a evolução dos oito atributos. Cada escolha de calendário tem consequências que você sente semanas depois.</p>"
+        },
+        {
+          "h2": "Expresso ou carreira completa: as diferenças",
+          "html": "<ul><li><b>Duração</b>: 10 a 15 minutos no Expresso, várias horas na Carreira completa.</li><li><b>Controle</b>: um plano por temporada contra decisões semana a semana.</li><li><b>Partidas</b>: só as decisivas no Expresso, todas na Carreira completa.</li><li><b>Gestão</b>: no Expresso, o circuito cuida dos detalhes; na Carreira completa, treino, equipe e dinheiro estão nas suas mãos.</li></ul>"
+        },
+        {
+          "h2": "Para quem é cada modo",
+          "html": "<p>Escolha o <b>Expresso</b> se você tem pouco tempo, quer testar estilos de jogo diferentes ou gosta de fechar várias carreiras seguidas para encher o histórico e desbloquear badges. Escolha a <b>Carreira completa</b> se gosta de planejar cada detalhe, acompanhar a evolução do corpo e dos atributos e viver a carreira como um verdadeiro jogo de gerenciamento de tênis.</p>"
+        },
+        {
+          "h2": "O melhor dos dois mundos",
+          "html": "<p>A boa notícia é que você não precisa escolher para sempre: dá para trocar de ritmo no meio da carreira. Você pode começar no Expresso para passar rápido pelos anos de ITF e Challenger e mudar para a Carreira completa quando chegar aos grandes torneios. Ou fazer o contrário: viver os anos de glória em detalhe e acelerar o fim da carreira.</p><p>Os dois ritmos compartilham o mesmo circuito vivo, e o mesmo ranking de 46 semanas. Seja qual for a sua escolha, cada carreira entra no histórico de todas as suas carreiras. O importante é jogar no ritmo que combina com o seu dia.</p>"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Posso mudar de modo durante a carreira?",
+          "a": "Sim. Você pode passar do Expresso para a Carreira completa, ou o contrário, durante a carreira."
+        },
+        {
+          "q": "Qual modo é melhor para começar?",
+          "a": "O Expresso é ótimo para conhecer o jogo em poucos minutos. Depois, a Carreira completa mostra toda a profundidade da gestão."
+        },
+        {
+          "q": "No Expresso eu também jogo partidas?",
+          "a": "Sim, mas apenas as decisivas. O restante da temporada é simulado de acordo com o plano que você escolheu."
+        }
+      ]
+    },
+    "faq": {
+      "slug": "perguntas-frequentes",
+      "title": "Perguntas frequentes | Vamonos Tennis",
+      "description": "Perguntas frequentes sobre o Vamonos Tennis: é grátis? Precisa de conta? Como salvar, em quais plataformas, desafio do dia, ligas e compra sem anúncios.",
+      "h1": "Perguntas frequentes sobre o Vamonos Tennis",
+      "nav": "Perguntas frequentes",
+      "intro": "<p>Tudo o que você precisa saber antes de começar a sua carreira no Vamonos Tennis, o jogo de carreira de tênis gratuito.</p>",
+      "sections": [],
+      "faq": [
+        {
+          "q": "O Vamonos Tennis é grátis?",
+          "a": "Sim. No site www.vamonostennis.com, o jogo é gratuito, sem anúncios e sem download. Os aplicativos para Android e iPhone também são gratuitos, com anúncios."
+        },
+        {
+          "q": "Preciso criar uma conta?",
+          "a": "Não. A conta é opcional e serve apenas para salvar o seu progresso online. Você pode entrar com Apple ou Google."
+        },
+        {
+          "q": "Como funciona o salvamento?",
+          "a": "Com uma conta Apple ou Google, sua carreira é salva online e você pode retomá-la em vários aparelhos, por exemplo começar no computador e continuar no celular."
+        },
+        {
+          "q": "Em quais plataformas posso jogar?",
+          "a": "No navegador (computador, tablet ou celular), no aplicativo Android pelo Google Play e, em breve, no iPhone pela App Store."
+        },
+        {
+          "q": "Em quais idiomas o jogo está disponível?",
+          "a": "Português, inglês, espanhol, francês, alemão e italiano."
+        },
+        {
+          "q": "Quanto tempo dura uma carreira?",
+          "a": "Uma carreira vai dos 16 anos até a aposentadoria, cerca de vinte temporadas. Leva de 10 a 15 minutos no modo Expresso e várias horas na Carreira completa."
+        },
+        {
+          "q": "O que é o desafio do dia?",
+          "a": "Todo dia, todos recebem o mesmo jogador e o mesmo circuito. Você joga a sua carreira e compara o resultado no ranking do dia."
+        },
+        {
+          "q": "Como funcionam as ligas entre amigos?",
+          "a": "Você cria uma liga e compartilha um código de 6 caracteres. Seus amigos entram com o código e vocês comparam os resultados. Não há partidas em tempo real entre jogadores."
+        },
+        {
+          "q": "Tem anúncios? O que é a compra “Sem anúncios”?",
+          "a": "O site não tem anúncios. Nos aplicativos, há anúncios, e uma compra única “Sem anúncios” remove os anúncios obrigatórios."
+        },
+        {
+          "q": "Qual a diferença entre Expresso e Carreira completa?",
+          "a": "No Expresso, você escolhe um plano por temporada e só joga as partidas decisivas. Na Carreira completa, você gerencia as 46 semanas uma a uma e joga todas as partidas game a game. Dá para trocar de modo no meio da carreira."
+        },
+        {
+          "q": "Quais são os níveis de dificuldade?",
+          "a": "Três: Normal, Difícil e Lenda. Junto com o talento do jogador, em estrelas, eles definem o tamanho do desafio."
+        },
+        {
+          "q": "O que é o ranking dos jogadores reais?",
+          "a": "É um ranking mundial que compara as carreiras de todas as pessoas que jogam o Vamonos Tennis. Você também tem 36 badges para conquistar e um histórico de todas as suas carreiras."
+        }
+      ]
+    }
+  }
+}
