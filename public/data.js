@@ -357,10 +357,10 @@ const EVENTS = [
   ]},
 
 { id:'ev_wildcard', cat:'Circuit', icon:'🎫', w:12, cond:{aMin:17,aMax:24,rMin:120},
-  text:'Le directeur d\'un tournoi du circuit vous propose une wild-card. Il précise, en souriant à moitié : « Ce serait bien que tu joues nos exhibitions cet hiver, aussi. »',
+  text:'Le directeur d\'un tournoi ATP vous propose une wild-card. Il précise, en souriant à moitié : « Ce serait bien que tu joues nos exhibitions cet hiver, aussi. »',
   options:[
     { label:'Accepter le package', outcomes:[
-      { weight:55, text:'Le tableau principal d\'un tournoi du circuit à 19 ans, et deux exhibitions payées en janvier. On commence par là.', fx:{pts:0.12,money:0.04,rep:4} },
+      { weight:55, text:'Le tableau principal d\'un ATP à 19 ans, et deux exhibitions payées en janvier. On commence par là.', fx:{pts:0.12,money:0.04,rep:4} },
       { weight:45, text:'Vous perdez au premier tour 6-1 6-2. Et vous devez quand même les exhibitions.', fx:{money:0.03,mor:-6,rep:1} }
     ]},
     { label:'Refuser les conditions', hint:'Intègre', outcomes:[
@@ -374,7 +374,7 @@ const EVENTS = [
   options:[
     { label:'Abandonner et préserver le corps', outcomes:[
       { weight:60, text:'Abandon à 3-0. Personne n\'est dupe, mais vous arrivez frais au tournoi suivant.', fx:{body:8,form:6,rep:-4} },
-      { weight:40, text:'L\'instance du circuit ouvre une enquête pour « manque de compétitivité ». Amende de 25 000 €.', fx:{money:-0.025,rep:-7,body:6} }
+      { weight:40, text:'L\'ATP ouvre une enquête pour « manque de compétitivité ». Amende de 25 000 €.', fx:{money:-0.025,rep:-7,body:6} }
     ]},
     { label:'Aller au bout, par principe', outcomes:[
       { weight:55, text:'6-0 6-1, une heure d\'humiliation en direct. Le public applaudit quand même à la sortie.', fx:{rep:3,m:3,body:-6} },
@@ -481,7 +481,7 @@ const EVENTS = [
   ]},
 
 { id:'ev_olympics', cat:'Sélection', icon:'🥇', w:12, cond:{aMin:20,aMax:35,rMax:70},
-  text:'Les Jeux Olympiques. Aucun point de classement, une bourse dérisoire, deux semaines au village olympique — et la seule médaille que l\'argent ne peut pas acheter.',
+  text:'Les Jeux Olympiques. Aucun point ATP, une bourse dérisoire, deux semaines au village olympique — et la seule médaille que l\'argent ne peut pas acheter.',
   options:[
     { label:'Y aller, tout donner', outcomes:[
       { weight:40, text:'Vous ramenez une médaille. Dans votre pays, elle vaudra plus que n\'importe quel Masters.', fx:{rep:14,mor:20,m:5,flag:'medal'} },
@@ -636,7 +636,7 @@ const EVENTS = [
       { weight:45, text:'Crampes généralisées au troisième set. Vous finissez le match à l\'agonie, et vous perdez.', fx:{body:-10,inj:2,mor:-6} }
     ]},
     { label:'Mener la fronde des joueurs', hint:'Syndicat', outcomes:[
-      { weight:60, text:'Vous obtenez la suspension des matchs. Les joueurs vous élisent au conseil des joueurs dans la foulée.', fx:{rep:9,m:4,flag:'atp_council'} },
+      { weight:60, text:'Vous obtenez la suspension des matchs. Les joueurs vous élisent au conseil ATP dans la foulée.', fx:{rep:9,m:4,flag:'atp_council'} },
       { weight:40, text:'Le tournoi refuse, la presse locale vous traite de tire-au-flanc.', fx:{rep:-4,m:3,mor:-4} }
     ]}
   ]},
@@ -782,12 +782,12 @@ const BADGE_CATS = [
 ];
 
 const BADGES = [
-  { id:'first_pro',   cat:'debut',   icon:'🎾', name:'Premier point',        desc:'Marquer votre premier point au classement.' },
+  { id:'first_pro',   cat:'debut',   icon:'🎾', name:'Premier point',        desc:'Marquer votre premier point ATP.' },
   { id:'top100',      cat:'debut',   icon:'💯', name:'Dans le grand bain',   desc:'Entrer dans le top 100.' },
   { id:'top100_20',   cat:'debut',   icon:'🚀', name:'Précoce',              desc:'Entrer dans le top 100 avant 20 ans.' },
-  { id:'first_atp',   cat:'titres',  icon:'🥉', name:'Premier titre',        desc:'Remporter un titre sur le circuit.' },
-  { id:'title_10',    cat:'titres',  icon:'🎖️', name:'Collectionneur',      desc:'Remporter 10 titres sur le circuit.' },
-  { id:'title_30',    cat:'titres',  icon:'🏅', name:'Vitrine pleine',       desc:'Remporter 30 titres sur le circuit.' },
+  { id:'first_atp',   cat:'titres',  icon:'🥉', name:'Premier titre',        desc:'Remporter un titre ATP.' },
+  { id:'title_10',    cat:'titres',  icon:'🎖️', name:'Collectionneur',      desc:'Remporter 10 titres ATP.' },
+  { id:'title_30',    cat:'titres',  icon:'🏅', name:'Vitrine pleine',       desc:'Remporter 30 titres ATP.' },
   { id:'m1000_first', cat:'titres',  icon:'🥈', name:'Grand format',         desc:'Remporter un Masters 1000.' },
   { id:'m1000_5',     cat:'titres',  icon:'⭐', name:'Habitué des grands',   desc:'Remporter 5 Masters 1000.' },
   { id:'finals_win',  cat:'titres',  icon:'🎪', name:'Maître des maîtres',   desc:'Remporter le Masters de fin d\'année.' },

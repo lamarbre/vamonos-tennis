@@ -1774,7 +1774,7 @@ function davisScreen(){
       <div class="week-why">#${opp.rank} ${TR('mondial')} · ${opp.age} ${TR('ans')} · ${opp.style.name}</div>
       <div class="chips"><span class="chip ${p>=55?'good':p>=40?'warn':'bad'}">${p} ${TR('% estimés')}</span>
         <span class="chip">${TR('Trois sets gagnants')}</span>
-        <span class="chip">${TR('Aucun point de classement en jeu')}</span></div></div>
+        <span class="chip">${TR('Aucun point ATP en jeu')}</span></div></div>
       <div class="sec">${TR('VOTRE ÉQUIPE')}</div><div class="panel">${
         st.mine.squad.map((pl,i) => `<div class="draw-line${pl.isHuman?' me':''}">
           <span class="dl-r">${i===0?'N°1':'N°'+(i+1)}</span>

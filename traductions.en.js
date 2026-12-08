@@ -547,7 +547,7 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "VOTRE SIMPLE":"YOUR SINGLES RUBBER",
 "% estimés":"% estimated",
 "Trois sets gagnants":"Best of five",
-"Aucun point de classement en jeu":"No ranking points at stake",
+"Aucun point ATP en jeu":"No ATP points at stake",
 "RENCONTRES DISPUTÉES":"TIES PLAYED",
 " : ":": ",
 "gagné":"won",

@@ -547,7 +547,7 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "VOTRE SIMPLE":"SUA SIMPLES",
 "% estimés":"% estimados",
 "Trois sets gagnants":"Melhor de cinco sets",
-"Aucun point de classement en jeu":"Nenhum ponto de ranking em jogo",
+"Aucun point ATP en jeu":"Nenhum ponto ATP em jogo",
 "RENCONTRES DISPUTÉES":"CONFRONTOS DISPUTADOS",
 " : ":": ",
 "gagné":"vitória",
