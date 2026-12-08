@@ -90,6 +90,11 @@ db.exec(`
   CREATE TABLE IF NOT EXISTS ligues (code TEXT PRIMARY KEY, createur TEXT, cree_le INTEGER);
   CREATE TABLE IF NOT EXISTS ligue_membres (code TEXT, ident TEXT, rejoint_le INTEGER, PRIMARY KEY (code, ident));
   CREATE INDEX IF NOT EXISTS i_ligue_membres_ident ON ligue_membres(ident);
+  CREATE TABLE IF NOT EXISTS signalements (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, h TEXT, pseudo TEXT, motif TEXT, par TEXT, quand INTEGER,
+    traite INTEGER DEFAULT 0, UNIQUE (h, par)
+  );
+  CREATE TABLE IF NOT EXISTS masques (h TEXT PRIMARY KEY, quand INTEGER, auto INTEGER DEFAULT 0);
   CREATE INDEX IF NOT EXISTS i_parties_joueur ON parties(joueur_id);
   CREATE INDEX IF NOT EXISTS i_parties_debut  ON parties(debut);
   CREATE INDEX IF NOT EXISTS i_parties_score  ON parties(score);
@@ -306,6 +311,51 @@ function sauvegarde(req, res){
   });
 }
 
+/* ───────────── Modération des pseudos ─────────────
+   Le pseudo est le seul texte libre visible des autres joueurs. Trois protections :
+   un filtre de mots à l'enregistrement et à l'affichage, le signalement par les
+   joueurs (masqué d'office au troisième signalant, en attendant l'examen), et le
+   masquage décidé depuis l'administration. Le blocage, lui, se fait sur l'appareil.
+   L'identité n'est jamais publiée telle quelle (elle sert à se présenter au serveur) :
+   les classements n'en montrent qu'une marque, une empreinte courte et salée. */
+const RACINES = ['connard','connass','salope','encul','enfoire','batard','pedophil','pedoph','hitler','nigger','nigga',
+  'faggot','fuck','motherf','bitch','whore','asshole','maricon','gilipollas','cabron','hurensohn','schlampe','wichser',
+  'fotze','vaffanculo','stronzo','puttana','coglion','caralho','viado','buceta','pussy','porno','couille',
+  'niquetamere','niquetonpere','tapette','gouine','negre','bougnoul','youpin','chinetoque','bamboula','pedale','suceu','sucemoi','branleu',
+  'zizi','penis','vagin','raghead','kanker','fistfuck','violeur','terroris','jihad','allahakbar',
+  'heilhit','siegheil','kkk','whitepower','putain','merdeux','enculer'];
+const ENTIERS = new Set(['pute','putes','rape','rapist','conne','merde','fdp','ntm','pd','cunt','dick','cock','puta','puto','porra','shit','nazi',
+  'nazis','sex','sexe','viol','tg','slut','fag','retard','kys','scheisse','merda','cazzo','mierda','culo','zob',
+  'teub','chatte','cul','nique','niquer','salaud','pétasse','petasse','pouffiasse','abruti','debile']);
+function aplatir(t){
+  return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[0]/g, 'o').replace(/[@4]/g, 'a').replace(/[1!|]/g, 'i').replace(/3/g, 'e')
+    .replace(/[5$]/g, 's').replace(/7/g, 't').replace(/(.)\1{2,}/g, '$1$1');
+}
+function pseudoInterdit(p){
+  const a = aplatir(p), colle = a.replace(/[^a-z]/g, '');
+  if (RACINES.some(m => colle.includes(m) || colle.replace(/(.)\1+/g, '$1').includes(m))) return true;
+  return a.split(/[^a-z]+/).some(m => ENTIERS.has(m));
+}
+/* Le pseudo tel qu'il peut être montré : sans caractères invisibles, ni mot interdit. */
+function propre(p){
+  p = String(p || '').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, 24);
+  return pseudoInterdit(p) ? '' : p;
+}
+const SEL_MARQUE = process.env.SEL_MARQUE || 'vamonos-joueur';
+const marque = ident => crypto.createHash('sha256').update(SEL_MARQUE + ':' + ident).digest('hex').slice(0, 16);
+let masques = new Set();
+const chargerMasques = () => { masques = new Set(q('SELECT h FROM masques').map(r => r.h)); };
+chargerMasques();
+const pseudoPublic = (ident, p) => masques.has(marque(ident)) ? '' : propre(p);
+/* Une ligne de classement prête à partir : la marque à la place de l'identité. */
+function publier(rows, moi){
+  return rows.map(r => {
+    const o = Object.assign({}, r, { h: marque(r.joueur), moi: !!moi && r.joueur === moi, pseudo: pseudoPublic(r.joueur, r.pseudo) });
+    delete o.joueur; return o;
+  });
+}
+
 /* Le classement des vrais joueurs, une ligne par identité (voir /api/classement).
    Partagé avec les ligues entre amis, qui en lisent un sous-ensemble. */
 function classementSql(vue){
@@ -345,9 +395,9 @@ function api(req, res, url, corps){
     if (!id) return json(res, 400, { erreur:'id manquant' });
     const ex = un('SELECT id FROM joueurs WHERE id=?', id);
     if (ex) run('UPDATE joueurs SET vu_le=?, visites=visites+1, pseudo=COALESCE(NULLIF(?,\'\'),pseudo) WHERE id=?',
-                now(), String(d.pseudo || '').slice(0, 24), id);
+                now(), propre(d.pseudo), id);
     else    run('INSERT INTO joueurs (id,pseudo,cree_le,vu_le,appareil,langue) VALUES (?,?,?,?,?,?)',
-                id, String(d.pseudo || '').slice(0, 24), now(), now(),
+                id, propre(d.pseudo), now(), now(),
                 String(d.appareil || '').slice(0, 12), String(d.langue || '').slice(0, 8));
     return json(res, 200, { ok:true });
   }
@@ -420,7 +470,7 @@ function api(req, res, url, corps){
       const m = un(`SELECT score FROM (${sql}) WHERE joueur=?`, ident);
       if (m) moi = { score: m.score, rang: un(`SELECT COUNT(*) c FROM (${sql}) WHERE score > ?`, m.score).c + 1 };
     }
-    return json(res, 200, { vue, top, total, rangDe, pct, moi });
+    return json(res, 200, { vue, top: publier(top, ident), total, rangDe, pct, moi });
   }
 
   if (url === '/api/defi'){
@@ -435,12 +485,13 @@ function api(req, res, url, corps){
              score=MAX(score, excluded.score), nom=excluded.nom, rang=excluded.rang,
              titres=excluded.titres, pseudo=COALESCE(NULLIF(excluded.pseudo,''),pseudo), quand=excluded.quand`,
           j, sem, sc, String(d.nom || '').slice(0, 40), Number(d.rang) || null,
-          Number(d.titres) || 0, String(d.pseudo || '').slice(0, 24), now());
+          Number(d.titres) || 0, propre(d.pseudo), now());
     }
     const top = q(`SELECT joueur_id joueur, pseudo, nom, score, rang, titres FROM defis
                    WHERE semaine=? ORDER BY score DESC, rang ASC LIMIT 100`, sem);
     const total = un(`SELECT COUNT(*) c FROM defis WHERE semaine=?`, sem).c;
-    return json(res, 200, { semaine: sem, top, total });
+    const moiD = d.joueur ? identite(String(d.joueur).slice(0, 40)) : null;
+    return json(res, 200, { semaine: sem, top: publier(top, moiD), total });
   }
 
   /* ───── Ligues entre amis ─────
@@ -456,7 +507,7 @@ function api(req, res, url, corps){
       if (!moi) return json(res, 200, { ligues: [] });
       const ligues = q(`SELECT l.code, l.createur, (SELECT COUNT(*) FROM ligue_membres m2 WHERE m2.code=l.code) membres
                           FROM ligue_membres m JOIN ligues l ON l.code=m.code WHERE m.ident=? ORDER BY m.rejoint_le DESC`, moi)
-        .map(l => ({ code: l.code, membres: l.membres, createur: pseudoDe(l.createur), moiCreateur: l.createur === moi }));
+        .map(l => ({ code: l.code, membres: l.membres, createur: pseudoPublic(l.createur, pseudoDe(l.createur)), moiCreateur: l.createur === moi }));
       return json(res, 200, { ligues });
     }
     if (url === '/api/ligue/creer' && req.method === 'POST'){
@@ -507,9 +558,27 @@ function api(req, res, url, corps){
       const parId = new Map(rangs.map(r => [r.joueur, r]));
       const top = membres.map(m => Object.assign({ joueur: m, score: null }, parId.get(m) || {}, { pseudo: pseudoDe(m) }))
         .sort((a, b) => (b.score == null ? -1 : b.score) - (a.score == null ? -1 : a.score));
-      return json(res, 200, { code, vue, top, membres: membres.length, estMembre: !!moi && membres.includes(moi) });
+      return json(res, 200, { code, vue, top: publier(top, moi), membres: membres.length, estMembre: !!moi && membres.includes(moi) });
     }
     return json(res, 404, { erreur:'route' });
+  }
+
+  /* Signaler un pseudo : il est masqué d'office au troisième signalant différent,
+     puis examiné depuis l'administration (masqué pour de bon, ou rétabli). */
+  if (url === '/api/signaler' && req.method === 'POST'){
+    const h = String(d.h || '').toLowerCase().replace(/[^0-9a-f]/g, '').slice(0, 16);
+    if (h.length !== 16) return json(res, 400, { erreur:'cible' });
+    if (tropVite(ip, 'signaler', 30, 3600e3)) return json(res, 429, { erreur:'trop de signalements' });
+    const par = d.joueur ? identite(String(d.joueur).slice(0, 40)) : null;
+    const parM = par ? marque(par) : 'ip:' + empreinte(ip).slice(0, 12);
+    if (parM === h) return json(res, 400, { erreur:'soi' });
+    const motif = ['insulte', 'haine', 'sexuel', 'usurpation', 'autre'].includes(d.motif) ? d.motif : 'autre';
+    run(`INSERT INTO signalements (h, pseudo, motif, par, quand) VALUES (?,?,?,?,?)
+         ON CONFLICT(h, par) DO UPDATE SET motif=excluded.motif, quand=excluded.quand, traite=0`,
+        h, String(d.pseudo || '').slice(0, 24), motif, parM, now());
+    const n = un('SELECT COUNT(DISTINCT par) c FROM signalements WHERE h=? AND traite=0', h).c;
+    if (n >= 3 && !masques.has(h)){ run('INSERT OR IGNORE INTO masques (h, quand, auto) VALUES (?,?,1)', h, now()); chargerMasques(); }
+    return json(res, 200, { ok:true });
   }
 
   if (url === '/api/config')
@@ -634,6 +703,26 @@ function dureeTxt(s){
   if (s < 3600) return Math.floor(s / 60) + ' min ' + (s % 60) + ' s';
   return Math.floor(s / 3600) + ' h ' + Math.floor((s % 3600) / 60) + ' min';
 }
+/* La file des pseudos signalés, à traiter sous 24 h (engagement pris auprès d'Apple). */
+function moderationHtml(){
+  const file = q(`SELECT h, COUNT(DISTINCT par) n, GROUP_CONCAT(DISTINCT motif) motifs, MIN(quand) premier,
+                         (SELECT pseudo FROM signalements s2 WHERE s2.h=s.h ORDER BY quand DESC LIMIT 1) pseudo
+                    FROM signalements s WHERE traite=0 GROUP BY h ORDER BY premier ASC LIMIT 200`);
+  const masq = q('SELECT h, quand, auto FROM masques ORDER BY quand DESC LIMIT 200');
+  const bouton = (h, a, txt) => `<form method="post" action="/admin/moderer" style="display:inline">
+    <input type="hidden" name="h" value="${esc(h)}"><input type="hidden" name="a" value="${a}">
+    <button style="background:#1E4433;color:#E8F0F4;border:0;border-radius:6px;padding:4px 9px;cursor:pointer">${txt}</button></form>`;
+  return `<h2 id="moderation" style="border-top:0;margin-top:0">Modération des pseudos — ${file.length} signalement(s) à traiter</h2>
+  ${file.length ? `<table><tr><th>Pseudo</th><th>Motifs</th><th>Signalants</th><th>Depuis</th><th>État</th><th></th></tr>
+    ${file.map(r => `<tr><td><b>${esc(r.pseudo || '—')}</b></td><td>${esc(r.motifs)}</td><td>${r.n}</td>
+      <td>${new Date(r.premier).toLocaleString('fr-FR')}</td><td>${masques.has(r.h) ? '<span class="no">masqué</span>' : 'visible'}</td>
+      <td>${bouton(r.h, 'masquer', 'Masquer')} ${bouton(r.h, 'ignorer', 'Pseudo correct')}</td></tr>`).join('')}</table>`
+    : '<div class="vide">Aucun signalement en attente.</div>'}
+  ${masq.length ? `<details style="margin-top:10px"><summary style="cursor:pointer;color:#7C9A8A">${masq.length} joueur(s) masqué(s)</summary>
+    <table>${masq.map(r => `<tr><td>${esc(r.h)}</td><td>${new Date(r.quand).toLocaleString('fr-FR')}</td>
+      <td>${r.auto ? 'automatique' : 'décidé'}</td><td>${bouton(r.h, 'retablir', 'Rétablir')}</td></tr>`).join('')}</table></details>` : ''}`;
+}
+
 function admin(){
   const s = stats();
   const barres = (list, cle, tot) => list.map(r => {
@@ -676,6 +765,7 @@ tr:hover td{background:#102419}
 <h1>Vamonos Tennis — administration</h1>
 <p><a href="/admin/sauvegarde" style="color:#4AC878">Télécharger une sauvegarde de la base</a> — à faire de temps en temps et à garder hors du serveur.</p>
 <div class="sub">Données au ${new Date().toLocaleString('fr-FR')} · base ${path.basename(DB_PATH)}</div>
+${moderationHtml()}
 
 <div class="grid">
   <div class="k"><b>${s.joueurs}</b><span>joueurs</span></div>
@@ -809,6 +899,26 @@ http.createServer((req, res) => {
         'Content-Disposition':'attachment; filename="vamonos-' + jour(now()) + '.db"' });
       return fs.createReadStream(f).pipe(res);
     } catch (e){ return json(res, 500, { erreur: e.message }); }
+  }
+  if (url === '/admin/moderer' && req.method === 'POST'){
+    if (!ADMIN_MDP || !autorise(req)){ res.writeHead(401, { 'WWW-Authenticate':'Basic realm="Vamonos Tennis"' }); return res.end('Accès réservé'); }
+    // Un formulaire d'un autre site ne doit pas pouvoir agir avec les identifiants retenus par le navigateur.
+    const origine = req.headers.origin || '';
+    if (origine && origine.replace(/^https?:\/\//, '') !== req.headers.host){ res.writeHead(403); return res.end('Origine refusée'); }
+    let corps = '';
+    req.on('data', ch => { corps += ch; if (corps.length > 2000) req.destroy(); });
+    req.on('end', () => {
+      const p = new URLSearchParams(corps);
+      const h = String(p.get('h') || '').replace(/[^0-9a-f]/g, '').slice(0, 16), a = p.get('a');
+      if (h.length === 16){
+        if (a === 'masquer'){ run('INSERT OR REPLACE INTO masques (h, quand, auto) VALUES (?,?,0)', h, now()); run('UPDATE signalements SET traite=1 WHERE h=?', h); }
+        if (a === 'ignorer'){ run('DELETE FROM masques WHERE h=?', h); run('UPDATE signalements SET traite=1 WHERE h=?', h); }
+        if (a === 'retablir') run('DELETE FROM masques WHERE h=?', h);
+        chargerMasques();
+      }
+      res.writeHead(303, { Location: '/admin#moderation' }); res.end();
+    });
+    return;
   }
   if (url === '/admin' || url === '/admin/'){
     if (!ADMIN_MDP){

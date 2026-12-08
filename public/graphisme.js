@@ -19,8 +19,8 @@ const CATS = [
   { k:'slam',   forme:'coupe',   metal:'or',     nom:'Grands Chelems' },
   { k:'finals', forme:'globe',   metal:'or',     nom:'Masters' },
   { k:'m1000',  forme:'coupe',   metal:'argent', nom:'Masters 1000' },
-  { k:'atp500', forme:'flute',   metal:'argent', nom:'ATP 500' },
-  { k:'atp250', forme:'flute',   metal:'bronze', nom:'ATP 250' },
+  { k:'atp500', forme:'flute',   metal:'argent', nom:'Série 500' },
+  { k:'atp250', forme:'flute',   metal:'bronze', nom:'Série 250' },
   { k:'ch',     forme:'plateau', metal:'argent', nom:'Challengers' },
   { k:'itf',    forme:'medaille',metal:'bronze', nom:'ITF' }
 ];

@@ -1,7 +1,8 @@
 /* ═══════════════════════ LIGUES ENTRE AMIS ═══════════════════════
    Un classement privé : on crée une ligue, on partage son code (ou le lien
    ?ligue=CODE), et chacun voit où il se place parmi ses amis — meilleure carrière,
-   carrières du mois, défi du jour. Pas de nom à taper : rien à modérer.
+   carrières du mois, défi du jour. Pas de nom de ligue à taper ; les pseudos se
+   signalent et se bloquent comme ailleurs (moderation.js).
    S'appuie sur game.js (fullScreen, TR, esc, Compte, Stats) au moment de l'appel. */
 const Ligues = (() => {
 
@@ -114,19 +115,20 @@ function ligue(code, monScore, retour, nouvelle, vue){
     if (d.erreur){ $('lg-corps').innerHTML = `<div class="empty">${erreurTxt(d.erreur)}</div>`; return; }
     if (!nouvelle && $('lg-info')) $('lg-info').textContent = `${d.membres} ${d.membres > 1 ? TR('membres') : TR('membre')}`;
     let rang = 0;
-    $('lg-corps').innerHTML = `<div class="panel">${(d.top || []).map(r => {
+    $('lg-corps').innerHTML = `<div class="panel">${Moderation.filtrer(d.top).map(r => {
       const a = r.score != null; if (a) rang++;
       const detail = !a
         ? (vue === 'defi' ? TR('pas encore joué aujourd\'hui') : vue === 'mois' ? TR('aucune carrière terminée ce mois-ci') : TR('aucune carrière terminée'))
         : vue === 'defi' ? `${esc(r.nom || '')} · #${r.best || '—'} · ${r.titres || 0} ${TR('titres')}`
         : `${esc(r.nom || '')} · #${r.best || '—'} ${TR('au mieux')} · ${r.titres || 0} ${TR('titres')}${r.chelems ? ' · ' + r.chelems + ' ' + TR('GC') : ''}`;
-      return `<div class="draw-line${Compte.estMoi(r.joueur) ? ' me' : ''}">
+      return `<div class="draw-line${r.moi ? ' me' : ''}">
         <span class="dl-r">${a ? rang : '—'}</span>
         <span><b>${esc(r.pseudo || '—')}</b><br><span style="font-size:11px;color:var(--txt2)">${detail}</span></span>
-        <span class="r-v">${a ? r.score : ''}</span></div>`;
-    }).join('')}</div>
+        <span class="r-v">${a ? r.score : ''}${Moderation.bouton(r)}</span></div>`;
+    }).join('')}</div>${Moderation.note()}
     ${vue === 'defi' ? `<button class="btn btn-ghost" id="lg-defi">🎯 ${TR('RELEVER LE DÉFI DU JOUR')}</button>` : ''}`;
     if ($('lg-defi')) $('lg-defi').onclick = () => defiScreen();
+    Moderation.brancher($('lg-corps'), () => ligue(code, monScore, retour, false, vue));
   }).catch(() => { if ($('lg-corps')) $('lg-corps').innerHTML = `<div class="empty">${TR('Classement indisponible.')}</div>`; });
 }
 

@@ -235,6 +235,7 @@ function pickPseudo(){
       <div class="week-why">${TR('Ce pseudo accompagnera vos carrières. Vous pourrez le changer plus tard.')}</div></div>
     <input id="pseudo" class="champ" type="text" maxlength="24" autocomplete="nickname"
            placeholder="${TR('Votre pseudo')}" value="${esc(actuel)}">
+    <p class="p-meta" style="margin:-4px 0 10px">${TR('Visible des autres joueurs dans les classements. Insultes, propos haineux ou choquants interdits : ces pseudos sont masqués.')} <a href="${(window.I18N && I18N.langue && I18N.langue !== 'fr') ? 'legal-' + I18N.langue + '.html' : 'legal.html'}#conduite">${TR('Règles')}</a></p>
     <button class="btn btn-primary" id="prapide">⚡ ${TR('DÉPART RAPIDE')}</button>
     <p class="p-meta" style="margin:-4px 0 10px">${TR('Le jeu tire un joueur pour vous et lance une saison express. Vous jouez dans dix secondes.')}</p>
     <button class="btn btn-ghost" id="pgo">🎾 ${TR('CRÉER MON JOUEUR MOI-MÊME')}</button>
@@ -1773,7 +1774,7 @@ function davisScreen(){
       <div class="week-why">#${opp.rank} ${TR('mondial')} · ${opp.age} ${TR('ans')} · ${opp.style.name}</div>
       <div class="chips"><span class="chip ${p>=55?'good':p>=40?'warn':'bad'}">${p} ${TR('% estimés')}</span>
         <span class="chip">${TR('Trois sets gagnants')}</span>
-        <span class="chip">${TR('Aucun point ATP en jeu')}</span></div></div>
+        <span class="chip">${TR('Aucun point de classement en jeu')}</span></div></div>
       <div class="sec">${TR('VOTRE ÉQUIPE')}</div><div class="panel">${
         st.mine.squad.map((pl,i) => `<div class="draw-line${pl.isHuman?' me':''}">
           <span class="dl-r">${i===0?'N°1':'N°'+(i+1)}</span>
@@ -2500,14 +2501,16 @@ function defiScreen(){
     <button class="btn btn-primary" id="dgo">🎯 ${deja ? TR('REJOUER LE DÉFI') : TR('RELEVER LE DÉFI')}</button>
     <div id="dcl"><div class="empty">${TR('Chargement du classement…')}</div></div>`, home);
   $('dgo').onclick = () => lancerDefi(sem);
-  fetch('/api/defi?s=' + encodeURIComponent(sem)).then(r => r.json()).then(d => {
-    const rows = d.top || [];
+  fetch('/api/defi?s=' + encodeURIComponent(sem) + (window.Stats ? '&joueur=' + encodeURIComponent(Stats.id) : '')).then(r => r.json()).then(d => {
+    if (!$('dcl')) return;
+    const rows = Moderation.filtrer((d.top || []).map((r, i) => Object.assign(r, { _i: i + 1 })));
     $('dcl').innerHTML = `<div class="sec">${TR('CLASSEMENT DU JOUR')} · ${d.total || 0} ${TR('participants')}</div>
-      <div class="panel">` + (rows.length ? rows.map((r, i) => `<div class="draw-line${Compte.estMoi(r.joueur) ? ' me' : ''}">
-        <span class="dl-r">${i + 1}</span><span><b>${esc(r.pseudo || '—')}</b>
+      <div class="panel">` + (rows.length ? rows.map(r => `<div class="draw-line${r.moi ? ' me' : ''}">
+        <span class="dl-r">${r._i}</span><span><b>${esc(r.pseudo || '—')}</b>
         <span style="font-size:11px;color:var(--txt2)"> · #${r.rang || '—'} · ${r.titres || 0} ${TR('titres')}</span></span>
-        <span class="r-v">${r.score}</span></div>`).join('')
-        : `<div class="empty">${TR('Personne n\'a encore joué aujourd\'hui. À vous.')}</div>`) + `</div>`;
+        <span class="r-v">${r.score}${Moderation.bouton(r)}</span></div>`).join('')
+        : `<div class="empty">${TR('Personne n\'a encore joué aujourd\'hui. À vous.')}</div>`) + `</div>${Moderation.note()}`;
+    Moderation.brancher($('dcl'), () => defiScreen());
   }).catch(() => { $('dcl').innerHTML = ''; });
 }
 function lancerDefi(sem){
@@ -2595,7 +2598,7 @@ function classementScreen(monScore, retour, vue){
            + (window.Stats ? '&joueur=' + encodeURIComponent(Stats.id) : '');
   fetch('/api/classement' + qs).then(r => r.json()).then(d => {
     if (G.vueClassement !== vue || !$('cl-corps')) return;
-    const rows = d.top || [];
+    const rows = Moderation.filtrer((d.top || []).map((r, i) => Object.assign(r, { _i: i + 1 })));
     const aide = r => r.aides ? ` <span class="cl-aide" title="${esc(TR('Carrière aidée par des coups de pouce'))}">🎬</span>` : '';
     let h = '';
     if (monScore != null && d.rangDe != null && vue !== 'cumul')
@@ -2603,24 +2606,25 @@ function classementScreen(monScore, retour, vue){
         <div class="r-t">${TR('Votre carrière')}${TR(' : ')}${monScore} ${TR('pts')}</div>
         <div class="r-s">${TR('Meilleure que')} <b>${d.pct}%</b> ${TR('des joueurs')}
         · ${TR('rang')} <b>#${d.rangDe}</b> ${TR('sur')} ${d.total}</div></div>`;
-    if (d.moi && !rows.some(r => Compte.estMoi(r.joueur)))
+    if (d.moi && !(d.top || []).some(r => r.moi))
       h += `<div class="panel" style="border-left:3px solid var(--marque-clair)">
         <div class="r-t">${TR('Votre place')} : #${d.moi.rang} ${TR('sur')} ${d.total}</div>
         <div class="r-s">${d.moi.score} ${TR('pts')}</div></div>`;
-    h += `<div class="panel">` + (rows.length ? rows.map((r, i) => `
-      <div class="draw-line${Compte.estMoi(r.joueur) ? ' me' : ''}">
-        <span class="dl-r">${i + 1}</span>
+    h += `<div class="panel">` + (rows.length ? rows.map(r => `
+      <div class="draw-line${r.moi ? ' me' : ''}">
+        <span class="dl-r">${r._i}</span>
         ${vue === 'cumul'
           ? `<span><b>${esc(r.pseudo || '—')}</b><br>
               <span style="font-size:11px;color:var(--txt2)">${r.carrieres} ${r.carrieres > 1 ? TR('carrières') : TR('carrière')} · ${r.titres || 0} ${TR('titres')}${r.chelems ? ' · ' + r.chelems + ' ' + TR('GC') : ''}${r.no1 ? ' · ' + r.no1 + ' ' + TR('sem. n°1') : ''} · #${r.best || '—'} ${TR('au mieux')}</span></span>`
           : `<span><b>${esc(r.pseudo || '—')}</b>${aide(r)}
               <span style="color:var(--txt3)"> · ${esc(r.nom || '')} ${r.code ? '<span class="natcode">' + esc(r.code) + '</span>' : ''}</span><br>
               <span style="font-size:11px;color:var(--txt2)">#${r.best || '—'} ${TR('au mieux')} · ${r.titres || 0} ${TR('titres')}${r.chelems ? ' · ' + r.chelems + ' ' + TR('GC') : ''} · ${r.saisons || 0} ${TR('saisons')}</span></span>`}
-        <span class="r-v">${r.score}</span></div>`).join('')
+        <span class="r-v">${r.score}${Moderation.bouton(r)}</span></div>`).join('')
       : `<div class="empty">${TR(vue === 'mois' ? 'Aucune carrière terminée ce mois-ci. La première place est libre.' : 'Aucune carrière terminée pour l\'instant. Soyez le premier.')}</div>`) + `</div>
       <div class="p-meta">${TR('Seules les carrières suivies de bout en bout comptent. Mis à jour en continu.')}${
-        vue !== 'cumul' ? ' ' + TR('🎬 : carrière aidée par des coups de pouce.') : ''}</div>`;
+        vue !== 'cumul' ? ' ' + TR('🎬 : carrière aidée par des coups de pouce.') : ''}</div>${Moderation.note()}`;
     $('cl-corps').innerHTML = h;
+    Moderation.brancher($('cl-corps'), () => classementScreen(monScore, retour, vue));
   }).catch(() => { if ($('cl-corps')) $('cl-corps').innerHTML = `<div class="empty">${TR('Classement indisponible.')}</div>`; });
 }
 
