@@ -919,3 +919,68 @@ body.avec-banniere{ padding-top:50px; }
   font-family:var(--disp); font-size:13px; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; }
 .cl-vue.actif{ color:#08160F; background:var(--marque-clair); border-color:var(--marque-clair); }
 .cl-aide{ font-size:11px; color:var(--gold); margin-left:3px; }
+
+/* ═════════ 1.1 — Vitrine de trophées ═════════ */
+.vitrine{ border-radius:var(--radius); padding:14px 10px 10px; margin-bottom:10px;
+  background:linear-gradient(180deg, #1A2A36 0%, #12202B 100%); border:1px solid var(--line); }
+.vt-etagere{ display:flex; justify-content:space-around; align-items:flex-end; gap:4px;
+  padding:4px 4px 10px; margin-bottom:12px; border-bottom:4px solid #3A2A1C;
+  box-shadow:0 6px 8px -6px rgba(0,0,0,.6); }
+.vt-case{ position:relative; display:flex; flex-direction:column; align-items:center; min-width:0; flex:1; }
+.vt-case .trophee{ filter:drop-shadow(0 4px 6px rgba(0,0,0,.45)); }
+.vt-case.vide .trophee{ filter:none; }
+.vt-n{ position:absolute; top:-4px; right:6%; background:var(--gold); color:#2B1F05; font-weight:800;
+  font-size:11px; border-radius:999px; padding:1px 6px; }
+.vt-nom{ font-size:10.5px; color:var(--txt2); text-align:center; line-height:1.2; margin-top:3px; }
+.vt-case.vide .vt-nom{ color:var(--txt3); }
+.vt-pied{ text-align:center; font-size:12px; color:var(--txt2); }
+
+/* ═════════ 1.1 — Fête du titre ═════════ */
+.fete{ position:relative; overflow:hidden; text-align:center; border-radius:var(--radius);
+  padding:22px 16px 18px; margin-bottom:12px; border:1px solid rgba(239,192,80,.5);
+  background:radial-gradient(420px 260px at 50% 30%, rgba(239,192,80,.22), transparent 70%), var(--card); }
+.fete.surf-clay{ box-shadow:inset 0 4px 0 var(--clay); }
+.fete.surf-hard{ box-shadow:inset 0 4px 0 var(--hard); }
+.fete.surf-grass{ box-shadow:inset 0 4px 0 var(--grass); }
+.fete-quand{ font-family:var(--disp); letter-spacing:2px; color:var(--gold); font-size:14px; }
+.fete-coupe{ line-height:0; margin:8px 0 4px; animation:fete-leve .9s cubic-bezier(.2,.9,.3,1.3) both; }
+.fete-coupe .trophee{ filter:drop-shadow(0 10px 14px rgba(0,0,0,.5)); }
+.fete-titre{ font-family:var(--disp); font-size:28px; line-height:1.1; }
+.fete-sous{ color:var(--txt2); font-size:13px; margin-top:2px; }
+.fete-visage{ line-height:0; margin:12px 0 4px; }
+.fete-visage svg{ border-radius:50%; box-shadow:0 0 0 3px var(--gold); }
+.fete-nom{ font-weight:700; }
+.fete-chips{ justify-content:center; margin-bottom:8px; }
+@keyframes fete-leve{ from{ transform:translateY(30px) scale(.6); opacity:0; } to{ transform:none; opacity:1; } }
+.confettis{ position:absolute; inset:0; pointer-events:none; }
+.confettis i{ position:absolute; top:-20px; border-radius:2px; opacity:.9; animation:confetti linear forwards; }
+@keyframes confetti{ to{ transform:translateY(520px) rotate(720deg); opacity:0; } }
+@media (prefers-reduced-motion: reduce){ .fete-coupe{ animation:none; } }
+
+/* ═════════ 1.1 — Atelier d'apparence ═════════ */
+.fiche-boutons{ display:flex; justify-content:center; gap:8px; }
+.fiche-boutons .btn-mini{ margin:0 0 6px; }
+.fiche-mini .btn-mini{ margin:6px 0 0; }
+.atelier{ text-align:left; background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:10px 12px; margin:8px 0 6px; }
+.at-r{ display:flex; align-items:center; gap:10px; padding:6px 0; border-bottom:1px solid rgba(255,255,255,.05); }
+.at-r:last-child{ border-bottom:0; }
+.at-t{ width:64px; flex:none; font-size:12px; color:var(--txt2); }
+.at-os{ display:flex; flex-wrap:wrap; gap:7px; }
+.at-o{ width:30px; height:30px; border-radius:50%; border:2px solid transparent; cursor:pointer; padding:0;
+  background:var(--pastille, transparent); box-shadow:inset 0 0 0 1px rgba(255,255,255,.18); line-height:0; }
+.at-o.actif{ border-color:var(--marque-clair, #4AC878); box-shadow:0 0 0 2px rgba(74,200,120,.35); }
+.at-coupe{ width:38px; height:38px; background:transparent; box-shadow:none; overflow:hidden; }
+.at-coupe svg{ width:34px; height:34px; }
+.at-aucun{ background:rgba(255,255,255,.04); color:var(--txt3); font-size:14px; line-height:26px; }
+
+/* ═════════ 1.1 — Ligues entre amis ═════════ */
+.cl-vues.quatre{ grid-template-columns:repeat(4,1fr); }
+.lg-code{ font-family:var(--disp); letter-spacing:3px; font-size:22px; color:var(--gold); }
+.lg-ligne{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; cursor:pointer;
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:12px 14px;
+  margin-bottom:8px; color:var(--txt); font:inherit; }
+.lg-ligne .r-main{ flex:1; }
+.lg-rejoindre{ display:flex; gap:8px; margin:6px 0 10px; }
+.lg-rejoindre .champ{ flex:1; text-transform:uppercase; letter-spacing:2px; margin:0; }
+.lg-rejoindre .btn{ width:auto; margin:0; padding:0 16px; }

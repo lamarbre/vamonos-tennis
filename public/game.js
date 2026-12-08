@@ -215,6 +215,9 @@ function home(){
   }
   if (window.Stats){ Stats.bonjour(); }
   rappels(se, !!defiFait);
+  // Un lien d'invitation à une ligue mène droit à l'écran pour la rejoindre.
+  const invitation = window.Ligues && Ligues.invitationEnAttente();
+  if (invitation) return Ligues.ecran(null, home, invitation);
   show('sc-home');
 }
 
@@ -316,11 +319,13 @@ function demarrerPartie(){
 const PEAUX   = ['#F6D3B3', '#EBC09A', '#D9A57B', '#B98058', '#8E5B3C', '#5E3B26'];
 const CHEVEUX = ['#1E1A17', '#3D2A1C', '#6B4526', '#A8742F', '#D9B45A', '#B9432A', '#8C8C8C'];
 const BANDEAUX = ['#E8433A', '#F5D76E', '#EAF2F7', '#2E7BE6', '#43A65A'];
+/* La tenue : le blanc d'origine d'abord, pour que les visages d'avant ne changent pas. */
+const TENUES   = ['#EAF2F7', '#1F2937', '#E8433A', '#2E7BE6', '#43A65A', '#F5D76E', '#A855F7', '#F97316'];
 function lookAlea(gender){
   const r = n => Math.floor(Math.random() * n);
   const coupes = gender === 'w' ? [2, 3, 4, 0, 2, 3] : [0, 1, 4, 5, 0, 2];
   return { p:r(PEAUX.length), c:coupes[r(coupes.length)], t:r(CHEVEUX.length - 1),
-           b: Math.random() < 0.4 ? r(BANDEAUX.length) : -1,
+           b: Math.random() < 0.4 ? r(BANDEAUX.length) : -1, m: r(TENUES.length),
            main: Math.random() < 0.12 ? 'G' : 'D', revers: Math.random() < 0.2 ? 1 : 2 };
 }
 /* Une carrière d'avant cette version n'a pas de visage : on lui en donne un. */
@@ -335,7 +340,7 @@ function lookPnj(p){
   for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
   const r = n => { h = (Math.imul(h ^ (h >>> 15), 2246822507) + 0x9E3779B9) >>> 0; return h % n; };
   const coupes = (G.c && G.c.me.gender === 'w') ? [2, 3, 4, 0, 2, 3] : [0, 1, 4, 5, 0, 2];
-  return p._look = { p:r(PEAUX.length), c:coupes[r(coupes.length)], t:r(CHEVEUX.length - 1), b: r(10) < 4 ? r(BANDEAUX.length) : -1 };
+  return p._look = { p:r(PEAUX.length), c:coupes[r(coupes.length)], t:r(CHEVEUX.length - 1), b: r(10) < 4 ? r(BANDEAUX.length) : -1, m: r(TENUES.length) };
 }
 function lookPour(p){ return (G.c && p === G.c.me) ? lookDe(G.c) : lookPnj(p); }
 
@@ -346,7 +351,7 @@ function dessineVisage(x, lk, px, py, taille){
   x.save(); x.translate(px, py); x.scale(taille / 100, taille / 100);
   x.beginPath(); x.arc(50, 50, 50, 0, Math.PI * 2); x.clip();
   ell(50, 50, 50, 50, '#16303F');
-  x.fillStyle = '#EAF2F7'; x.fill(new Path2D('M18 100 Q20 76 50 74 Q80 76 82 100Z'));
+  x.fillStyle = TENUES[lk.m] || TENUES[0]; x.fill(new Path2D('M18 100 Q20 76 50 74 Q80 76 82 100Z'));
   x.fillStyle = peau; x.fillRect(43, 64, 14, 14);
   ell(29.5, 48, 3.5, 5, peau); ell(70.5, 48, 3.5, 5, peau); ell(50, 46, 20, 24, peau);
   const cap = 'M29 46 Q27 19 50 19 Q73 19 71 46 Q65 31 50 31 Q35 31 29 46Z';
@@ -514,7 +519,7 @@ function visageSvg(lk, taille){
   const bandeau = lk.b >= 0 ? `<rect x="30" y="33" width="40" height="5.5" rx="2.5" fill="${BANDEAUX[lk.b]}"/>` : '';
   return `<svg viewBox="0 0 100 100" width="${taille}" height="${taille}" aria-hidden="true">
     <circle cx="50" cy="50" r="50" fill="#16303F"/>
-    <path d="M18 100 Q20 76 50 74 Q80 76 82 100Z" fill="#EAF2F7"/>
+    <path d="M18 100 Q20 76 50 74 Q80 76 82 100Z" fill="${TENUES[lk.m] || TENUES[0]}"/>
     <rect x="43" y="64" width="14" height="14" rx="5" fill="${peau}"/>
     <ellipse cx="29.5" cy="48" rx="3.5" ry="5" fill="${peau}"/><ellipse cx="70.5" cy="48" rx="3.5" ry="5" fill="${peau}"/>
     <ellipse cx="50" cy="46" rx="20" ry="24" fill="${peau}"/>
@@ -535,7 +540,9 @@ function ficheJoueur(){
   fullScreen(`<div class="fiche">
       <div class="week-when">${TR('VOTRE JOUEUR')}</div>
       <div class="fiche-visage" id="fv">${visageSvg(lk, 116)}</div>
-      <button class="btn-mini" id="fvis" type="button">🎲 ${TR('Changer de visage')}</button>
+      <div class="fiche-boutons"><button class="btn-mini" id="fvis" type="button">🎲 ${TR('Au hasard')}</button>
+        <button class="btn-mini" id="fatel" type="button">🎨 ${TR('Personnaliser')}</button></div>
+      <div id="fatelier" class="hidden">${Graph.atelierHtml(lk)}</div>
       <label class="fiche-lab" for="fnom">✏️ ${TR('Nom du joueur')}</label>
       <input id="fnom" class="champ" type="text" maxlength="24" value="${esc(me.name)}">
       <div class="week-why">${me.nation.flag} ${esc(me.nation.name)} · ${me.age} ${TR('ans')} · ${esc(me.style.name)}<br>
@@ -558,10 +565,14 @@ function ficheJoueur(){
   marque();
   document.querySelectorAll('#bmain button').forEach(b => b.onclick = () => { lk.main = b.dataset.v; marque(); });
   document.querySelectorAll('#brev button').forEach(b => b.onclick = () => { lk.revers = Number(b.dataset.v); marque(); });
+  const atelier = () => Graph.brancherAtelier($('fatelier'), lk, () => { $('fv').innerHTML = visageSvg(lk, 116); });
+  atelier();
+  $('fatel').onclick = () => $('fatelier').classList.toggle('hidden');
   $('fvis').onclick = () => {
     const n = lookAlea(me.gender); n.main = lk.main; n.revers = lk.revers;
     Object.assign(lk, n);
     $('fv').innerHTML = visageSvg(lk, 116);
+    $('fatelier').innerHTML = Graph.atelierHtml(lk); atelier();
   };
   const origine = me.name;
   const nomSaisi = () => { const v = ($('fnom').value || '').trim().slice(0, 24); return v || origine; };
@@ -1097,8 +1108,16 @@ function exSeasonEnd(r){
       : s.rank > prev.rank ? `<span style="color:var(--bad)">▼ ${s.rank - prev.rank} ${TR('places')}</span>`
       : TR('— stable')) : '';
   const forts = log.filter(x => x.good).slice(-8);
+  /* Le plus beau titre de la saison a droit à sa coupe. */
+  const gagnes = log.filter(x => x.res === 'VAINQUEUR' && x.tier)
+    .map(x => ({ x, t: Object.values(TIERS).find(k => k.short === x.tier) })).filter(o => o.t && o.t.id !== 'olympics')
+    .sort((a, b) => b.t.prio - a.t.prio);
+  const fete = gagnes.length ? { look: lookDe(c), nom: c.me.name, tournoi: nomTournoi(gagnes[0].x.name),
+    niveau: gagnes[0].t.name + (s.titles.length > 1 ? ' · ' + TX('{n} titres cette saison', { n:s.titles.length }) : ''),
+    surf: gagnes[0].x.surf, annee: s.year, cat: Graph.catDe(gagnes[0].t.id) } : null;
 
-  let h = `<div class="week-hero">
+  let h = (fete ? Graph.feteTitre(fete) + `<button class="btn btn-ghost" id="fete-partage">📣 ${TR('PARTAGER CE TITRE')}</button>` : '')
+    + `<div class="week-hero">
       <div class="week-when">${TR('SAISON')} ${s.year} · ${s.age} ${TR('ANS')}</div>
       <div class="week-what">#${s.rank} ${TR('mondial')}</div>
       <div class="week-why">${move}</div>
@@ -1143,6 +1162,16 @@ function exSeasonEnd(r){
   $('exnext').onclick = () => Pub.interstitiel('saison').then(() => (c.me.age > BAL.ageMax || c.flags.wants_retire) ? endCareer() : exPlan());
   $('detail').onclick = () => { G.exReturn = () => exSeasonEnd(r); setTab('prog'); };
   $('exshare').onclick = () => shareScreen(c, () => exSeasonEnd(r));
+  if (fete){
+    if (!r._fete){ r._fete = true; Son.jouer('victoire'); }
+    $('fete-partage').onclick = async () => {
+      if (window.Stats) Stats.evt('partage', 'titre');
+      const etat = await Graph.partagerTitre(fete);
+      const b = $('fete-partage'); if (!b) return;
+      if (etat === 'copié') b.textContent = '✅ ' + TR('COPIÉ — collez où vous voulez');
+      else if (etat === 'partagé') b.textContent = '✅ ' + TR('PARTAGÉ');
+    };
+  }
   if ($('stop')) $('stop').onclick = () => { if (confirm(TR('Mettre un terme à votre carrière ?'))) endCareer(); };
 }
 
@@ -1579,16 +1608,13 @@ function tabMe(){
       <div class="fill" style="width:${v}%;background:${v>=80?'var(--gold)':v>=65?'var(--hard)':'var(--txt3)'}"></div></div>
       <i>${Math.round(v)}</i></div>`;
   };
-  const t = me.titles;
-  const pal = [[TR('Grands Chelems'),t.slam],[TR('Masters'),t.finals],['Masters 1000',t.m1000],
-               ['ATP 500',t.atp500],['ATP 250',t.atp250],['Challengers',t.ch],['ITF',t.itf]]
-    .filter(x=>x[1]>0);
-
   const h2h = Object.values(c.h2h).sort((a,b)=>(b.w+b.l)-(a.w+a.l)).slice(0,6);
 
   body(`<div class="panel fiche-mini"><div class="fiche-visage">${visageSvg(lookDe(c), 64)}</div>
       <div><div class="r-t">${esc(me.name)} ${me.nation.flag}</div>
-      <div class="r-s">${me.age} ${TR('ans')} · ${esc(me.style.name)}<br>${mainTexte(lookDe(c))}</div></div></div>
+      <div class="r-s">${me.age} ${TR('ans')} · ${esc(me.style.name)}<br>${mainTexte(lookDe(c))}</div>
+      <button class="btn-mini" id="apparence" type="button">🎨 ${TR('Modifier mon apparence')}</button></div></div>
+    <div class="sec">${TR('VOTRE VITRINE')}</div>${Graph.vitrine(me.titles)}
     <div class="sec">${TR('VOTRE RIVAL')}</div>${rivalHtml(c)}
     <div class="sec">${TR('ATTRIBUTS')}</div><div class="panel">${ATTRS.map(bar).join('')}
     <div class="p-meta">${TR('Niveau général')} <b>${Math.round(me._lvl)}</b> ·
@@ -1616,9 +1642,8 @@ function tabMe(){
         <span class="r-v">${Object.values(c.awards).reduce((a,b)=>a+b,0)}</span></div>`:''}
     </div>
 
-    ${pal.length?`<div class="sec">${TR('PALMARÈS')}</div><div class="panel">${pal.map(p=>
-      `<div class="row"><span class="r-main"><span class="r-t">${p[0]}</span></span><span class="r-v">${p[1]}</span></div>`).join('')}
-      ${me.slams.length?`<div class="p-meta">${me.slams.map(s=>nomTournoi(s.name)+' '+s.year).join(' · ')}</div>`:''}</div>`:''}
+    ${me.slams.length?`<div class="sec">${TR('VOS GRANDS CHELEMS')}</div><div class="panel">
+      <div class="p-meta">${me.slams.map(s=>nomTournoi(s.name)+' '+s.year).join(' · ')}</div></div>`:''}
 
     ${c.traits.length?`<div class="sec">${TR('TRAITS')}</div><div class="panel"><div class="traits">
       ${c.traits.map(x=>`<span class="trait">${TRAITS[x].icon} ${TRAITS[x].name}</span>`).join('')}</div></div>`:''}
@@ -1644,6 +1669,7 @@ function tabMe(){
 
   wireModeSwitch();
 
+  $('apparence').onclick = () => apparenceScreen(() => setTab('me'));
   $('share').onclick = () => shareScreen(c, () => setTab('me'));
   $('savenow').onclick = e => {
     const ok = Save.write(c);
@@ -1658,6 +1684,20 @@ function tabMe(){
   $('quit').onclick = () => { Save.write(c); home(); };
 
   $('retire').onclick = () => { if (confirm(TR('Mettre un terme à votre carrière maintenant ?'))) endCareer(); };
+}
+
+/* L'atelier d'apparence, en cours de carrière. Purement esthétique : la main et le
+   revers, qui changent le jeu, ne se règlent qu'à la création. */
+function apparenceScreen(retour){
+  const c = G.c, lk = lookDe(c);
+  fullScreen(`<div class="fiche">
+      <div class="week-when">${TR('VOTRE APPARENCE')}</div>
+      <div class="fiche-visage" id="av">${visageSvg(lk, 116)}</div>
+      <div class="week-why">${esc(c.me.name)} ${c.me.nation.flag}</div>
+      <div id="aatelier">${Graph.atelierHtml(lk)}</div></div>
+    <button class="btn btn-primary" id="aok">${TR('TERMINÉ')}</button>`, retour);
+  Graph.brancherAtelier($('aatelier'), lk, () => { $('av').innerHTML = visageSvg(lk, 116); });
+  $('aok').onclick = () => { autosave(true); retour(); };
 }
 
 function potStars(p){
@@ -1766,7 +1806,15 @@ function drawScreen(){
     const res = st.out
       ? (st.phase==='quali' ? TR('Éliminé en qualifications') : `${TR('Éliminé')} — ${Career.roundName(st, st.round-1)}`)
       : TR('VAINQUEUR DU TOURNOI');
-    h += `<div class="week-hero"><div class="week-what">${res}</div>
+    /* Un titre se fête : la coupe, les confettis, et de quoi le montrer. */
+    const fete = !st.out && t.tier !== 'olympics' ? {
+      look: lookDe(c), nom: c.me.name, tournoi: nomTournoi(t.name), niveau: tier.name,
+      surf: t.surf, annee: c.world.year, cat: Graph.catDe(t.tier) } : null;
+    h += fete ? Graph.feteTitre(fete) + `<div class="chips fete-chips"><span class="chip good">${st.pts} ${TR('points')}</span>
+        <span class="chip good">${M$(st.prize)}</span></div>
+        <button class="btn btn-primary" id="close">${TR('TERMINER LA SEMAINE')}</button>
+        <button class="btn btn-ghost" id="fete-partage">📣 ${TR('PARTAGER CE TITRE')}</button>`
+      : `<div class="week-hero"><div class="week-what">${res}</div>
       <div class="chips"><span class="chip good">${st.pts} ${TR('points')}</span>
       <span class="chip good">${M$(st.prize)}</span>
       ${st.winner && st.winner.id!==c.me.id ? `<span class="chip">${TR('Titre :')} ${esc(st.winner.name)}</span>`:''}</div></div>
@@ -1774,6 +1822,16 @@ function drawScreen(){
     if (st.slots.length) h += pathHtml(st) + drawHtml(st);
     fullScreen(h);
     bindDraw();
+    if (fete){
+      if (!st._fete){ st._fete = true; Son.jouer('victoire'); vibre([40, 60, 40, 60, 120]); }
+      $('fete-partage').onclick = async () => {
+        if (window.Stats) Stats.evt('partage', 'titre');
+        const etat = await Graph.partagerTitre(fete);
+        const b = $('fete-partage'); if (!b) return;
+        if (etat === 'copié') b.textContent = '✅ ' + TR('COPIÉ — collez où vous voulez');
+        else if (etat === 'partagé') b.textContent = '✅ ' + TR('PARTAGÉ');
+      };
+    }
     $('close').onclick = () => { const tid = st.t.id, span = (st.t.span || 1) - 1;
       c.tour = null; Career.clearEntry(c, c.world.week); advanceWeek(tid, [], span); };
     return;
@@ -2354,10 +2412,6 @@ function endCareer(){
     if (window.Compte && Compte.connecte) Compte.synchroniser().catch(() => {});
   }
 
-  const t = c.me.titles;
-  const pal = [['💎 ' + TR('Grands Chelems'),t.slam],['🎪 ' + TR('Masters'),t.finals],['🥈 Masters 1000',t.m1000],
-    ['🥉 ATP 500',t.atp500],['🎖️ ATP 250',t.atp250],['📉 Challengers',t.ch],['🌱 ITF',t.itf]].filter(x=>x[1]>0);
-
   fullScreen(`<div class="final-hero">
       <div class="final-tier">${tier.label}</div>
       <div class="final-name">${esc(c.me.name)} ${c.me.nation.flag}</div>
@@ -2372,8 +2426,7 @@ function endCareer(){
       <div class="row"><span class="r-main"><span class="r-t">${TR('Gains en carrière')}</span></span><span class="r-v">${M$(c.earned)}</span></div>
       <div class="row"><span class="r-main"><span class="r-t">${TR('Semaines à la place de n°1')}</span></span><span class="r-v">${c.weeksNo1}</span></div>
     </div>
-    ${pal.length?`<div class="sec">${TR('PALMARÈS')}</div><div class="panel">${pal.map(p=>
-      `<div class="row"><span class="r-main"><span class="r-t">${p[0]}</span></span><span class="r-v">${p[1]}</span></div>`).join('')}</div>`:''}
+    <div class="sec">${TR('VOTRE VITRINE')}</div>${Graph.vitrine(c.me.titles)}
     <div class="sec">${TR('SAISON PAR SAISON')}</div><div class="panel">${c.seasons.map(s=>
       `<div class="draw-line"><span class="dl-r">${s.age} ${TR('ans')}</span>
        <span>${s.titles.length ? esc(s.titles.slice(0,2).map(x => nomTournoi(x)).join(', ')) + (s.titles.length>2?` +${s.titles.length-2}`:'') : '<span style="color:var(--txt3)">—</span>'}</span>
@@ -2511,10 +2564,12 @@ function classementScreen(monScore, retour, vue){
       <div class="week-when">${TR('CLASSEMENT MONDIAL')}</div>
       <div class="week-what">${TR('Les vrais joueurs')}</div>
       <div class="week-why">${TR(v.desc)}</div></div>
-    <div class="cl-vues">${VUES_CLASSEMENT.map(x =>
-      `<button type="button" class="cl-vue${x.id === vue ? ' actif' : ''}" data-vue="${x.id}">${TR(x.nom)}</button>`).join('')}</div>
+    <div class="cl-vues quatre">${VUES_CLASSEMENT.map(x =>
+      `<button type="button" class="cl-vue${x.id === vue ? ' actif' : ''}" data-vue="${x.id}">${TR(x.nom)}</button>`).join('')}
+      <button type="button" class="cl-vue" data-vue="amis">${TR('Entre amis')}</button></div>
     <div id="cl-corps"><div class="empty">${TR('Chargement…')}</div></div>`, retour);
-  document.querySelectorAll('.cl-vue').forEach(b => b.onclick = () => classementScreen(monScore, retour, b.dataset.vue));
+  document.querySelectorAll('.cl-vue').forEach(b => b.onclick = () =>
+    b.dataset.vue === 'amis' ? Ligues.ecran(monScore, retour) : classementScreen(monScore, retour, b.dataset.vue));
   const qs = '?vue=' + vue + (monScore != null ? '&score=' + encodeURIComponent(monScore) : '')
            + (window.Stats ? '&joueur=' + encodeURIComponent(Stats.id) : '');
   fetch('/api/classement' + qs).then(r => r.json()).then(d => {

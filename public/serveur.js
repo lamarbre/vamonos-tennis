@@ -87,6 +87,9 @@ db.exec(`
   CREATE INDEX IF NOT EXISTS i_sessions_compte ON sessions(compte_id);
   CREATE TABLE IF NOT EXISTS appareils (joueur_id TEXT PRIMARY KEY, compte_id TEXT);
   CREATE INDEX IF NOT EXISTS i_appareils_compte ON appareils(compte_id);
+  CREATE TABLE IF NOT EXISTS ligues (code TEXT PRIMARY KEY, createur TEXT, cree_le INTEGER);
+  CREATE TABLE IF NOT EXISTS ligue_membres (code TEXT, ident TEXT, rejoint_le INTEGER, PRIMARY KEY (code, ident));
+  CREATE INDEX IF NOT EXISTS i_ligue_membres_ident ON ligue_membres(ident);
   CREATE INDEX IF NOT EXISTS i_parties_joueur ON parties(joueur_id);
   CREATE INDEX IF NOT EXISTS i_parties_debut  ON parties(debut);
   CREATE INDEX IF NOT EXISTS i_parties_score  ON parties(score);
@@ -212,6 +215,10 @@ function rattacher(joueur, compte){
          titres=CASE WHEN excluded.score > score THEN excluded.titres ELSE titres END,
          score=MAX(score, excluded.score)`, compte, joueur);
   run('DELETE FROM defis WHERE joueur_id=?', joueur);
+  // Les ligues suivent aussi : l'appareil devient le compte.
+  run('UPDATE OR IGNORE ligue_membres SET ident=? WHERE ident=?', compte, joueur);
+  run('DELETE FROM ligue_membres WHERE ident=?', joueur);
+  run('UPDATE ligues SET createur=? WHERE createur=?', compte, joueur);
 }
 const porteur = req => { const h = req.headers.authorization || ''; return h.startsWith('Bearer ') ? h.slice(7) : ''; };
 const PROFIL_MAX = 150000, SAUVEGARDE_MAX = 700000;
@@ -227,6 +234,8 @@ function menage(){
     run('DELETE FROM parties WHERE COALESCE(maj, debut) < ?', limite);
     run('DELETE FROM evenements WHERE quand < ?', limite);
     run('DELETE FROM defis WHERE quand < ?', limite);
+    run('DELETE FROM ligue_membres WHERE rejoint_le < ? AND ident NOT IN (SELECT id FROM comptes) AND ident NOT IN (SELECT id FROM joueurs)', limite);
+    run('DELETE FROM ligues WHERE code NOT IN (SELECT code FROM ligue_membres)');
     run(`DELETE FROM joueurs WHERE vu_le < ? AND id NOT IN (SELECT joueur_id FROM parties)
                                  AND id NOT IN (SELECT joueur_id FROM appareils)`, limite);
   } catch (e){ console.warn('ménage impossible : ' + e.message); }
@@ -295,6 +304,34 @@ function sauvegarde(req, res){
       json(res, 200, { ok: true, maj });
     } catch (e){ json(res, 500, { erreur: e.message }); }
   });
+}
+
+/* Le classement des vrais joueurs, une ligne par identité (voir /api/classement).
+   Partagé avec les ligues entre amis, qui en lisent un sous-ensemble. */
+function classementSql(vue){
+  const debutMois = Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1);
+  const filtre = `p.score IS NOT NULL AND p.statut != 'en cours'` + (vue === 'mois' ? ` AND p.fin >= ${debutMois}` : '');
+  const base = `SELECT p.*, COALESCE(a.compte_id, p.joueur_id) ident FROM parties p
+                LEFT JOIN appareils a ON a.joueur_id=p.joueur_id WHERE ${filtre}`;
+  // Le pseudo affiché : le plus récent connu pour cette identité.
+  const pseudo = `(SELECT j.pseudo FROM parties p2 LEFT JOIN appareils a2 ON a2.joueur_id=p2.joueur_id
+                    JOIN joueurs j ON j.id=p2.joueur_id
+                   WHERE COALESCE(a2.compte_id, p2.joueur_id)=x.joueur AND COALESCE(j.pseudo,'')!=''
+                   ORDER BY p2.maj DESC LIMIT 1)`;
+  const sql = vue === 'cumul'
+    ? `SELECT ident joueur, SUM(score) score, COUNT(*) carrieres, SUM(titres) titres, SUM(chelems) chelems,
+              SUM(COALESCE(no1,0)) no1, MIN(meilleur_rang) best FROM (${base}) GROUP BY ident`
+    : `SELECT ident joueur, score, joueur_nom nom, nation_code code, meilleur_rang best, titres, chelems,
+              saisons, COALESCE(aides,0) aides
+         FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY ident ORDER BY score DESC, meilleur_rang ASC) n FROM (${base}))
+        WHERE n=1`;
+  return { sql, pseudo };
+}
+/* Le pseudo le plus récent d'une identité (compte ou appareil), même sans carrière terminée. */
+function pseudoDe(ident){
+  const r = un(`SELECT j.pseudo FROM joueurs j LEFT JOIN appareils a ON a.joueur_id=j.id
+                 WHERE (j.id=? OR a.compte_id=?) AND COALESCE(j.pseudo,'')!='' ORDER BY j.vu_le DESC LIMIT 1`, ident, ident);
+  return r ? r.pseudo : '';
 }
 
 /* ───────────── API ───────────── */
@@ -369,25 +406,7 @@ function api(req, res, url, corps){
      connecté n'occupe qu'une ligne, quel que soit le nombre de ses téléphones. */
   if (url === '/api/classement'){
     const vue = ['meilleur', 'cumul', 'mois'].includes(d.vue) ? d.vue : 'meilleur';
-    const debutMois = Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1);
-    const filtre = `p.score IS NOT NULL AND p.statut != 'en cours'` + (vue === 'mois' ? ` AND p.fin >= ${debutMois}` : '');
-    const base = `SELECT p.*, COALESCE(a.compte_id, p.joueur_id) ident FROM parties p
-                  LEFT JOIN appareils a ON a.joueur_id=p.joueur_id WHERE ${filtre}`;
-    // Le pseudo affiché : le plus récent connu pour cette identité.
-    const pseudo = `(SELECT j.pseudo FROM parties p2 LEFT JOIN appareils a2 ON a2.joueur_id=p2.joueur_id
-                      JOIN joueurs j ON j.id=p2.joueur_id
-                     WHERE COALESCE(a2.compte_id, p2.joueur_id)=x.joueur AND COALESCE(j.pseudo,'')!=''
-                     ORDER BY p2.maj DESC LIMIT 1)`;
-    let lignes, sql;
-    if (vue === 'cumul'){
-      sql = `SELECT ident joueur, SUM(score) score, COUNT(*) carrieres, SUM(titres) titres, SUM(chelems) chelems,
-                    SUM(COALESCE(no1,0)) no1, MIN(meilleur_rang) best FROM (${base}) GROUP BY ident`;
-    } else {
-      sql = `SELECT ident joueur, score, joueur_nom nom, nation_code code, meilleur_rang best, titres, chelems,
-                    saisons, COALESCE(aides,0) aides
-               FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY ident ORDER BY score DESC, meilleur_rang ASC) n FROM (${base}))
-              WHERE n=1`;
-    }
+    const { sql, pseudo } = classementSql(vue);
     const top = q(`SELECT x.*, ${pseudo} pseudo FROM (${sql}) x ORDER BY score DESC, best ASC LIMIT 100`);
     const total = un(`SELECT COUNT(*) c FROM (${sql})`).c;
     let rangDe = null, pct = null, moi = null;
@@ -422,6 +441,75 @@ function api(req, res, url, corps){
                    WHERE semaine=? ORDER BY score DESC, rang ASC LIMIT 100`, sem);
     const total = un(`SELECT COUNT(*) c FROM defis WHERE semaine=?`, sem).c;
     return json(res, 200, { semaine: sem, top, total });
+  }
+
+  /* ───── Ligues entre amis ─────
+     Une ligue n'a pas de nom à taper (rien à modérer) : un code de six caractères à
+     partager, et le classement de ses membres. Le membre est l'identité (le compte
+     s'il existe, l'appareil sinon), comme dans le classement mondial. */
+  if (url.startsWith('/api/ligue')){
+    const joueur = String(d.joueur || '').slice(0, 40);
+    const moi = joueur ? identite(joueur) : null;
+    const code = String(d.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+
+    if (url === '/api/ligues'){                       // GET : mes ligues
+      if (!moi) return json(res, 200, { ligues: [] });
+      const ligues = q(`SELECT l.code, l.createur, (SELECT COUNT(*) FROM ligue_membres m2 WHERE m2.code=l.code) membres
+                          FROM ligue_membres m JOIN ligues l ON l.code=m.code WHERE m.ident=? ORDER BY m.rejoint_le DESC`, moi)
+        .map(l => ({ code: l.code, membres: l.membres, createur: pseudoDe(l.createur), moiCreateur: l.createur === moi }));
+      return json(res, 200, { ligues });
+    }
+    if (url === '/api/ligue/creer' && req.method === 'POST'){
+      if (!moi) return json(res, 400, { erreur:'joueur' });
+      if (tropVite(ip, 'ligue', 20, 3600e3)) return json(res, 429, { erreur:'trop de ligues' });
+      if (un('SELECT COUNT(*) c FROM ligues WHERE createur=?', moi).c >= 10) return json(res, 400, { erreur:'limite' });
+      const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+      let c = '';
+      for (let essai = 0; essai < 20; essai++){
+        c = Array.from(crypto.randomBytes(6), b => A[b % A.length]).join('');
+        if (!un('SELECT code FROM ligues WHERE code=?', c)) break;
+      }
+      run('INSERT INTO ligues (code, createur, cree_le) VALUES (?,?,?)', c, moi, now());
+      run('INSERT OR IGNORE INTO ligue_membres (code, ident, rejoint_le) VALUES (?,?,?)', c, moi, now());
+      return json(res, 200, { code: c });
+    }
+    if (url === '/api/ligue/rejoindre' && req.method === 'POST'){
+      if (!moi) return json(res, 400, { erreur:'joueur' });
+      if (tropVite(ip, 'rejoindre', 40, 3600e3)) return json(res, 429, { erreur:'trop de tentatives' });
+      if (!un('SELECT code FROM ligues WHERE code=?', code)) return json(res, 404, { erreur:'code' });
+      if (!un('SELECT 1 x FROM ligue_membres WHERE code=? AND ident=?', code, moi)){
+        if (un('SELECT COUNT(*) c FROM ligue_membres WHERE code=?', code).c >= 50) return json(res, 400, { erreur:'pleine' });
+        if (un('SELECT COUNT(*) c FROM ligue_membres WHERE ident=?', moi).c >= 20) return json(res, 400, { erreur:'limite' });
+        run('INSERT INTO ligue_membres (code, ident, rejoint_le) VALUES (?,?,?)', code, moi, now());
+      }
+      return json(res, 200, { ok: true, code });
+    }
+    if (url === '/api/ligue/quitter' && req.method === 'POST'){
+      if (!moi) return json(res, 400, { erreur:'joueur' });
+      run('DELETE FROM ligue_membres WHERE code=? AND ident=?', code, moi);
+      if (!un('SELECT COUNT(*) c FROM ligue_membres WHERE code=?', code).c) run('DELETE FROM ligues WHERE code=?', code);
+      return json(res, 200, { ok: true });
+    }
+    if (url === '/api/ligue'){                        // GET : le classement d'une ligue
+      if (!un('SELECT code FROM ligues WHERE code=?', code)) return json(res, 404, { erreur:'code' });
+      const membres = q('SELECT ident FROM ligue_membres WHERE code=?', code).map(m => m.ident);
+      const vue = ['meilleur', 'mois', 'defi'].includes(d.vue) ? d.vue : 'meilleur';
+      const marques = membres.map(() => '?').join(',');
+      let rangs;
+      if (vue === 'defi'){
+        const jourD = /^\d{4}-\d{2}-\d{2}$/.test(String(d.jour || '')) ? String(d.jour) : jour(now());
+        rangs = q(`SELECT joueur_id joueur, score, nom, rang best, titres FROM defis
+                    WHERE semaine=? AND joueur_id IN (${marques})`, jourD, ...membres);
+      } else {
+        const { sql } = classementSql(vue);
+        rangs = q(`SELECT * FROM (${sql}) WHERE joueur IN (${marques})`, ...membres);
+      }
+      const parId = new Map(rangs.map(r => [r.joueur, r]));
+      const top = membres.map(m => Object.assign({ joueur: m, score: null }, parId.get(m) || {}, { pseudo: pseudoDe(m) }))
+        .sort((a, b) => (b.score == null ? -1 : b.score) - (a.score == null ? -1 : a.score));
+      return json(res, 200, { code, vue, top, membres: membres.length, estMembre: !!moi && membres.includes(moi) });
+    }
+    return json(res, 404, { erreur:'route' });
   }
 
   if (url === '/api/config')
@@ -693,7 +781,7 @@ http.createServer((req, res) => {
 
   if (url.startsWith('/api/')){
     if (url === '/api/compte/sauvegarde') return sauvegarde(req, res);
-    if ((url === '/api/classement' || url === '/api/defi' || url === '/api/config') && req.method === 'GET'){
+    if (['/api/classement', '/api/defi', '/api/config', '/api/ligue', '/api/ligues'].includes(url) && req.method === 'GET'){
       const qs = {}; (req.url.split('?')[1] || '').split('&').forEach(p => { const [k, v] = p.split('='); if (k) qs[decodeURIComponent(k)] = decodeURIComponent(v || ''); });
       try { return api(req, res, url, qs); } catch (e){ return json(res, 500, { erreur:e.message }); }
     }
