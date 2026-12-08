@@ -223,47 +223,66 @@ function home(){
 
 /* ══════════════════ CRÉATION ══════════════════ */
 
-/* Un pseudo, et rien d'autre. Pas de compte, pas de mot de passe, pas d'adresse :
-   juste de quoi apparaître au Panthéon et distinguer deux joueurs. */
+/* Le premier écran d'une carrière : un nom (le pseudo des classements devient aussi le
+   nom du joueur, pour qu'on s'y reconnaisse), et le rythme, express ou complet, choisi
+   d'entrée. Pas de compte, pas de mot de passe, pas d'adresse. L'écran suivant est la
+   fiche du joueur : visage, tenue, main, revers — on le fait sien avant le premier point. */
+const RYTHMES = [
+  { id:'express', titre:'⚡ Carrière express', duree:'10 à 15 minutes',
+    desc:"Un plan par saison, le circuit s'occupe du reste. Vous jouez les matchs qui comptent." },
+  { id:'full', titre:'🗓️ Carrière complète', duree:'Plusieurs heures',
+    desc:'Semaine après semaine : votre calendrier, votre entraînement, chaque match jeu par jeu.' }
+];
 function pickPseudo(){
   G.retirages = 0; G.retiragesBonus = 0; G.lookGarde = null; G.nomGarde = null;
   const actuel = (window.Stats && Stats.pseudo) || '';
   G.back = [];
+  let rythme = G.rythme || 'express';
   fullScreen(`<div class="week-hero">
-      <div class="week-when">${TR('AVANT DE COMMENCER')}</div>
-      <div class="week-what">${TR('Comment vous appelle-t-on ?')}</div>
-      <div class="week-why">${TR('Ce pseudo accompagnera vos carrières. Vous pourrez le changer plus tard.')}</div></div>
+      <div class="week-when">${TR('NOUVELLE CARRIÈRE')}</div>
+      <div class="week-what">${TR("Comment s'appelle votre joueur ?")}</div>
+      <div class="week-why">${TR('Ce nom sera celui de votre joueur, et votre pseudo dans les classements.')}</div></div>
     <input id="pseudo" class="champ" type="text" maxlength="24" autocomplete="nickname"
-           placeholder="${TR('Votre pseudo')}" value="${esc(actuel)}">
+           placeholder="${TR('Votre nom de joueur')}" value="${esc(actuel === 'Anonyme' ? '' : actuel)}">
     <p class="p-meta" style="margin:-4px 0 10px">${TR('Visible des autres joueurs dans les classements. Insultes, propos haineux ou choquants interdits : ces pseudos sont masqués.')} <a href="${(window.I18N && I18N.langue && I18N.langue !== 'fr') ? 'legal-' + I18N.langue + '.html' : 'legal.html'}#conduite">${TR('Règles')}</a></p>
-    <button class="btn btn-primary" id="prapide">⚡ ${TR('DÉPART RAPIDE')}</button>
-    <p class="p-meta" style="margin:-4px 0 10px">${TR('Le jeu tire un joueur pour vous et lance une saison express. Vous jouez dans dix secondes.')}</p>
-    <button class="btn btn-ghost" id="pgo">🎾 ${TR('CRÉER MON JOUEUR MOI-MÊME')}</button>
+    <div class="sec">${TR('VOTRE RYTHME')}</div>
+    <div class="rythmes">${RYTHMES.map(r => `<button type="button" class="rythme${r.id === rythme ? ' actif' : ''}" data-r="${r.id}">
+        <b>${TR(r.titre)}</b><span>${TR(r.desc)}</span><i>${TR(r.duree)}</i></button>`).join('')}</div>
+    <p class="p-meta" style="margin:2px 0 12px">${TR('Vous pourrez changer de rythme en cours de carrière.')}</p>
+    <button class="btn btn-primary" id="prapide">🎾 ${TR('CRÉER MON JOUEUR')}</button>
+    <p class="p-meta" style="margin:-4px 0 10px">${TR("À l'écran suivant : son visage, sa tenue, sa main forte. Le reste est tiré pour vous.")}</p>
+    <button class="btn btn-ghost" id="pgo">⚙️ ${TR('TOUT RÉGLER MOI-MÊME')}</button>
+    <p class="p-meta" style="margin:-4px 0 10px">${TR('Nation, style de jeu, formation, niveau de difficulté.')}</p>
     <p class="p-meta" style="margin-top:14px">${TR('Aucun compte, aucun mot de passe, aucune adresse e-mail. Le jeu retient seulement ce pseudo et le déroulé de vos parties.')}</p>`, home);
 
+  document.querySelectorAll('.rythme').forEach(b => b.onclick = () => {
+    rythme = G.rythme = b.dataset.r;
+    document.querySelectorAll('.rythme').forEach(o => o.classList.toggle('actif', o === b));
+  });
   const champ = $('pseudo');
   const nommer = () => {
     const v = (champ.value || '').trim().slice(0, 24);
     if (window.Stats) Stats.bonjour(v || 'Anonyme');
+    G.nomGarde = v || null;              // le pseudo devient le nom du joueur (vide : le jeu en tire un)
   };
   const partir = () => { nommer(); creation(); };
-  /* Départ rapide : 43 % des abandons se produisaient avant la fin de la première
-     saison, et neuf écrans séparaient l'arrivée du premier point joué. Ici on tire
-     un joueur crédible et on part en Express — le chemin long reste à un clic. */
+  /* Le chemin court : nation de la langue, le reste tiré au sort, puis la fiche du
+     joueur pour le personnaliser. 43 % des abandons se produisaient avant la fin de la
+     première saison : on garde le moins d'écrans possible avant le premier point. */
   $('prapide').onclick = () => {
     nommer();
-    if (window.Stats) Stats.evt('depart_rapide');
+    if (window.Stats) Stats.evt('depart_rapide', rythme);
     const langue = (window.I18N && I18N.langue) || 'fr';
     const natCode = NATION_LANGUE[langue] || 'FRA';
     const nation = NATIONS.find(n => n.code === natCode) || NATIONS[0];
     const pick = a => a[Math.floor(Math.random() * a.length)];
     G.draft = { nation, gender: Math.random() < 0.5 ? 'm' : 'w',
                 style: pick(STYLES), origin: pick(ORIGINS), lifestyle: pick(LIFESTYLES),
-                mode: 'express', rapide: true };
+                mode: rythme, rapide: true };
     launch();
   };
   $('pgo').onclick = partir;
-  champ.onkeydown = e => { if (e.key === 'Enter') partir(); };
+  champ.onkeydown = e => { if (e.key === 'Enter') $('prapide').click(); };
   setTimeout(() => { try { champ.focus(); } catch (e){} }, 60);
 }
 function renderPick(title, sub, items, grid){
@@ -302,7 +321,6 @@ function launch(){
     c.look = G.lookGarde || lookAlea(c.me.gender);
     if (G.nomGarde) c.me.name = G.nomGarde;
     G.tab = 'week'; G.back = [];
-    if (G.draft && G.draft.rapide){ demarrerPartie(); return Pub.interstitiel('partie').then(exRapideIntro); }
     ficheJoueur();
   });
 }
@@ -446,7 +464,7 @@ function creation(){
   const lg = (window.I18N && I18N.langue) || 'fr';
   const d = G.draft = {
     nation: NATIONS.find(n => n.code === (NATION_LANGUE[lg] || 'FRA')) || NATIONS[0],
-    gender:'m', style:STYLES[0], origin:ORIGINS[0], lifestyle:LIFESTYLES[0], mode:'express', diff:0 };
+    gender:'m', style:STYLES[0], origin:ORIGINS[0], lifestyle:LIFESTYLES[0], mode:G.rythme || 'express', diff:0 };
   G.back = [];
   if (window.Stats) Stats.voir('creation:unique');
   const fxVie = l => Object.entries(l.fx).map(([k, v]) => {
@@ -481,7 +499,7 @@ function creation(){
       <div class="week-why">${TR('Tout est déjà réglé : changez ce que vous voulez, puis lancez.')}</div></div>
       <div class="sec">${TR('VOTRE NOM')}</div>
       <input id="crnom" class="champ" type="text" maxlength="24" autocomplete="off"
-             placeholder="${TR('Prénom Nom — vide : le jeu en tire un')}">`
+             placeholder="${TR('Prénom Nom — vide : le jeu en tire un')}" value="${esc(G.nomGarde || '')}">`
     + GR.map((gr, gi) => `<div class="sec">${gr.t}</div>
       ${gr.serre ? `<button type="button" class="cr-pli" id="crpli-${gi}"><span>${gr.lab(d[gr.k])}</span><i>${TR('Changer')} ▾</i></button>` : ''}
       <div class="cr-g${gr.serre ? ' serre plie' : ''}" data-g="${gi}">${gr.items.map((it, i) =>
@@ -581,7 +599,10 @@ function ficheJoueur(){
     me.name = nomSaisi();
     G.lookGarde = null; G.nomGarde = null;
     demarrerPartie();
-    Pub.interstitiel('partie').then(() => { if (c.mode === 'express') return exPlan(); setTab('week'); });
+    Pub.interstitiel('partie').then(() => {
+      if (c.mode === 'express') return G.draft && G.draft.rapide ? exRapideIntro() : exPlan();
+      setTab('week');
+    });
   };
   if ($('frebonus')) $('frebonus').onclick = () => Pub.recompense('retirages').then(ok => {
     if (!ok) return;

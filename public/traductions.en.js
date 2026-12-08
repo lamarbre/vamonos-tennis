@@ -938,5 +938,20 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "Débloquer":"Unblock",
 "Aucun joueur bloqué.":"No blocked players.",
 "Visible des autres joueurs dans les classements. Insultes, propos haineux ou choquants interdits : ces pseudos sont masqués.":"Visible to other players in the rankings. Insults, hateful or shocking content are forbidden: such nicknames are hidden.",
-"Règles":"Rules"
+"Règles":"Rules",
+
+/* ── 1.2.2 : premier écran ── */
+"Comment s'appelle votre joueur ?":"What is your player called?",
+"Ce nom sera celui de votre joueur, et votre pseudo dans les classements.":"This will be your player's name, and your nickname in the rankings.",
+"Votre nom de joueur":"Your player name",
+"⚡ Carrière express":"⚡ Express career",
+"🗓️ Carrière complète":"🗓️ Full career",
+"10 à 15 minutes":"10 to 15 minutes",
+"Plusieurs heures":"Several hours",
+"Un plan par saison, le circuit s'occupe du reste. Vous jouez les matchs qui comptent.":"One plan per season, the tour handles the rest. You play the matches that matter.",
+"Semaine après semaine : votre calendrier, votre entraînement, chaque match jeu par jeu.":"Week after week: your schedule, your training, every match game by game.",
+"Vous pourrez changer de rythme en cours de carrière.":"You can change pace during your career.",
+"À l'écran suivant : son visage, sa tenue, sa main forte. Le reste est tiré pour vous.":"Next screen: their face, outfit and strong hand. The rest is drawn for you.",
+"TOUT RÉGLER MOI-MÊME":"SET EVERYTHING MYSELF",
+"Nation, style de jeu, formation, niveau de difficulté.":"Nation, playing style, background, difficulty level."
 });

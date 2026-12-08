@@ -938,5 +938,20 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "Débloquer":"Freigeben",
 "Aucun joueur bloqué.":"Keine blockierten Spieler.",
 "Visible des autres joueurs dans les classements. Insultes, propos haineux ou choquants interdits : ces pseudos sont masqués.":"Für andere Spieler in den Ranglisten sichtbar. Beleidigungen, Hass oder Schockierendes sind verboten: solche Namen werden ausgeblendet.",
-"Règles":"Regeln"
+"Règles":"Regeln",
+
+/* ── 1.2.2 : premier écran ── */
+"Comment s'appelle votre joueur ?":"Wie heißt dein Spieler?",
+"Ce nom sera celui de votre joueur, et votre pseudo dans les classements.":"Das wird der Name deines Spielers und dein Spielername in den Ranglisten.",
+"Votre nom de joueur":"Dein Spielername",
+"⚡ Carrière express":"⚡ Express-Karriere",
+"🗓️ Carrière complète":"🗓️ Komplette Karriere",
+"10 à 15 minutes":"10 bis 15 Minuten",
+"Plusieurs heures":"Mehrere Stunden",
+"Un plan par saison, le circuit s'occupe du reste. Vous jouez les matchs qui comptent.":"Ein Plan pro Saison, die Tour erledigt den Rest. Du spielst die Matches, die zählen.",
+"Semaine après semaine : votre calendrier, votre entraînement, chaque match jeu par jeu.":"Woche für Woche: dein Kalender, dein Training, jedes Match Spiel für Spiel.",
+"Vous pourrez changer de rythme en cours de carrière.":"Du kannst das Tempo während der Karriere ändern.",
+"À l'écran suivant : son visage, sa tenue, sa main forte. Le reste est tiré pour vous.":"Auf dem nächsten Bildschirm: Gesicht, Outfit, starke Hand. Der Rest wird für dich ausgelost.",
+"TOUT RÉGLER MOI-MÊME":"ALLES SELBST EINSTELLEN",
+"Nation, style de jeu, formation, niveau de difficulté.":"Nation, Spielstil, Ausbildung, Schwierigkeitsgrad."
 });
