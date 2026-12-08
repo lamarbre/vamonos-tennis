@@ -2189,7 +2189,7 @@ function renderMatch(){
       b.onclick = () => {
         const srv = m.server, i0 = m.trace ? m.trace.length : 0;
         MatchEngine.resolveMoment(m, o.id);
-        if (window.Direct && Direct.pret() && m.trace) return animerPuis(m, m.trace.slice(i0), 1);
+        if (window.Direct && Direct.pret() && m.trace) return animerPuis(m, m.trace.slice(i0), 1.5);
         pointAnime(m, srv, renderMatch);
       };
       $('mopts').appendChild(b);
@@ -2264,7 +2264,9 @@ function renderMatch(){
       if (G.exMatch) return simuleVite(m, false);   // on file au prochain point décisif
       const i0 = m.trace ? m.trace.length : 0;
       MatchEngine.playGame(m);
-      if (window.Direct && Direct.pret() && m.trace) return animerPuis(m, m.trace.slice(i0), 2.2);
+      // Sur le court, seul le point qui conclut le jeu est rejoué : montrer chaque point
+      // faisait durer un jeu près de 15 secondes, et un match plusieurs minutes.
+      if (window.Direct && Direct.pret() && m.trace) return animerPuis(m, m.trace.slice(i0).slice(-1), 1.8);
       renderMatch();
     };
     if ($('direct-tg')) $('direct-tg').onclick = () => { Direct.basculer(); renderMatch(); };

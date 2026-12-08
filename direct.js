@@ -335,7 +335,7 @@ function construirePoint(e, m){
   } else {
     // Échange. Le dernier coup est le coup gagnant du vainqueur, ou la faute du perdant.
     const dernier = e.fin === 'winner' ? e.w : 1 - e.w;
-    let n = Math.max(1, Math.min(e.len || 3, e.big ? 9 : 6));
+    let n = Math.max(1, Math.min(e.len || 3, e.big ? 7 : 5));
     const frappeur = k => (k % 2 === 1) ? srv : rcv;        // coup k (1 = service)
     if (frappeur(n) !== dernier) n++;
     let pos = haut;
