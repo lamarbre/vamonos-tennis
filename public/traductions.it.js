@@ -953,5 +953,8 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "Vous pourrez changer de rythme en cours de carrière.":"Potrai cambiare ritmo durante la carriera.",
 "À l'écran suivant : son visage, sa tenue, sa main forte. Le reste est tiré pour vous.":"Nella schermata successiva: volto, divisa, mano forte. Il resto è sorteggiato per te.",
 "TOUT RÉGLER MOI-MÊME":"IMPOSTO TUTTO IO",
-"Nation, style de jeu, formation, niveau de difficulté.":"Nazione, stile di gioco, formazione, livello di difficoltà."
+"Nation, style de jeu, formation, niveau de difficulté.":"Nazione, stile di gioco, formazione, livello di difficoltà.",
+
+/* ── lien Google Play ── */
+"Disponible sur":"Disponibile su"
 });

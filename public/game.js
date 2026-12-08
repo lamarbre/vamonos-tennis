@@ -124,6 +124,7 @@ const Serie = (() => {
   return { lire, marquer };
 })();
 
+const LIEN_PLAY = 'https://play.google.com/store/apps/details?id=com.vamonostennis.app';
 function home(){
   const badges = Store.get('badges', []);
   const pan = Store.get('pantheon', []);
@@ -161,6 +162,11 @@ function home(){
       + (Pub.natif ? ` · <a href="#" id="btn-confid">${TR('Choix publicitaires')}</a>` : '');
     if ($('btn-confid')) $('btn-confid').onclick = e => { e.preventDefault(); Pub.confidentialite(); };
   }
+  /* Sur le site seulement : l'application existe aussi (dans l'appli, ce serait absurde).
+     L'App Store s'ajoutera ici quand Apple aura validé la version iPhone. */
+  const zst = $('home-stores');
+  if (zst) zst.innerHTML = Pub.natif ? '' : `<a class="btn btn-ghost store-lien" href="${LIEN_PLAY}" target="_blank" rel="noopener">
+      <span class="store-ico" aria-hidden="true">▶</span><span><small>${TR('Disponible sur')}</small>Google Play</span></a>`;
   const zp = $('home-pub');
   if (zp){
     zp.innerHTML = !Pub.actif ? '' : Pub.sansPub
