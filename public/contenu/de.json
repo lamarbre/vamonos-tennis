@@ -16,7 +16,7 @@
       "description": "Tennis Manager Spiel kostenlos im Browser: Führe deinen eigenen Profi von 16 Jahren bis zum Karriereende, mit Team, Turnierplan, Training und Rangliste.",
       "h1": "Tennis Manager: Führe deinen Profi bis an die Weltspitze",
       "nav": "Tennis Manager",
-      "intro": "<p>Du suchst einen <strong>Tennis Manager</strong>, in dem du nicht nur Zahlen hin- und herschiebst, sondern eine echte Laufbahn steuerst? In Vamonos Tennis bist du kein Vereinsboss: Du <b>bist</b> der Spieler. Mit 16 Jahren startest du ganz unten, planst jede Saison, stellst dein Team zusammen und kämpfst dich durch eine lebendige Tour – bis zum Rücktritt, rund zwanzig Saisons später. Kostenlos, direkt im Browser, auf Android und bald auch auf dem iPhone.</p>",
+      "intro": "<p>Du suchst einen <strong>Tennis Manager</strong>, in dem du nicht nur Zahlen hin- und herschiebst, sondern eine echte Laufbahn steuerst? In Vamonos Tennis bist du kein Vereinsboss: Du <b>bist</b> der Spieler. Mit 16 Jahren startest du ganz unten, planst jede Saison, stellst dein Team zusammen und kämpfst dich durch eine lebendige Tour – bis zum Rücktritt, rund zwanzig Saisons später. Kostenlos, direkt im Browser, auf Android und auf dem iPhone.</p>",
       "sections": [
         {
           "h2": "Ein Tennis Manager Spiel, in dem du selbst auf dem Platz stehst",
@@ -77,7 +77,7 @@
         }
       ],
       "faq": [
-        { "q": "Ist der Tennis Simulator kostenlos?", "a": "Ja. Im Browser spielst du gratis, ohne Konto und ohne Werbung. Auf Android und bald auf dem iPhone ist die App kostenlos mit Werbung." },
+        { "q": "Ist der Tennis Simulator kostenlos?", "a": "Ja. Im Browser spielst du gratis, ohne Konto und ohne Werbung. Auf Android und dem iPhone ist die App kostenlos mit Werbung." },
         { "q": "Steuere ich jeden einzelnen Schlag?", "a": "Nein. Du gibst Matchplan und Taktik vor und triffst bei Break-, Satz- und Matchbällen die Wahl zwischen sicherem und riskantem Schlag." },
         { "q": "Gibt es echte Spieler und Turniere?", "a": "Nein. Alle Spieler und Namen sind erfunden, die Turnierkategorien orientieren sich aber am echten Profitennis." },
         { "q": "Kann ich als Spielerin antreten?", "a": "Ja, die Damen-Tour ist komplett spielbar, mit Grand Slams über zwei Gewinnsätze." },
@@ -102,7 +102,7 @@
         },
         {
           "h2": "Kostenloses Tennisspiel auch auf Android und iPhone",
-          "html": "<p>Lieber unterwegs? Die App gibt es kostenlos bei Google Play, im App Store für das iPhone folgt sie bald. In den Apps finanziert Werbung das Spiel; mit einem einmaligen Kauf „Ohne Werbung“ verschwinden die eingeblendeten Anzeigen. Wenn du willst, meldest du dich mit Apple oder Google an und sicherst deinen Fortschritt online, um auf mehreren Geräten weiterzuspielen. Pflicht ist das nicht.</p>"
+          "html": "<p>Lieber unterwegs? Die App gibt es kostenlos bei Google Play und im App Store für das iPhone. In den Apps finanziert Werbung das Spiel; mit einem einmaligen Kauf „Ohne Werbung“ verschwinden die eingeblendeten Anzeigen. Wenn du willst, meldest du dich mit Apple oder Google an und sicherst deinen Fortschritt online, um auf mehreren Geräten weiterzuspielen. Pflicht ist das nicht.</p>"
         },
         {
           "h2": "Jeden Tag ein Grund, wiederzukommen",
@@ -115,10 +115,10 @@
       ],
       "faq": [
         { "q": "Ist das Tennisspiel wirklich kostenlos?", "a": "Ja. Im Browser zahlst du nichts und siehst keine Werbung. Die Apps sind gratis mit Werbung, die du per einmaligem Kauf entfernen kannst." },
-        { "q": "Muss ich etwas herunterladen?", "a": "Nein. Im Browser startest du ohne Download. Nur wer die App möchte, lädt sie bei Google Play oder bald im App Store herunter." },
+        { "q": "Muss ich etwas herunterladen?", "a": "Nein. Im Browser startest du ohne Download. Nur wer die App möchte, lädt sie bei Google Play oder im App Store herunter." },
         { "q": "Brauche ich ein Konto?", "a": "Nein. Ein Konto über Apple oder Google ist freiwillig und dient nur dazu, deinen Fortschritt online zu sichern und auf mehreren Geräten zu nutzen." },
         { "q": "Kann ich gegen Freunde spielen?", "a": "Es gibt keinen Echtzeit-Mehrspielermodus, aber du kannst mit Freunden eine Liga gründen und dich in der Tages-Challenge messen." },
-        { "q": "Läuft das Spiel auf dem Handy?", "a": "Ja, im mobilen Browser und als App auf Android. Die iPhone-App erscheint bald im App Store." }
+        { "q": "Läuft das Spiel auf dem Handy?", "a": "Ja, im mobilen Browser und als App auf Android. Die iPhone-App gibt es im App Store." }
       ]
     },
     "numero1": {
@@ -281,7 +281,7 @@
         { "q": "Ist Vamonos Tennis kostenlos?", "a": "Ja. Im Browser auf www.vamonostennis.com ist das Spiel kostenlos und werbefrei. Die Apps für Android und iPhone sind ebenfalls kostenlos und werden durch Werbung finanziert." },
         { "q": "Brauche ich ein Konto?", "a": "Nein. Du kannst sofort ohne Konto spielen. Eine Anmeldung mit Apple oder Google ist freiwillig." },
         { "q": "Wie wird mein Fortschritt gespeichert?", "a": "Mit einem freiwilligen Konto über Apple oder Google sicherst du deinen Fortschritt online und spielst auf mehreren Geräten weiter." },
-        { "q": "Auf welchen Plattformen kann ich spielen?", "a": "Im Browser auf Computer, Tablet und Smartphone, als App bei Google Play für Android und bald im App Store für das iPhone." },
+        { "q": "Auf welchen Plattformen kann ich spielen?", "a": "Im Browser auf Computer, Tablet und Smartphone, als App bei Google Play für Android und im App Store für das iPhone." },
         { "q": "In welchen Sprachen gibt es das Spiel?", "a": "Auf Deutsch, Englisch, Französisch, Spanisch, Italienisch und Portugiesisch." },
         { "q": "Wie lange dauert eine Karriere?", "a": "Sie läuft von 16 Jahren bis zum Rücktritt, rund zwanzig Saisons. Im Express-Modus sind das 10 bis 15 Minuten, in der vollen Karriere mehrere Stunden." },
         { "q": "Was ist die Tages-Challenge?", "a": "Jeden Tag bekommen alle denselben Spieler und dieselbe Tour. Du spielst eine Express-Saison und vergleichst dein Ergebnis in der Tagesrangliste." },

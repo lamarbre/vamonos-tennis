@@ -125,6 +125,7 @@ const Serie = (() => {
 })();
 
 const LIEN_PLAY = 'https://play.google.com/store/apps/details?id=com.vamonostennis.app';
+const LIEN_APPSTORE = 'https://apps.apple.com/app/id6844173767';
 function home(){
   const badges = Store.get('badges', []);
   const pan = Store.get('pantheon', []);
@@ -162,13 +163,22 @@ function home(){
       + (Pub.natif ? ` · <a href="#" id="btn-confid">${TR('Choix publicitaires')}</a>` : '');
     if ($('btn-confid')) $('btn-confid').onclick = e => { e.preventDefault(); Pub.confidentialite(); };
   }
-  /* Sur le site seulement : l'application existe aussi (dans l'appli, ce serait absurde).
-     L'App Store s'ajoutera ici quand Apple aura validé la version iPhone. */
   /* Les liens vers les guides : utiles sur le site, inutiles dans l'application. */
   const hg = document.querySelector('.home-guides'); if (hg) hg.classList.toggle('hidden', !!Pub.natif);
+  /* Sur le site seulement : les applications existent aussi (dans l'appli, ce serait absurde).
+     La boutique de l'appareil passe en premier : App Store sur iPhone et iPad, Google Play ailleurs. */
   const zst = $('home-stores');
-  if (zst) zst.innerHTML = Pub.natif ? '' : `<a class="btn btn-ghost store-lien" href="${LIEN_PLAY}" target="_blank" rel="noopener">
+  if (zst){
+    const play = `<a class="btn btn-ghost store-lien" href="${LIEN_PLAY}" target="_blank" rel="noopener">
       <span class="store-ico" aria-hidden="true">▶</span><span><small>${TR('Disponible sur')}</small>Google Play</span></a>`;
+    const apple = `<a class="btn btn-ghost store-lien" href="${LIEN_APPSTORE}" target="_blank" rel="noopener">
+      <svg class="store-ico" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+        stroke-width="2.2" stroke-linecap="round"><path d="M12.6 4.5 6.2 15.6M11.4 4.5l6.4 11.1M4.6 13.2h14.8M5.6 18.2l.9-1.6"/></svg>
+      <span><small>${TR('Télécharger dans l’')}</small>App Store</span></a>`;
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent)
+      || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    zst.innerHTML = Pub.natif ? '' : `<div class="home-row home-stores">${ios ? apple + play : play + apple}</div>`;
+  }
   const zp = $('home-pub');
   if (zp){
     zp.innerHTML = !Pub.actif ? '' : Pub.sansPub

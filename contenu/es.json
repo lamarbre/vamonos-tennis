@@ -106,7 +106,7 @@
         },
         {
           "q": "¿Se puede jugar desde el móvil?",
-          "a": "Sí. Puedes jugar en el navegador del teléfono o del ordenador, y también hay app para Android; la de iPhone llega pronto."
+          "a": "Sí. Puedes jugar en el navegador del teléfono o del ordenador, y también hay apps para Android y para iPhone."
         },
         {
           "q": "¿Hay multijugador?",
@@ -124,7 +124,7 @@
       "sections": [
         {
           "h2": "Un juego de tenis gratis de verdad",
-          "html": "<p>En <b>www.vamonostennis.com</b> el juego es completamente gratuito: no hay que descargar nada, no hace falta crear una cuenta y no verás publicidad. Entras, eliges el nombre de tu jugador y empiezas tu carrera.</p><p>Si prefieres una app, Vamonos Tennis también está en <b>Android (Google Play)</b> y llegará pronto a <b>iPhone (App Store)</b>. Las apps son gratuitas con anuncios, y una <b>compra única \"Sin anuncios\"</b> elimina los anuncios obligatorios para siempre.</p>"
+          "html": "<p>En <b>www.vamonostennis.com</b> el juego es completamente gratuito: no hay que descargar nada, no hace falta crear una cuenta y no verás publicidad. Entras, eliges el nombre de tu jugador y empiezas tu carrera.</p><p>Si prefieres una app, Vamonos Tennis también está en <b>Android (Google Play)</b> y en <b>iPhone (App Store)</b>. Las apps son gratuitas con anuncios, y una <b>compra única \"Sin anuncios\"</b> elimina los anuncios obligatorios para siempre.</p>"
         },
         {
           "h2": "Juego de tenis online en tu navegador, sin descargar",
@@ -158,7 +158,7 @@
         },
         {
           "q": "¿Puedo jugar en el móvil?",
-          "a": "Sí, en el navegador del teléfono o con la app de Android. La app de iPhone llegará pronto a la App Store."
+          "a": "Sí, en el navegador del teléfono o con la app de Android. La app de iPhone ya está disponible en la App Store."
         },
         {
           "q": "¿Puedo jugar con amigos?",
@@ -377,7 +377,7 @@
         },
         {
           "q": "¿En qué plataformas está disponible?",
-          "a": "En el navegador de cualquier dispositivo en www.vamonostennis.com, en Android (Google Play) y, muy pronto, en iPhone (App Store)."
+          "a": "En el navegador de cualquier dispositivo en www.vamonostennis.com, en Android (Google Play) y en iPhone (App Store)."
         },
         {
           "q": "¿En qué idiomas está el juego?",

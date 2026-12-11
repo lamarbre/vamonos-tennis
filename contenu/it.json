@@ -94,7 +94,7 @@
       "sections": [
         {
           "h2": "Un gioco di tennis gratis davvero, nel browser",
-          "html": "<p>Sul sito il gioco è completamente gratuito e senza pubblicità. Basta aprire la pagina e iniziare: nessuna registrazione, nessun file da scaricare. Funziona su computer, tablet e smartphone, ovunque tu abbia un browser.</p><p>Preferisci un'app? Vamonos Tennis è disponibile gratis su Android (Google Play) e arriverà presto su iPhone (App Store). Le app sono gratuite con pubblicità; un acquisto unico «Senza pubblicità» elimina gli annunci imposti.</p>"
+          "html": "<p>Sul sito il gioco è completamente gratuito e senza pubblicità. Basta aprire la pagina e iniziare: nessuna registrazione, nessun file da scaricare. Funziona su computer, tablet e smartphone, ovunque tu abbia un browser.</p><p>Preferisci un'app? Vamonos Tennis è disponibile gratis su Android (Google Play) e su iPhone (App Store). Le app sono gratuite con pubblicità; un acquisto unico «Senza pubblicità» elimina gli annunci imposti.</p>"
         },
         {
           "h2": "Gioco di tennis online senza download: cosa ti aspetta",
@@ -115,9 +115,9 @@
       ],
       "faq": [
         { "q": "Vamonos Tennis è davvero gratis?", "a": "Sì. Sul sito è gratis e senza pubblicità. Le app Android e iPhone sono gratuite con pubblicità, che puoi rimuovere con un acquisto unico «Senza pubblicità»." },
-        { "q": "Devo scaricare qualcosa per giocare?", "a": "No, nel browser si gioca senza download. Se preferisci, puoi installare l'app Android, e presto quella per iPhone." },
+        { "q": "Devo scaricare qualcosa per giocare?", "a": "No, nel browser si gioca senza download. Se preferisci, puoi installare l'app per Android o per iPhone." },
         { "q": "Serve un account?", "a": "No. L'account, tramite Apple o Google, serve solo a salvare i progressi online e ritrovarli su più dispositivi." },
-        { "q": "Si gioca anche da smartphone?", "a": "Sì, dal browser del telefono oppure con l'app Android. L'app per iPhone arriverà presto sull'App Store." },
+        { "q": "Si gioca anche da smartphone?", "a": "Sì, dal browser del telefono oppure con l'app Android. L'app per iPhone è disponibile sull'App Store." },
         { "q": "Posso giocare contro i miei amici?", "a": "Non in tempo reale, ma puoi creare una lega tra amici con un codice di 6 caratteri e confrontare i risultati, oltre alla sfida del giorno." }
       ]
     },
@@ -281,7 +281,7 @@
         { "q": "Vamonos Tennis è gratis?", "a": "Sì. Sul sito www.vamonostennis.com si gioca gratis nel browser, senza download e senza pubblicità. Anche le app Android e iPhone sono gratuite, con pubblicità." },
         { "q": "Devo creare un account?", "a": "No, l'account è facoltativo. Puoi collegarti con Apple o Google solo se vuoi salvare i progressi online." },
         { "q": "Come funziona il salvataggio su più dispositivi?", "a": "Collegandoti con Apple o Google la tua progressione viene salvata online: la ritrovi sul computer, sul tablet o sul telefono." },
-        { "q": "Su quali piattaforme posso giocare?", "a": "Nel browser, su qualsiasi dispositivo, e con l'app Android su Google Play. L'app per iPhone arriverà presto sull'App Store." },
+        { "q": "Su quali piattaforme posso giocare?", "a": "Nel browser, su qualsiasi dispositivo, e con l'app Android su Google Play. L'app per iPhone è disponibile sull'App Store." },
         { "q": "In quali lingue è disponibile il gioco?", "a": "Italiano, francese, inglese, spagnolo, tedesco e portoghese." },
         { "q": "Quanto dura una carriera?", "a": "Una carriera va dai 16 anni al ritiro, circa una ventina di stagioni. In Express la giochi in 10-15 minuti, in Carriera completa servono diverse ore." },
         { "q": "Che cos'è la sfida del giorno?", "a": "Ogni giorno tutti ricevono lo stesso giocatore e lo stesso circuito. Giochi la tua carriera e confronti il risultato nella classifica del giorno." },

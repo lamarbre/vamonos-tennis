@@ -50,7 +50,7 @@
         },
         {
           "q": "Preciso baixar alguma coisa?",
-          "a": "Não. O jogo roda no navegador, no computador ou no celular. Se preferir, também existe o aplicativo para Android, e o de iPhone chega em breve."
+          "a": "Não. O jogo roda no navegador, no computador ou no celular. Se preferir, também existem os aplicativos para Android e iPhone."
         },
         {
           "q": "Dá para jogar no circuito feminino?",
@@ -106,7 +106,7 @@
         },
         {
           "q": "Posso jogar no celular?",
-          "a": "Sim, pelo navegador ou pelo aplicativo Android. A versão para iPhone chega em breve na App Store."
+          "a": "Sim, pelo navegador ou pelo aplicativo Android. A versão para iPhone já está na App Store."
         },
         {
           "q": "Existem níveis de dificuldade?",
@@ -124,7 +124,7 @@
       "sections": [
         {
           "h2": "Um jogo de tênis online sem download",
-          "html": "<p>Basta abrir o site e clicar em jogar. Como é um jogo de tênis online feito para o navegador, ele funciona em praticamente qualquer aparelho, sem ocupar espaço e sem atualização para baixar. Se você gosta de jogar no celular, também pode instalar o aplicativo Android pelo Google Play; a versão para iPhone chega em breve à App Store.</p><p>Nos aplicativos, o jogo também é gratuito, com anúncios. Uma compra única, “Sem anúncios”, remove os anúncios obrigatórios para sempre.</p>"
+          "html": "<p>Basta abrir o site e clicar em jogar. Como é um jogo de tênis online feito para o navegador, ele funciona em praticamente qualquer aparelho, sem ocupar espaço e sem atualização para baixar. Se você gosta de jogar no celular, também pode instalar o aplicativo Android pelo Google Play ou o de iPhone pela App Store.</p><p>Nos aplicativos, o jogo também é gratuito, com anúncios. Uma compra única, “Sem anúncios”, remove os anúncios obrigatórios para sempre.</p>"
         },
         {
           "h2": "O que você faz neste jogo de tênis grátis",
@@ -158,7 +158,7 @@
         },
         {
           "q": "Funciona no celular?",
-          "a": "Sim, no navegador do celular ou no aplicativo Android. A versão para iPhone chega em breve."
+          "a": "Sim, no navegador do celular ou no aplicativo Android. A versão para iPhone já está disponível na App Store."
         },
         {
           "q": "Posso jogar contra amigos?",
@@ -373,7 +373,7 @@
         },
         {
           "q": "Em quais plataformas posso jogar?",
-          "a": "No navegador (computador, tablet ou celular), no aplicativo Android pelo Google Play e, em breve, no iPhone pela App Store."
+          "a": "No navegador (computador, tablet ou celular), no aplicativo Android pelo Google Play e no iPhone pela App Store."
         },
         {
           "q": "Em quais idiomas o jogo está disponível?",

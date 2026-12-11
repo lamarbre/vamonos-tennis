@@ -16,7 +16,7 @@
       "description": "Vamonos Tennis is a free tennis manager game where you are the player: plan your schedule, hire staff, manage money and chase world No. 1. Play now.",
       "h1": "A Tennis Manager Game Where You Are the Player",
       "nav": "Tennis manager game",
-      "intro": "<p>Most tennis manager games hand you a roster and a spreadsheet. <b>Vamonos Tennis</b> hands you one player, a 16-year-old with a racket and big plans, and asks you to run every part of that career until retirement. It's a free tennis management game you can play right in your browser, with apps on Android and, soon, iPhone. Calendar, training, staff, money, body: it's all your call.</p>",
+      "intro": "<p>Most tennis manager games hand you a roster and a spreadsheet. <b>Vamonos Tennis</b> hands you one player, a 16-year-old with a racket and big plans, and asks you to run every part of that career until retirement. It's a free tennis management game you can play right in your browser, with apps on Android and iPhone. Calendar, training, staff, money, body: it's all your call.</p>",
       "sections": [
         {
           "h2": "Manage a career, not a club",
@@ -41,7 +41,7 @@
       ],
       "faq": [
         { "q": "Is Vamonos Tennis really a tennis manager game?", "a": "Yes. Instead of a club, you manage one player's entire career: schedule, training, staff, money, body and match tactics, from age 16 all the way to retirement." },
-        { "q": "Is it free to play?", "a": "Yes. On the website it's free with no ads, no download and no account. The Android app is free with ads, and a one-time <b>No ads</b> purchase removes the forced ads. The iPhone app is coming soon." },
+        { "q": "Is it free to play?", "a": "Yes. On the website it's free with no ads, no download and no account. The Android app is free with ads, and a one-time <b>No ads</b> purchase removes the forced ads. The iPhone app is available on the App Store." },
         { "q": "Can I play on the women's tour?", "a": "Yes. You choose the men's tour, where Grand Slam matches are best of five sets, or the women's tour, where they are best of three." },
         { "q": "Do I need to create an account?", "a": "No. An account is optional (sign in with Apple or Google) and only used to save your progress online and pick it up on several devices." },
         { "q": "How long does a career take?", "a": "About twenty seasons: 10 to 15 minutes in Express mode, several hours in full career mode." }
@@ -53,7 +53,7 @@
       "description": "Live a whole pro career in this free tennis simulator: rankings, injuries, rivals, Grand Slams. A tennis career game for your browser, Android and iPhone.",
       "h1": "The Tennis Simulator That Lets You Live a Whole Career",
       "nav": "Tennis career simulator",
-      "intro": "<p>Looking for a <b>tennis simulator</b> that goes further than a single match? Vamonos Tennis is a free tennis career game where you create a player at 16 and live every season until retirement. Rankings, injuries, rivals, sponsors, Grand Slams: it's all simulated, and it all reacts to your decisions. Play it in your browser, on Android, or soon on iPhone.</p>",
+      "intro": "<p>Looking for a <b>tennis simulator</b> that goes further than a single match? Vamonos Tennis is a free tennis career game where you create a player at 16 and live every season until retirement. Rankings, injuries, rivals, sponsors, Grand Slams: it's all simulated, and it all reacts to your decisions. Play it in your browser, on Android or on iPhone.</p>",
       "sections": [
         {
           "h2": "A tennis career simulator built around one player",
@@ -102,7 +102,7 @@
         },
         {
           "h2": "Play on your phone too",
-          "html": "<p>Prefer an app? Vamonos Tennis is on Google Play for Android, and the iPhone version is coming soon to the App Store. The apps are free with ads. If you'd rather skip them, a one-time <b>No ads</b> purchase removes the forced ads for good. On the website, there are never any ads at all.</p>"
+          "html": "<p>Prefer an app? Vamonos Tennis is on Google Play for Android and on the App Store for iPhone. The apps are free with ads. If you'd rather skip them, a one-time <b>No ads</b> purchase removes the forced ads for good. On the website, there are never any ads at all.</p>"
         },
         {
           "h2": "Quick sessions or a long campaign",
@@ -115,9 +115,9 @@
       ],
       "faq": [
         { "q": "Is Vamonos Tennis really free?", "a": "Yes. The browser version is completely free, with no ads. The Android app is free with ads, and an optional one-time purchase removes them." },
-        { "q": "Do I have to download anything?", "a": "No. You can play directly in your browser at www.vamonostennis.com. The Android app (and the upcoming iPhone app) is there if you prefer it." },
+        { "q": "Do I have to download anything?", "a": "No. You can play directly in your browser at www.vamonostennis.com. The Android and iPhone apps are there if you prefer them." },
         { "q": "Do I need to sign up?", "a": "No account is required. Signing in with Apple or Google is optional and only used to save your progress online and continue on another device." },
-        { "q": "Does it work on mobile?", "a": "Yes. You can play in your phone's browser, download the free Android app from Google Play, or wait for the iPhone app, which is coming soon." },
+        { "q": "Does it work on mobile?", "a": "Yes. You can play in your phone's browser, download the free Android app from Google Play, or get the free iPhone app from the App Store." },
         { "q": "Are there ads?", "a": "Not on the website. The mobile apps show ads, and a one-time <b>No ads</b> purchase removes the forced ones." }
       ]
     },
@@ -277,12 +277,12 @@
         { "q": "Is Vamonos Tennis free?", "a": "Yes. The browser version at www.vamonostennis.com is free, with no download, no account and no ads. The mobile apps are free with ads." },
         { "q": "Do I need an account to play?", "a": "No. You can start playing right away. An account is optional." },
         { "q": "How does saving work?", "a": "If you sign in with Apple or Google, your progress is saved online so you can pick it up on several devices. Signing in is optional and used only for that." },
-        { "q": "Which platforms can I play on?", "a": "In any web browser on the website, on Android through Google Play, and soon on iPhone through the App Store." },
+        { "q": "Which platforms can I play on?", "a": "In any web browser on the website, on Android through Google Play, and on iPhone through the App Store." },
         { "q": "Which languages are available?", "a": "English, French, Spanish, German, Italian and Portuguese." },
         { "q": "How long does a career last?", "a": "A career runs from age 16 to retirement, about twenty seasons. In Express mode that takes 10 to 15 minutes; in full career mode, several hours." },
         { "q": "What is the daily challenge?", "a": "Every day, everyone gets the same player and the same tour, and results go on that day's leaderboard." },
         { "q": "How do leagues with friends work?", "a": "A league has a 6-character code. Share it with your friends so they can join, and compare your careers." },
-        { "q": "Are there ads, and can I remove them?", "a": "The website has no ads. The Android app (and the upcoming iPhone app) is free with ads, and a one-time <b>No ads</b> purchase removes the forced ads." },
+        { "q": "Are there ads, and can I remove them?", "a": "The website has no ads. The Android and iPhone apps are free with ads, and a one-time <b>No ads</b> purchase removes the forced ads." },
         { "q": "What's the difference between Express and full career?", "a": "Express: one plan per season, the tour does the rest and you only play the decisive matches. Full career: you manage all 46 weeks one by one (schedule, training, rest, lessons) and play every match game by game. You can switch mid-career." },
         { "q": "How hard is the game?", "a": "There are three difficulty levels: Normal, Hard and Legend. Your talent, shown in stars, also sets how far your player can progress." },
         { "q": "Is there a leaderboard of real players?", "a": "Yes. Alongside the daily challenge leaderboard, there's a global leaderboard of real players. You can also earn 36 badges and keep a record of all your careers. There's no real-time multiplayer." }

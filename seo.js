@@ -9,6 +9,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 
 const SITE = 'https://www.vamonostennis.com';
 const LIEN_PLAY = 'https://play.google.com/store/apps/details?id=com.vamonostennis.app';
+const LIEN_APPSTORE = 'https://apps.apple.com/app/id6844173767';
 const LANGUES = ['fr', 'en', 'es', 'de', 'it', 'pt'];
 const urlDe = l => SITE + (l === 'fr' ? '/' : '/' + l + '/');
 
@@ -63,7 +64,7 @@ function donneesStructurees(l){
     playMode:'SinglePlayer',
     offers:{ '@type':'Offer', price:'0', priceCurrency:'EUR', availability:'https://schema.org/InStock' },
     publisher:{ '@type':'Organization', name:'DB CORP.', url:SITE },
-    sameAs:[LIEN_PLAY]
+    sameAs:[LIEN_PLAY, LIEN_APPSTORE]
   }).replace(/</g, '\\u003c');
 }
 
@@ -152,7 +153,7 @@ ${p.faq && p.faq.length ? `<h2>${esc(ui.faq_title || 'FAQ')}</h2>\n${p.faq.map(f
 ${cta}
 <div class="autres"><h2>${esc(ui.read_also || '')}</h2><ul>${liens}</ul></div>
 </main>
-<footer><a href="/${l === 'fr' ? '' : l + '/'}">${esc(ui.home_label || 'Vamonos Tennis')}</a><a href="${LIEN_PLAY}">Google Play</a><a href="/${l === 'fr' ? 'legal.html' : 'legal-' + l + '.html'}">Legal</a> © DB CORP.</footer>
+<footer><a href="/${l === 'fr' ? '' : l + '/'}">${esc(ui.home_label || 'Vamonos Tennis')}</a><a href="${LIEN_PLAY}">Google Play</a><a href="${LIEN_APPSTORE}">App Store</a><a href="/${l === 'fr' ? 'legal.html' : 'legal-' + l + '.html'}">Legal</a> © DB CORP.</footer>
 </body>
 </html>`;
 }

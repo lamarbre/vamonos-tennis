@@ -16,7 +16,7 @@
       "description": "Tennis manager gratuit : gérez la carrière d'un joueur pro de 16 ans à la retraite. Calendrier, staff, argent, blessures et matchs décisifs. Jouez !",
       "h1": "Tennis manager : gérez votre carrière de joueur pro",
       "nav": "Tennis manager",
-      "intro": "<p>Vous cherchez un <b>tennis manager</b> où vous ne dirigez pas un club, mais votre propre destin ? Dans Vamonos Tennis, vous êtes le joueur. De vos 16 ans jusqu'à la retraite, vous bâtissez une carrière professionnelle complète : calendrier, entraînement, staff, finances, blessures et matchs décisifs. Un jeu de gestion de tennis gratuit, jouable dans votre navigateur, sur Android et bientôt sur iPhone.</p>",
+      "intro": "<p>Vous cherchez un <b>tennis manager</b> où vous ne dirigez pas un club, mais votre propre destin ? Dans Vamonos Tennis, vous êtes le joueur. De vos 16 ans jusqu'à la retraite, vous bâtissez une carrière professionnelle complète : calendrier, entraînement, staff, finances, blessures et matchs décisifs. Un jeu de gestion de tennis gratuit, jouable dans votre navigateur, sur Android et sur iPhone.</p>",
       "sections": [
         {
           "h2": "Un tennis manager centré sur un seul joueur : vous",
@@ -53,7 +53,7 @@
       "description": "Simulateur de tennis gratuit : créez votre joueur, affrontez un circuit vivant de 1 150 joueurs et visez les Grands Chelems, de 16 ans à la retraite.",
       "h1": "Simulateur de tennis : vivez une carrière de joueur pro",
       "nav": "Simulateur de tennis",
-      "intro": "<p>Vamonos Tennis est un <b>simulateur de tennis</b> centré sur la carrière : vous incarnez un joueur ou une joueuse de 16 ans et vous le menez jusqu'à la retraite, sur une vingtaine de saisons. Classement, surfaces, fatigue, blessures, rivalités : tout est simulé pour que chaque carrière raconte une histoire différente. Gratuit, il se lance dans le navigateur, sur Android et bientôt sur iPhone.</p>",
+      "intro": "<p>Vamonos Tennis est un <b>simulateur de tennis</b> centré sur la carrière : vous incarnez un joueur ou une joueuse de 16 ans et vous le menez jusqu'à la retraite, sur une vingtaine de saisons. Classement, surfaces, fatigue, blessures, rivalités : tout est simulé pour que chaque carrière raconte une histoire différente. Gratuit, il se lance dans le navigateur, sur Android et sur iPhone.</p>",
       "sections": [
         {
           "h2": "Un jeu de carrière de tennis, de 16 ans à la retraite",
@@ -80,7 +80,7 @@
         { "q": "En quoi un simulateur de tennis diffère-t-il d'un jeu d'arcade ?", "a": "Dans un jeu d'arcade, vous frappez la balle vous-même. Dans Vamonos Tennis, vous prenez les décisions d'un joueur pro : préparation, plan de jeu, choix aux moments décisifs. Le résultat dépend de vos attributs et de vos choix." },
         { "q": "Peut-on incarner une joueuse ?", "a": "Oui. Vous choisissez le circuit féminin, où les Grands Chelems se jouent en deux sets gagnants, ou le circuit masculin, en trois sets gagnants." },
         { "q": "Les joueurs du circuit sont-ils réels ?", "a": "Non, les 1 150 joueurs portent des noms fictifs, mais ils évoluent tout au long de votre carrière." },
-        { "q": "Sur quelles plateformes jouer ?", "a": "Dans le navigateur sur www.vamonostennis.com, sur Android via Google Play, et bientôt sur iPhone via l'App Store." },
+        { "q": "Sur quelles plateformes jouer ?", "a": "Dans le navigateur sur www.vamonostennis.com, sur Android via Google Play et sur iPhone via l'App Store." },
         { "q": "Le jeu est-il disponible en français ?", "a": "Oui, ainsi qu'en anglais, espagnol, allemand, italien et portugais." }
       ]
     },
@@ -98,7 +98,7 @@
         },
         {
           "h2": "Gratuit sur le web, Android et iPhone",
-          "html": "<ul><li><b>Site web</b> : gratuit, sans téléchargement, sans compte, sans publicité.</li><li><b>Android</b> (Google Play) : gratuit avec publicités.</li><li><b>iPhone</b> (App Store, bientôt) : gratuit avec publicités.</li></ul><p>Sur mobile, un achat unique « Sans publicité » à 5,99 € retire les pubs imposées. Le jeu est disponible en français, anglais, espagnol, allemand, italien et portugais.</p>"
+          "html": "<ul><li><b>Site web</b> : gratuit, sans téléchargement, sans compte, sans publicité.</li><li><b>Android</b> (Google Play) : gratuit avec publicités.</li><li><b>iPhone</b> (App Store) : gratuit avec publicités.</li></ul><p>Sur mobile, un achat unique « Sans publicité » à 5,99 € retire les pubs imposées. Le jeu est disponible en français, anglais, espagnol, allemand, italien et portugais.</p>"
         },
         {
           "h2": "Ce que cache ce jeu de tennis gratuit",
@@ -114,7 +114,7 @@
         }
       ],
       "faq": [
-        { "q": "Faut-il télécharger quelque chose ?", "a": "Non. Sur www.vamonostennis.com, le jeu se joue directement dans le navigateur. Des applications existent aussi pour Android, et bientôt pour iPhone." },
+        { "q": "Faut-il télécharger quelque chose ?", "a": "Non. Sur www.vamonostennis.com, le jeu se joue directement dans le navigateur. Des applications existent aussi pour Android et iPhone." },
         { "q": "Dois-je créer un compte pour jouer ?", "a": "Non. Le compte Apple ou Google est facultatif et sert seulement à sauvegarder votre progression en ligne pour la retrouver sur un autre appareil." },
         { "q": "Y a-t-il des publicités ?", "a": "Pas sur le site web. Les applications mobiles sont gratuites avec publicités ; l'achat unique « Sans publicité » à 5,99 € retire les pubs imposées." },
         { "q": "Peut-on jouer à plusieurs ?", "a": "Il n'y a pas de multijoueur en temps réel, mais vous pouvez vous mesurer aux autres via le défi du jour, le classement mondial et les ligues entre amis." },
@@ -289,7 +289,7 @@
         { "q": "Vamonos Tennis est-il gratuit ?", "a": "Oui. Sur le site www.vamonostennis.com, le jeu est gratuit, sans téléchargement et sans publicité. Les applications Android et iPhone sont gratuites avec publicités." },
         { "q": "Faut-il créer un compte ?", "a": "Non. Vous pouvez jouer sans compte. Un compte facultatif, via Apple ou Google, sert uniquement à sauvegarder votre progression en ligne." },
         { "q": "Comment sauvegarder ma progression ?", "a": "En vous connectant avec Apple ou Google, votre progression est sauvegardée en ligne et vous la retrouvez sur plusieurs appareils." },
-        { "q": "Sur quelles plateformes peut-on jouer ?", "a": "Dans le navigateur sur www.vamonostennis.com, sur Android via Google Play, et bientôt sur iPhone via l'App Store." },
+        { "q": "Sur quelles plateformes peut-on jouer ?", "a": "Dans le navigateur sur www.vamonostennis.com, sur Android via Google Play et sur iPhone via l'App Store." },
         { "q": "Dans quelles langues le jeu est-il disponible ?", "a": "En français, anglais, espagnol, allemand, italien et portugais." },
         { "q": "Combien de temps dure une carrière ?", "a": "Une carrière va de 16 ans à la retraite, soit une vingtaine de saisons. En Express, comptez 10 à 15 minutes ; en carrière complète, plusieurs heures." },
         { "q": "Qu'est-ce que le défi du jour ?", "a": "Chaque jour, tout le monde joue avec le même joueur sur le même circuit. Un classement du jour départage les participants." },

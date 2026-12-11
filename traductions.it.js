@@ -957,6 +957,7 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 
 /* ── lien Google Play ── */
 "Disponible sur":"Disponibile su",
+"Télécharger dans l’":"Scarica su",
 
 /* ── référencement : présentation de l'accueil ── */
 "home.seo.t":"UN GIOCO DI TENNIS GRATIS, DAI 16 ANNI AL RITIRO",
