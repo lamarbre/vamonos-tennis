@@ -675,6 +675,12 @@ function stats(){
         SUM(CASE WHEN match_joue=1 AND statut='en cours' AND maj < ? THEN 1 ELSE 0 END) avecAbandon,
         SUM(CASE WHEN match_joue=0 AND statut='en cours' AND maj < ? THEN 1 ELSE 0 END) sansAbandon
       FROM parties WHERE debut > ?`, now() - 2*864e5, now() - 2*864e5, now() - 30*864e5),
+    /* L'issue du tout premier match de chaque carrière (mesurée depuis le 12/12/2026,
+       quand ce match est devenu gagnable). */
+    premierResultat: un(`SELECT
+        SUM(CASE WHEN valeur='gagne' THEN 1 ELSE 0 END) gagne,
+        SUM(CASE WHEN valeur='perdu' THEN 1 ELSE 0 END) perdu
+      FROM evenements WHERE type='premier_match' AND quand > ?`, now() - 30*864e5),
 
     /* Ce qui paie les serveurs. */
     sponsorVu:   un(`SELECT COUNT(*) c FROM evenements WHERE type='sponsor_vu'`).c,
@@ -815,6 +821,7 @@ ${barres(s.ecrans, 'k', s.ecrans.reduce((a, r) => a + r.n, 0))}
   <div class="k"><b>${s.premierMatch.avec ? Math.round((s.premierMatch.avecAbandon||0)/s.premierMatch.avec*100) : 0} %</b><span>abandon parmi eux</span></div>
   <div class="k"><b>${s.premierMatch.sans || 0}</b><span>jamais joué de match</span></div>
   <div class="k"><b class="no">${s.premierMatch.sans ? Math.round((s.premierMatch.sansAbandon||0)/s.premierMatch.sans*100) : 0} %</b><span>abandon parmi eux</span></div>
+  <div class="k"><b>${s.premierResultat.gagne || 0} / ${(s.premierResultat.gagne || 0) + (s.premierResultat.perdu || 0)}</b><span>premier match gagné (30 j)</span></div>
 </div>
 
 <h2>Réussite des joueurs</h2>

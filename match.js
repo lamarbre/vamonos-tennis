@@ -269,6 +269,12 @@ function momentKind(m, bp, sp){
   if (m.tb && Math.max(...m.tb.pts) >= 5 && R() < 0.6) return 'tb';
   if (decider && bp && R() < 0.55) return m.server === 0 ? 'bp_save' : 'bp_take';
   if (decider && sp && R() < 0.35) return setPointFor(m, 0) ? 'sp_serve' : 'sp_save';
+  /* Premier match de la carrière : les décisions arrivent dès le premier set,
+     tant que le match est encore ouvert — pas seulement sur une balle de match. */
+  // On garde une décision en réserve pour la fin du match.
+  const ouvert = m.premier && m.momentsUsed < m.maxMoments - 1;
+  if (ouvert && bp && R() < 0.6) return m.server === 0 ? 'bp_save' : 'bp_take';
+  if (ouvert && sp && R() < 0.5) return setPointFor(m, 0) ? 'sp_serve' : 'sp_save';
   return null;
 }
 

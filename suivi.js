@@ -11,8 +11,17 @@
    pour ça que tout passe par `envoi()` et que rien n'est attendu (`await`). */
 const Stats = (() => {
 
-const CLE_ID = 'vamonos_id', CLE_PSEUDO = 'vamonos_pseudo';
-const ACTIF = location.protocol === 'http:' || location.protocol === 'https:';
+const CLE_ID = 'vamonos_id', CLE_PSEUDO = 'vamonos_pseudo', CLE_NE = 'vamonos_id_t';
+/* Les robots d'indexation (Google en tête) exécutent le jeu et passaient pour des
+   joueurs : la moitié des « nouveaux » de novembre ne voyaient que l'accueil, en
+   0 seconde, navigateur anglais. On ne les compte plus. */
+const ROBOT = (() => {
+  try {
+    return !!navigator.webdriver
+      || /bot|crawl|spider|slurp|googleother|headless|lighthouse|pagespeed|preview|facebookexternalhit|bingpreview/i.test(navigator.userAgent || '');
+  } catch (e){ return false; }
+})();
+const ACTIF = (location.protocol === 'http:' || location.protocol === 'https:') && !ROBOT;
 
 function lire(k){ try { return localStorage.getItem(k); } catch (e){ return null; } }
 function ecrire(k, v){ try { localStorage.setItem(k, v); } catch (e){} }
@@ -22,9 +31,17 @@ const id = (() => {
   if (!v){
     v = 'j' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
     ecrire(CLE_ID, v);
-  }
+    ecrire(CLE_NE, String(Date.now()));
+  } else if (!lire(CLE_NE)) ecrire(CLE_NE, '0');   // joueur d'avant ce suivi : pas un nouveau
   return v;
 })();
+/* Les trois premières heures d'un nouveau joueur : chaque écran est enregistré,
+   pour voir le parcours exact de la première session (avant, seul le dernier
+   écran de la carrière restait). */
+function premiereSession(){
+  const t = Number(lire(CLE_NE)) || 0;
+  return t > 0 && Date.now() - t < 3 * 3600e3;
+}
 
 let pseudo = lire(CLE_PSEUDO) || '';
 let partie = null;         // identifiant de la partie en cours
@@ -112,10 +129,16 @@ function pouls(c, statut){
 function voir(nom){
   if (!nom || nom === ecran) return;
   ecran = String(nom).slice(0, 40);
-  if (partie) envoi('/api/partie', { id: partie, ecran, matchJoue });
+  if (partie){
+    envoi('/api/partie', { id: partie, ecran, matchJoue });
+    if (premiereSession()) evt('ecran', ecran);
+  }
   else evt('ecran', ecran);          // avant la partie : c'est le tunnel de creation
 }
 function premierMatch(){ if (!matchJoue){ matchJoue = 1; if (partie) envoi('/api/partie', { id: partie, matchJoue }); } }
+/* L'issue du tout premier match de la carrière : la mesure directe de l'accueil
+   que le jeu réserve à un débutant. */
+function premierResultat(gagne){ evt('premier_match', gagne ? 'gagne' : 'perdu'); }
 
 function finPartie(c, comment, score){
   pouls(c, comment || 'terminée');
@@ -153,7 +176,7 @@ addEventListener('visibilitychange', () => {
 });
 
 return { id, get pseudo(){ return pseudo; }, bonjour, nouvellePartie, pouls, finPartie,
-         evt, sponsorVu, voir, premierMatch, actif: ACTIF };
+         evt, sponsorVu, voir, premierMatch, premierResultat, actif: ACTIF };
 })();
 
 /* Un const de script ne s'attache pas à window : sans cette ligne, toutes les

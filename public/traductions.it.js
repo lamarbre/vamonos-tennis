@@ -956,6 +956,12 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "Nation, style de jeu, formation, niveau de difficulté.":"Nazione, stile di gioco, formazione, livello di difficoltà.",
 
 /* ── lien Google Play ── */
+"Le match défile tout seul":"La partita scorre da sola",
+"Le moteur joue chaque point et s'arrête aux moments qui comptent : c'est là que vous décidez.":"Il motore gioca ogni punto e si ferma nei momenti che contano: lì decidi tu.",
+"Votre premier tournoi.":"Il tuo primo torneo.",
+"Touchez « Disputer le tournoi » : vous jouez le match jeu par jeu, et les points décisifs sont pour vous.":"Tocca «Gioca il torneo»: giochi la partita game per game, e i punti decisivi sono tuoi.",
+"Votre premier match sur le circuit. Vous n'en jouerez que les points décisifs.":"La tua prima partita nel circuito. Giocherai solo i punti decisivi.",
+"Un match à votre portée. Vous n'en jouerez que les points décisifs.":"Una partita alla tua portata. Giocherai solo i punti decisivi.",
 "Disponible sur":"Disponibile su",
 "Télécharger dans l’":"Scarica su",
 

@@ -508,9 +508,71 @@ function startTournament(c, t, status){
 
   if (!needQuali) buildMainDraw(c, st);
   else st.quali.opp = makeQualiOpponent(c, cut);
+  // En Express, les qualifications se jouent seules : le premier match tenu en
+  // main est celui du tableau principal, c'est lui qu'on ajuste (voir resolveQuali).
+  if (!needQuali || c.mode !== 'express') adoucirDebut(c, st);
 
   c.tour = st;
   return st;
+}
+
+/* ───────────── Le tout premier match ─────────────
+   Les données l'ont montré : le premier match tenu en main opposait un #790 à un
+   #380 en médiane. Gagné 8 fois sur 100, avec pour seule décision une balle de match
+   déjà perdue. Le joueur cliquait une fois, perdait, et partait. Pour ce match-là
+   seulement, on lui donne un adversaire de son niveau. Un #790 est presque toujours
+   parmi les plus faibles d'un tableau ITF : on cherche donc aussi hors du tableau,
+   parmi les joueurs libres cette semaine (une invitation des organisateurs). Rien
+   n'a encore été joué, le tableau reste cohérent. */
+function libresCetteSemaine(c){
+  const pris = new Set();
+  if (c.plan && c.plan.fields) for (const f of c.plan.fields.values()) for (const p of f) pris.add(p.id);
+  const r = c.me.rank || 999;
+  return c.world.ranking.filter(p => !p.isHuman && !p.retired && p.id !== c.me.id
+    && !pris.has(p.id) && p.rank >= r * 0.75 && p.rank <= r * 1.8);
+}
+function adversaireDeNiveau(c, pool, surf){
+  const moi = MatchEngine.effLevel(c.me, surf) - 3.5;   // un peu en dessous : un match serré, mais gagnable
+  let best = null, ecart = Infinity;
+  for (const p of pool){
+    const d = Math.abs(MatchEngine.effLevel(p, surf) - moi);
+    if (d < ecart){ ecart = d; best = p; }
+  }
+  return best;
+}
+function adoucirDebut(c, st){
+  if (c.adouci || (c.seasons || []).length || st.davis) return;
+  // Une carrière déjà entamée (sauvegarde d'avant ce réglage) n'est pas concernée.
+  const debut = c.mode === 'express' ? !(c.express && c.express.premierJoue) : !(c.me.wins + c.me.losses);
+  if (!debut){ c.adouci = true; return; }
+  const surf = st.t.surf;
+  if (st.phase === 'quali'){
+    const opp = adversaireDeNiveau(c, libresCetteSemaine(c), surf);
+    if (opp) st.quali.opp = opp;
+    c.adouci = true;
+    return;
+  }
+  const slots = st.slots[0];
+  if (!slots) return;
+  const pair = k => k % 2 === 0 ? k + 1 : k - 1;
+  const libre = k => slots[k] && slots[k].id !== c.me.id && !seedOf(st, slots[k]);
+  let i = slots.findIndex(p => p && p.id === c.me.id);
+  if (i < 0) return;
+  // Tête de série en face : on change de place avec un joueur dont l'adversaire n'en est pas une.
+  if (!libre(pair(i))){
+    const a = slots.findIndex((p, k) => k !== i && k !== pair(i) && libre(k) && libre(pair(k)));
+    if (a < 0){ c.adouci = true; return; }
+    const x = slots[a]; slots[a] = slots[i]; slots[i] = x; i = a;
+  }
+  const j = pair(i);
+  const dansTableau = slots.filter((p, k) => k !== i && libre(k));
+  const opp = adversaireDeNiveau(c, dansTableau.concat(libresCetteSemaine(c)), surf);
+  if (opp){
+    const k = slots.indexOf(opp);
+    if (k < 0) slots[j] = opp;                                   // invité : il prend la place
+    else if (k !== j){ const x = slots[j]; slots[j] = opp; slots[k] = x; }
+  }
+  c.adouci = true;
 }
 
 /* Un adversaire de qualifications : classe autour du cut, jamais une star. */
@@ -572,6 +634,7 @@ function resolveQuali(c, iWon){
     say(c, tx('Qualifié — {x}', { x: nomTournoi(st.t.name) }),
         tx('Vous passez les qualifications et entrez dans le tableau principal.'), 'good');
     buildMainDraw(c, st);
+    adoucirDebut(c, st);
   } else {
     st.quali.opp = makeQualiOpponent(c, st.quali.cut);
   }
@@ -788,6 +851,19 @@ function makeObjective(c){
 
   /* En début de carrière, un « top 562 » ne veut rien dire : on vise
      les premières marches réelles du circuit. */
+  /* Première saison : un objectif qu'un débutant peut réellement tenir. « Marquer
+     ses premiers points » demandait d'atteindre un quart de finale ITF (une victoire
+     n'y rapporte rien) et se soldait souvent par « Objectif manqué » d'entrée. */
+  if (!(c.seasons || []).length && !c.me.wins && !c.me.losses){
+    const ob = { type:'wins', target:8, year:c.world.year,
+      label:tx('Gagner {n} matchs dans la saison', { n: 8 }),
+      why:tx('Avant les points, il faut des victoires.'),
+      reward: 0.008 };
+    c.objective = ob;
+    say(c, tx('Objectif {a} — {x}', { a: ob.year, x: ob.label }),
+        ob.why + ' ' + tx('Prime de {m} si l\'objectif est atteint.', { m: money(ob.reward) }), 'info');
+    return ob;
+  }
   const STEPS = [1, 3, 5, 10, 20, 30, 50, 75, 100, 150, 200, 300, 400, 500, 700];
   const raw = r <= 3 ? 1
     : r <= 20 ? Math.max(1, Math.round(r * 0.55))
@@ -1146,7 +1222,22 @@ function isBigMatch(c, st){
      n'atteignait aucune finale et pouvait finir sa saison sans jamais toucher au
      moteur — c'est là que 43 % des abandons se produisaient. Il faut qu'il joue. */
   const ex = c.express;
-  if (ex && !ex.premierJoue && (c.seasons || []).length === 0) return true;
+  if (ex && (c.seasons || []).length === 0 && (ex.keyCount || 0) < ex.maxKeys){
+    if (!ex.premierJoue) return true;
+    /* Un seul match tenu en main dans toute la première saison, c'était trop peu
+       pour accrocher. Deux autres rendez-vous : le premier tableau principal après
+       la semaine 8, puis après la semaine 22 — et tout quart de finale atteint. */
+    const n = ex.keyCount || 0, w = c.world.week;
+    if (left <= 3) return true;
+    /* …mais seulement face à un adversaire à sa portée : imposés contre plus fort,
+       ces deux rendez-vous étaient perdus 9 fois sur 10. */
+    if ((n < 2 && w >= 8) || (n < 3 && w >= 22)){
+      const opp = myOpponent(c);
+      // Le niveau du jour compte la fatigue : à mi-saison, elle pèse lourd.
+      const moi = MatchEngine.effLevel(c.me, st.t.surf) - Math.max(0, 100 - c.fitness) * 0.045;
+      if (opp && MatchEngine.effLevel(opp, st.t.surf) <= moi + 1.5) return true;
+    }
+  }
   if (tier === 'slam')     return left <= 3;   // quart, demie, finale
   if (tier === 'olympics') return left <= 2;
   if (tier === 'finals')   return left <= 2;

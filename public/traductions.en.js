@@ -956,6 +956,12 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "Nation, style de jeu, formation, niveau de difficulté.":"Nation, playing style, background, difficulty level.",
 
 /* ── lien Google Play ── */
+"Le match défile tout seul":"The match plays itself",
+"Le moteur joue chaque point et s'arrête aux moments qui comptent : c'est là que vous décidez.":"The engine plays every point and stops at the moments that matter: that's where you decide.",
+"Votre premier tournoi.":"Your first tournament.",
+"Touchez « Disputer le tournoi » : vous jouez le match jeu par jeu, et les points décisifs sont pour vous.":"Tap “Play the tournament”: you play the match game by game, and the decisive points are yours.",
+"Votre premier match sur le circuit. Vous n'en jouerez que les points décisifs.":"Your first match on the tour. You'll only play the decisive points.",
+"Un match à votre portée. Vous n'en jouerez que les points décisifs.":"A match within your reach. You'll only play the decisive points.",
 "Disponible sur":"Get it on",
 "Télécharger dans l’":"Download on the",
 

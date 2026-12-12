@@ -176,6 +176,7 @@ function serialize(c){
       aides: c.aides || 0,
       look: c.look || null,
       express: c.express || null,
+      adouci: !!c.adouci,
       objective: c.objective || null,
       ptsBonus: c.ptsBonus || 0,
       clutchVsRival: c.clutchVsRival || 0,

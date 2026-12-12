@@ -455,8 +455,12 @@ const Son = (() => {
 function tutoMatch(){
   let vu = false; try { vu = localStorage.getItem('vamonos_tuto') === '1'; } catch (e){}
   if (vu || $('tuto') || !G.c || (G.c.seasons || []).length > 0) return;
+  /* En Express, le match défile seul jusqu'au premier point décisif : parler de
+     « boutons du bas » décrivait un écran que le joueur n'avait pas. */
   const pas = [
-    [TR('Le match se joue jeu par jeu'), TR('Vous avancez avec les boutons du bas : un jeu, un set, ou tout le match d\'un coup.')],
+    G.exMatch
+      ? [TR('Le match défile tout seul'), TR('Le moteur joue chaque point et s\'arrête aux moments qui comptent : c\'est là que vous décidez.')]
+      : [TR('Le match se joue jeu par jeu'), TR('Vous avancez avec les boutons du bas : un jeu, un set, ou tout le match d\'un coup.')],
     [TR('Aux points décisifs, c\'est vous'), TR('Balle de break, balle de set : le match s\'arrête et vous choisissez quoi tenter. Le pourcentage est votre chance de gagner le point.')],
     [TR('Sûr ou risqué'), TR('Un choix sûr passe plus souvent mais rapporte moins. Votre fraîcheur et votre mental font bouger ces chances.')]
   ];
@@ -619,6 +623,13 @@ function ficheJoueur(){
     demarrerPartie();
     Pub.interstitiel('partie').then(() => {
       if (c.mode === 'express') return G.draft && G.draft.rapide ? exRapideIntro() : exPlan();
+      /* Carrière complète : la première semaine s'ouvrait sur « Semaine libre, aucun
+         tournoi au programme », sept onglets et trois boutons. On inscrit d'office le
+         joueur au tournoi de la semaine : son premier écran est son premier tournoi. */
+      if (!(c.seasons || []).length && !Career.entryFor(c, c.world.week)){
+        const best = Career.bestFit(c, c.world.week);
+        if (best) Career.enter(c, c.world.week, best.t.id);
+      }
       setTab('week');
     });
   };
@@ -895,6 +906,8 @@ function tabWeek(){
         ${def ? `<span class="chip warn">${def} ${TR('pts à défendre')}</span>` : ''}
         ${c.fitness < 45 ? `<span class="chip bad">${TR('Fraîcheur')} ${Math.round(c.fitness)} %</span>` : ''}
       </div></div>
+      ${!(c.seasons || []).length && !c.me.wins && !c.me.losses ? `<div class="panel guide-1"><div class="r-s">
+        <b>${TR('Votre premier tournoi.')}</b> ${TR('Touchez « Disputer le tournoi » : vous jouez le match jeu par jeu, et les points décisifs sont pour vous.')}</div></div>` : ''}
       <button class="btn btn-primary" id="go">${TR('DISPUTER LE TOURNOI')}</button>
       <button class="btn btn-ghost" id="skip">${TR('Renoncer et travailler cette semaine')}</button>
       <button class="btn btn-ghost" id="ff">⏩ ${TR('AVANCE RAPIDE')}</button>
@@ -1103,7 +1116,12 @@ function exKeyMatch(r){
       <div class="mh-court">${courtSvg(r.t.surf, { h:58 })}</div>
       <div class="mh-top">${esc(tier.name.toUpperCase())} · ${esc(nomTournoi(r.t.name).toUpperCase())}</div>
       <div class="week-what" style="margin-top:4px">${esc(round)}</div>
-      <div class="week-why">${TR('Le match de votre saison. Vous n\'en jouerez que les points décisifs.')}</div>
+      <div class="week-why">${
+        c.express && !c.express.premierJoue && !(c.seasons || []).length
+          ? TR('Votre premier match sur le circuit. Vous n\'en jouerez que les points décisifs.')
+        : !(c.seasons || []).length
+          ? TR('Un match à votre portée. Vous n\'en jouerez que les points décisifs.')
+          : TR('Le match de votre saison. Vous n\'en jouerez que les points décisifs.')}</div>
     </div>
     <div class="week-hero">
       <div class="week-when">${TR('FACE À VOUS')}</div>
@@ -1135,6 +1153,8 @@ function exKeyMatch(r){
       clutchBonus: Career.clutchAgainst(c, opp)
     });
     m.maxMoments = m.bo5 ? 4 : 3;
+    // Le tout premier match de la carrière : plus de décisions, et dès le premier set.
+    if (c.express && !c.express.premierJoue && !(c.seasons || []).length){ m.premier = true; m.maxMoments = 5; }
     G.match = m; G.exMatch = true;
     if (window.Stats){ Stats.premierMatch(); Stats.voir('match'); }
     MatchEngine.playAll(m);       // on file jusqu'au premier point qui compte
@@ -2072,6 +2092,8 @@ function startMatch(opp, isDavis){
     fatigueA: Math.max(0, 100 - c.fitness), fatigueB: opp.fatigue || 0,
     clutchBonus: Career.clutchAgainst(c, opp)
   });
+  // Le tout premier match de la carrière : plus de décisions, et dès le premier set.
+  if (!isDavis && !(c.seasons || []).length && !c.me.wins && !c.me.losses){ m.premier = true; m.maxMoments = 5; }
   G.match = m;
   renderMatch();
   show('sc-match');
@@ -2250,11 +2272,13 @@ function renderMatch(){
       const n = creeMatch(m._re[0], m._re[1], m._re[2]);
       n._rejoue = true;                                   // une seule seconde chance par match
       if (m.maxMoments) n.maxMoments = m.maxMoments;
+      if (m.premier) n.premier = true;
       G.match = n;
       if (G.exMatch) MatchEngine.playAll(n);
       renderMatch(); window.scrollTo(0, 0);
     });
     $('next').onclick = () => {
+      if (m.premier && window.Stats && Stats.premierResultat) Stats.premierResultat(won);
       c.fitness = Math.max(0, c.fitness - Career.matchCost(m.minutes));
       const inj = Career.matchWear(c, m.minutes, m.surface);
       // Un match clé Express passe par expressResolveKey, qui sait aiguiller entre un
