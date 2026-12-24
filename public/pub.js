@@ -92,6 +92,18 @@ function compteur(){
 }
 const restant = () => Math.max(0, PLAFOND - compteur().n);
 const peutRecompense = () => actif && !enCours && restant() > 0;
+/* Un mot en bas de l'écran : sans lui, un bouton sans vidéo à montrer semblait en panne. */
+let motH = null;
+function mot(texte, detail, duree){
+  let d = document.getElementById('pub-mot');
+  if (!texte){ clearTimeout(motH); if (d) d.classList.remove('vu'); return; }
+  if (!d){ d = document.createElement('div'); d.id = 'pub-mot'; d.setAttribute('role', 'status'); document.body.appendChild(d); }
+  clearTimeout(motH);
+  d.textContent = texte;
+  if (detail){ const s = document.createElement('small'); s.textContent = detail; d.appendChild(s); }
+  void d.offsetWidth; d.classList.add('vu');
+  if (duree) motH = setTimeout(() => d.classList.remove('vu'), duree);
+}
 /* Rend true si le joueur a gagné son bonus. */
 function recompense(lieu){
   if (!peutRecompense()) return Promise.resolve(false);
@@ -99,8 +111,22 @@ function recompense(lieu){
   if (sansPub) return Promise.resolve(gagne());
   enCours = true;
   const p = natif ? appel('pub', { format:'recompense', lieu }, 180e3) : fausse('VIDÉO BONUS', 5, true);
-  // Une vidéo vue repousse d'autant le prochain interstitiel.
-  return p.then(r => { enCours = false; if (!(r && r.ok)) return false; dernier = Date.now(); return gagne(); });
+  const debut = Date.now();
+  // Pas tout de suite : une vidéo déjà prête s'ouvre sans que ce mot ait le temps d'apparaître.
+  const patience = natif ? setTimeout(() => mot(dit("Recherche d'une vidéo…"), '', 12e3), 600) : null;
+  return p.then(r => {
+    enCours = false; clearTimeout(patience); mot('');
+    // Une vidéo vue repousse d'autant le prochain interstitiel.
+    if (r && r.ok){ dernier = Date.now(); return gagne(); }
+    /* L'application dit pourquoi depuis la 1.1.0 (« fermee » : quittée avant la fin). Les versions
+       précédentes ne disent rien : une réponse rapide veut dire qu'aucune vidéo ne s'est ouverte. */
+    const raison = r && r.raison;
+    if (raison ? raison !== 'fermee' : natif && Date.now() - debut < 9e3){
+      mot(dit('Aucune vidéo disponible pour le moment. Réessayez dans quelques minutes.'), raison || '', 5e3);
+      note('sans-video', raison || 'inconnu');
+    }
+    return false;
+  });
 }
 
 /* ───────────── Bannière (discrète) ─────────────

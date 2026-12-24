@@ -328,6 +328,8 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "Jouer sans publicité":"Jogar sem anúncios",
 "3 retirages de plus":"Mais 3 sorteios",
 "Rejouer ce match":"Rejogar esta partida",
+"Recherche d'une vidéo…":"Procurando um vídeo…",
+"Aucune vidéo disponible pour le moment. Réessayez dans quelques minutes.":"Nenhum vídeo disponível no momento. Tente de novo em alguns minutos.",
 "vidéo":"vídeo",
 "Prime de sponsor":"Bônus de patrocinador",
 "Un partenaire renfloue votre caisse :":"Um parceiro reforça o seu caixa:",
