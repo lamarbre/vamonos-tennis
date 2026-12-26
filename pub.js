@@ -1,12 +1,13 @@
 /* ═══════════════════════ PUBLICITÉ ET ACHAT ═══════════════════════
    Le jeu ne sait pas afficher une publicité : c'est l'application (iOS, Android)
-   qui le fait, avec AdMob. Ce module décide QUAND en demander une et attend la
+   qui le fait, avec Unity LevelPlay. Ce module décide QUAND en demander une et attend la
    réponse. Sur le site web, rien ne s'affiche : pas de pub, pas de bonus, pas
    d'achat — le jeu reste exactement ce qu'il était.
 
    Trois choses :
-   - l'interstitiel, obligatoire : à l'ouverture, au lancement d'une partie, à la
-     fin d'une saison. Jamais pendant un match, jamais deux à moins de deux
+   - l'interstitiel, obligatoire : demandé à l'ouverture, au lancement d'une partie et à
+     la fin d'une saison. L'application a le dernier mot (LIEUX, dans son src/pubs.ts) :
+     depuis la 1.1.0, rien à l'ouverture, et sur Android seulement en fin de saison. Jamais pendant un match, jamais deux à moins de deux
      minutes d'écart, et aucun tant que le joueur n'a pas lancé sa première partie ;
    - la vidéo récompensée, facultative : le joueur la demande en échange d'un
      coup de pouce, six fois par jour au plus ;
@@ -79,9 +80,17 @@ function interstitiel(lieu){
     return Promise.resolve(false);
   }
   if (Date.now() - dernier < ECART) return Promise.resolve(false);
-  enCours = true; dernier = Date.now();
+  enCours = true;
   const p = natif ? appel('pub', { format:'interstitiel', lieu }, 90e3) : fausse('PUBLICITÉ', 3, false);
-  return p.then(r => { enCours = false; dernier = Date.now(); note('interstitiel', lieu); return !!(r && r.ok); });
+  return p.then(r => {
+    enCours = false;
+    /* Seule une publicité vraiment montrée (ou sans nouvelles : dans le doute) fait attendre la
+       suivante. La demande refusée à l'ouverture bloquait celle de la partie, juste après. */
+    if (r && (r.ok || r.muet)) dernier = Date.now();
+    if (!r || !r.ok) return false;
+    note('interstitiel', lieu);
+    return true;
+  });
 }
 
 /* ───────────── Vidéo récompensée (facultative) ───────────── */
