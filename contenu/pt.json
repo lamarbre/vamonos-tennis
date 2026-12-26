@@ -36,7 +36,7 @@
         },
         {
           "h2": "Dois ritmos para o seu jogo de gerenciamento de tênis",
-          "html": "<p>No modo <b>Expresso</b>, você escolhe um plano por temporada, o circuito faz o resto e você só joga as partidas decisivas: uma carreira inteira leva de 10 a 15 minutos. Na <b>Carreira completa</b>, você vive as 46 semanas uma a uma, por várias horas. E pode trocar de ritmo no meio da carreira quando quiser.</p>"
+          "html": "<p>No modo <b>Expresso</b>, você escolhe um plano por temporada, o circuito faz o resto e você só joga as partidas decisivas: uma carreira inteira leva cerca de uma hora. Na <b>Carreira completa</b>, você vive as 46 semanas uma a uma, por várias horas. E pode trocar de ritmo no meio da carreira quando quiser.</p>"
         }
       ],
       "faq": [
@@ -88,7 +88,7 @@
         },
         {
           "h2": "Do modo Expresso à Carreira completa",
-          "html": "<p>Quer uma carreira numa noite? O modo <b>Expresso</b> resolve em 10 a 15 minutos: um plano por temporada e só as partidas decisivas. Prefere controlar tudo? A <b>Carreira completa</b> leva várias horas, semana a semana, com treino, descanso e aulas para ganhar dinheiro. Você pode alternar entre os dois a qualquer momento.</p>"
+          "html": "<p>Quer uma carreira numa noite? O modo <b>Expresso</b> resolve em cerca de uma hora: um plano por temporada e só as partidas decisivas. Prefere controlar tudo? A <b>Carreira completa</b> leva várias horas, semana a semana, com treino, descanso e aulas para ganhar dinheiro. Você pode alternar entre os dois a qualquer momento.</p>"
         }
       ],
       "faq": [
@@ -102,7 +102,7 @@
         },
         {
           "q": "Quanto tempo dura uma carreira?",
-          "a": "Dos 16 anos até a aposentadoria, umas vinte temporadas. No modo Expresso, isso leva de 10 a 15 minutos; na Carreira completa, várias horas."
+          "a": "Dos 16 anos até a aposentadoria, umas vinte temporadas. No modo Expresso, isso leva cerca de uma hora; na Carreira completa, várias horas."
         },
         {
           "q": "Posso jogar no celular?",
@@ -140,7 +140,7 @@
         },
         {
           "h2": "Rápido ou profundo, você escolhe",
-          "html": "<p>Pouco tempo? O modo <b>Expresso</b> fecha uma carreira em 10 a 15 minutos, com um plano por temporada e só as partidas decisivas. Tempo de sobra? A <b>Carreira completa</b> leva várias horas, semana a semana, com treinos, descanso e aulas para ganhar dinheiro. E você pode trocar de modo no meio do caminho. O jogo está disponível em português, inglês, espanhol, francês, alemão e italiano.</p>"
+          "html": "<p>Pouco tempo? O modo <b>Expresso</b> fecha uma carreira em cerca de uma hora, com um plano por temporada e só as partidas decisivas. Tempo de sobra? A <b>Carreira completa</b> leva várias horas, semana a semana, com treinos, descanso e aulas para ganhar dinheiro. E você pode trocar de modo no meio do caminho. O jogo está disponível em português, inglês, espanhol, francês, alemão e italiano.</p>"
         }
       ],
       "faq": [
@@ -316,7 +316,7 @@
       "sections": [
         {
           "h2": "O modo Expresso: uma carreira numa noite",
-          "html": "<p>No Expresso, você escolhe um plano por temporada e o circuito faz o resto. Você só entra em quadra nas partidas decisivas. Resultado: uma carreira inteira em 10 a 15 minutos.</p><p>Os planos disponíveis são:</p><ul><li><b>Caçar pontos</b>: foco total no ranking;</li><li><b>Tudo pelos grandes eventos</b>: mira os maiores torneios;</li><li><b>Apostar no meu piso</b>: concentra-se no piso favorito;</li><li><b>Fazer caixa</b>: prioriza o dinheiro;</li><li><b>Preservar o corpo</b>: poupa o físico para evitar lesões.</li></ul>"
+          "html": "<p>No Expresso, você escolhe um plano por temporada e o circuito faz o resto. Você só entra em quadra nas partidas decisivas. Resultado: uma carreira inteira em cerca de uma hora.</p><p>Os planos disponíveis são:</p><ul><li><b>Caçar pontos</b>: foco total no ranking;</li><li><b>Tudo pelos grandes eventos</b>: mira os maiores torneios;</li><li><b>Apostar no meu piso</b>: concentra-se no piso favorito;</li><li><b>Fazer caixa</b>: prioriza o dinheiro;</li><li><b>Preservar o corpo</b>: poupa o físico para evitar lesões.</li></ul>"
         },
         {
           "h2": "A Carreira completa: controle total",
@@ -324,7 +324,7 @@
         },
         {
           "h2": "Expresso ou carreira completa: as diferenças",
-          "html": "<ul><li><b>Duração</b>: 10 a 15 minutos no Expresso, várias horas na Carreira completa.</li><li><b>Controle</b>: um plano por temporada contra decisões semana a semana.</li><li><b>Partidas</b>: só as decisivas no Expresso, todas na Carreira completa.</li><li><b>Gestão</b>: no Expresso, o circuito cuida dos detalhes; na Carreira completa, treino, equipe e dinheiro estão nas suas mãos.</li></ul>"
+          "html": "<ul><li><b>Duração</b>: cerca de uma hora no Expresso, várias horas na Carreira completa.</li><li><b>Controle</b>: um plano por temporada contra decisões semana a semana.</li><li><b>Partidas</b>: só as decisivas no Expresso, todas na Carreira completa.</li><li><b>Gestão</b>: no Expresso, o circuito cuida dos detalhes; na Carreira completa, treino, equipe e dinheiro estão nas suas mãos.</li></ul>"
         },
         {
           "h2": "Para quem é cada modo",
@@ -381,7 +381,7 @@
         },
         {
           "q": "Quanto tempo dura uma carreira?",
-          "a": "Uma carreira vai dos 16 anos até a aposentadoria, cerca de vinte temporadas. Leva de 10 a 15 minutos no modo Expresso e várias horas na Carreira completa."
+          "a": "Uma carreira vai dos 16 anos até a aposentadoria, cerca de vinte temporadas. Leva cerca de uma hora no modo Expresso e várias horas na Carreira completa."
         },
         {
           "q": "O que é o desafio do dia?",

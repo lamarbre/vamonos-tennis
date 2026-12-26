@@ -454,6 +454,7 @@ function yearTick(w){
     const old = p.age > 33 && (p.rank > 90 || R() < 0.28);
     if (p.age > 38 || bad || old){
       p.retired = true;
+      if (typeof Livre !== 'undefined') Livre.retraite(w, p);   // les plus grands entrent dans le livre
       // Une carrière qui se termine, ça se raconte.
       if (p.rank <= 150) pushNews(w, retirementLine(p), p.titles.slam ? 'big' : 'info');
     }
@@ -493,15 +494,28 @@ function create(opt){
   updateRankings(w);
 
   /* Puis une saison entiere jouee a blanc : le classement devient le resultat
-     reel de ce qui s'est passe sur le circuit, pas d'une formule. */
+     reel de ce qui s'est passe sur le circuit, pas d'une formule. Ses vainqueurs
+     sont ceux de l'annee d'avant : c'est la premiere page du livre du circuit. */
+  w.year = BAL.startYear - 1;
   for (let y = 0; y < 1; y++){
     for (let k = 0; k < W; k++){ runWeek(w); advance(w); }
   }
   w.year = BAL.startYear; w.week = 1; w.absWeek = 0;
   refreshOlympics(w);
   updateRankings(w);
+  if (typeof Livre !== 'undefined') Livre.creer(w);
   return w;
 }
+
+/* Une sauvegarde vient d'être relue : le compteur d'identifiants et les noms déjà pris
+   repartent d'elle. Sans quoi les juniors des saisons suivantes recevaient les numéros
+   de joueurs existants (jusqu'à celui du joueur humain, au bout d'une longue carrière). */
+function reprendre(w){
+  let n = 0; usedNames.clear();
+  w.players.forEach(p => { usedNames.add(p.name); const k = +String(p.id).slice(1); if (k > n) n = k; });
+  makePlayer.n = n;
+}
+function nouvelId(){ return 'p' + (++makePlayer.n); }
 
 function joinPlayer(w, p){
   w.players.push(p);
@@ -552,6 +566,7 @@ function runWeek(w, plan, humanPlayed){
   const prevNo1 = w.ranking[0];
   updateRankings(w);
   weekNews(w, results, prevNo1);
+  if (typeof Livre !== 'undefined') Livre.semaine(w);
   return results;
 }
 
@@ -644,7 +659,7 @@ function topN(w, n){ return w.ranking.slice(0, n); }
 function findRank(w, rank){ return w.ranking[rank - 1]; }
 function raceLeader(w){ return w.ranking[0]; }
 
-return { create, makePlayer, joinPlayer, levelOf, refreshLevel, updateRankings,
+return { create, makePlayer, makeName, joinPlayer, reprendre, nouvelId, levelOf, refreshLevel, updateRankings,
          weekTournaments, planWeek, runWeek, advance, refreshOlympics,
          seedMap, seedCount, slug, simDavis, nationRanking, pushNews, seedDraw, bracketOrder, fillDraw,
          simTournament, award, addPoints, clearWeek, recordTitle,

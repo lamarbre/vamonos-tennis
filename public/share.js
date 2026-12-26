@@ -49,7 +49,7 @@ function resume(c){
     chelems: (ti.slam || 0),
     finals: (ti.finals || 0),
     m1000: (ti.m1000 || 0),
-    or: c.olympicGold || (c.olympic && c.olympic.gold) || 0,
+    or: c.olympic || 0,
     davis: c.davis || 0,
     gains: c.careerPrize || 0,
     v: me.wins || 0, d: me.losses || 0,

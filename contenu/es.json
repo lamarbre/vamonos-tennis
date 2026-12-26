@@ -36,7 +36,7 @@
         },
         {
           "h2": "Dos ritmos para este juego de gestión de tenis",
-          "html": "<p>Si tienes poco tiempo, el modo <b>Exprés</b> te deja fijar un plan por temporada y jugar solo los partidos decisivos: una carrera completa en 10 a 15 minutos. Si quieres controlarlo todo, la <b>Carrera completa</b> te hace vivir las 46 semanas una a una, con cada partido juego a juego. Puedes cambiar de ritmo en mitad de la carrera.</p>"
+          "html": "<p>Si tienes poco tiempo, el modo <b>Exprés</b> te deja fijar un plan por temporada y jugar solo los partidos decisivos: una carrera completa en una hora aproximadamente. Si quieres controlarlo todo, la <b>Carrera completa</b> te hace vivir las 46 semanas una a una, con cada partido juego a juego. Puedes cambiar de ritmo en mitad de la carrera.</p>"
         }
       ],
       "faq": [
@@ -58,7 +58,7 @@
         },
         {
           "q": "¿Cuánto dura una carrera?",
-          "a": "Unas veinte temporadas. En modo Exprés la terminas en 10 a 15 minutos; en Carrera completa te llevará varias horas."
+          "a": "Unas veinte temporadas. En modo Exprés la terminas en una hora aproximadamente; en Carrera completa te llevará varias horas."
         }
       ]
     },
@@ -88,7 +88,7 @@
         },
         {
           "h2": "Juega rápido o a fondo",
-          "html": "<p>El modo <b>Exprés</b> te permite completar una carrera en 10 a 15 minutos: eliges un plan por temporada y solo juegas los partidos decisivos. La <b>Carrera completa</b> te hace gestionar las 46 semanas una a una, con entrenamiento, descanso y clases para ganar dinero. Puedes pasar de un ritmo a otro cuando quieras. Y con tres niveles de dificultad (Normal, Difícil y Leyenda) el reto se adapta a ti.</p>"
+          "html": "<p>El modo <b>Exprés</b> te permite completar una carrera en una hora aproximadamente: eliges un plan por temporada y solo juegas los partidos decisivos. La <b>Carrera completa</b> te hace gestionar las 46 semanas una a una, con entrenamiento, descanso y clases para ganar dinero. Puedes pasar de un ritmo a otro cuando quieras. Y con tres niveles de dificultad (Normal, Difícil y Leyenda) el reto se adapta a ti.</p>"
         }
       ],
       "faq": [
@@ -136,7 +136,7 @@
         },
         {
           "h2": "Partidas cortas o largas, tú eliges",
-          "html": "<p>Con el modo <b>Exprés</b> juegas una carrera entera en 10 a 15 minutos: un plan por temporada y solo los partidos decisivos. Con la <b>Carrera completa</b> gestionas cada una de las 46 semanas y cada partido juego a juego, durante varias horas. Puedes cambiar de modo sin perder tu carrera.</p>"
+          "html": "<p>Con el modo <b>Exprés</b> juegas una carrera entera en una hora aproximadamente: un plan por temporada y solo los partidos decisivos. Con la <b>Carrera completa</b> gestionas cada una de las 46 semanas y cada partido juego a juego, durante varias horas. Puedes cambiar de modo sin perder tu carrera.</p>"
         },
         {
           "h2": "Motivos para volver cada día",
@@ -313,14 +313,14 @@
     "rythme": {
       "slug": "guia-expres-o-carrera-completa",
       "title": "Exprés o carrera completa: qué modo elegir | Vamonos Tennis",
-      "description": "¿Exprés o Carrera completa? Compara los dos modos de Vamonos Tennis: una carrera en 10 a 15 minutos o 46 semanas gestionadas una a una durante horas.",
+      "description": "¿Exprés o Carrera completa? Compara los dos modos de Vamonos Tennis: una carrera en una hora aproximadamente o 46 semanas gestionadas una a una durante horas.",
       "h1": "Exprés o Carrera completa: ¿qué modo elegir?",
       "nav": "Exprés o completa",
       "intro": "<p>Vamonos Tennis ofrece dos ritmos de juego muy distintos. El <strong>modo Exprés</strong> te deja vivir una carrera entera en una noche; la <strong>Carrera completa</strong> te sumerge en cada semana del circuito. Aquí te contamos qué ofrece cada uno para que elijas el que mejor encaja contigo, sabiendo que puedes cambiar cuando quieras.</p>",
       "sections": [
         {
           "h2": "El modo Exprés: una carrera en una noche",
-          "html": "<p>En Exprés eliges <b>un plan por temporada</b> y el circuito hace el resto. Solo juegas los partidos decisivos, los que de verdad cambian tu carrera. Resultado: una carrera completa, de los 16 años a la retirada, en <b>10 a 15 minutos</b>.</p><p>Los planes disponibles son:</p><ul><li><b>Cazar puntos</b></li><li><b>Todo por las grandes citas</b></li><li><b>Apostar por mi superficie</b></li><li><b>Que entre dinero</b></li><li><b>Preservar el cuerpo</b></li></ul>"
+          "html": "<p>En Exprés eliges <b>un plan por temporada</b> y el circuito hace el resto. Solo juegas los partidos decisivos, los que de verdad cambian tu carrera. Resultado: una carrera completa, de los 16 años a la retirada, en <b>una hora aproximadamente</b>.</p><p>Los planes disponibles son:</p><ul><li><b>Cazar puntos</b></li><li><b>Todo por las grandes citas</b></li><li><b>Apostar por mi superficie</b></li><li><b>Que entre dinero</b></li><li><b>Preservar el cuerpo</b></li></ul>"
         },
         {
           "h2": "La Carrera completa: control total",

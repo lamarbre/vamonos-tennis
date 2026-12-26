@@ -128,17 +128,20 @@ function fusion(a, b){
   const s = String(sa.dernier || '') > String(sb.dernier || '') ? sa
           : String(sb.dernier || '') > String(sa.dernier || '') ? sb
           : ((sa.n || 0) >= (sb.n || 0) ? sa : sb);
-  const serie = { dernier: s.dernier || '', n: s.n || 0, record: Math.max(sa.record || 0, sb.record || 0, s.n || 0) };
-  return { v: 1, badges, pantheon, serie, pseudo: a.pseudo || b.pseudo || '' };
+  const serie = { dernier: s.dernier || '', n: s.n || 0, record: Math.max(sa.record || 0, sb.record || 0, s.n || 0),
+                  total: Math.max(sa.total || 0, sb.total || 0, sa.record || 0, sb.record || 0) };
+  // Les événements déjà lus, triés : les deux appareils arrivent à la même liste.
+  const lus = [...new Set((a.vus || []).concat(b.vus || []))].sort();
+  return { v: 1, badges, pantheon, serie, vus: lus, pseudo: a.pseudo || b.pseudo || '' };
 }
 function profilLocal(){
   const o = objet('matchpoint_v2', {});
-  return { v: 1, badges: o.badges || [], pantheon: o.pantheon || [],
+  return { v: 1, badges: o.badges || [], pantheon: o.pantheon || [], vus: o.vus || [],
            serie: objet('vamonos_serie', {}), pseudo: lire('vamonos_pseudo') || '' };
 }
 function poserProfil(p){
   const o = objet('matchpoint_v2', {});
-  o.badges = p.badges; o.pantheon = p.pantheon;
+  o.badges = p.badges; o.pantheon = p.pantheon; if (p.vus) o.vus = p.vus;
   ecrire('matchpoint_v2', JSON.stringify(o));
   if (p.serie && p.serie.dernier) ecrire('vamonos_serie', JSON.stringify(p.serie));
   if (p.pseudo && !lire('vamonos_pseudo')){ ecrire('vamonos_pseudo', p.pseudo); if (window.Stats) Stats.bonjour(p.pseudo); }

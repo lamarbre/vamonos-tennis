@@ -18,9 +18,40 @@ const L = window.__LANGUE || 'fr';
 const DICO = window.__DICO || {};
 
 function t(fr){
-  if (L === 'fr' || fr == null) return fr;
-  return DICO[fr] || fr;
+  if (fr == null) return fr;
+  const s = L === 'fr' ? fr : DICO[fr] || fr;
+  return sexe === 'w' ? feminin(s) : s;
 }
+
+/* ───────────── Au féminin ─────────────
+   Dans une carrière féminine, les phrases qui s'accordent (« vous êtes seul », « votre
+   rival ») ont une version à part, rangée par langue : feminin.<langue>.js associe la phrase
+   affichée à sa version accordée. Le fichier n'est chargé que pour une carrière féminine ;
+   s'il manque, on lit la phrase d'origine. */
+let sexe = 'm', attente = null;
+const feminin = s => (window.__FEM && window.__FEM[s]) || s;
+function genre(g){
+  const poser = () => {
+    if (sexe === g) return;
+    sexe = g;
+    if (g === 'w') parcourir((o, k) => { const f = feminin(o[k]); if (f === o[k]) return;
+      if (!origine.has(o)) origine.set(o, {});
+      origine.get(o)[k] = o[k];
+      if (k === 'hint' && !o.hintFr) o.hintFr = o[k];
+      o[k] = f; });
+    else { origine.forEach((v, o) => Object.assign(o, v)); origine.clear(); }
+  };
+  if (g !== 'w'){ g = 'm'; poser(); return Promise.resolve(); }
+  if (window.__FEM){ poser(); return Promise.resolve(); }
+  if (!attente) attente = new Promise(ok => {
+    const s = document.createElement('script'), v = document.querySelector('script[src*="langue.js"]');
+    s.src = 'feminin.' + L + '.js' + (((v && v.getAttribute('src')) || '').match(/\?.*$/) || [''])[0];
+    s.onload = ok; s.onerror = () => { attente = null; ok(); };
+    document.head.appendChild(s); setTimeout(ok, 2500);
+  });
+  return attente.then(() => { if (window.__FEM) poser(); });
+}
+const origine = new Map();
 
 function choisir(l){
   if (!DISPO.includes(l)) return;
@@ -35,23 +66,23 @@ function choisir(l){
 /* ───────────── Les données du jeu ─────────────
    On traduit les champs de texte en place, une fois, au chargement. Les
    sauvegardes ne stockent que des identifiants : rien ne se corrompt. */
-function champ(o, cles){
-  if (!o) return;
-  cles.forEach(k => { if (typeof o[k] === 'string') o[k] = t(o[k]); });
-}
 function traduireDonnees(){
-  if (L === 'fr') return;
+  if (L !== 'fr') parcourir((o, k) => { if (k === 'hint') o.hintFr = o[k];   // la couleur de l'étiquette se décide sur le français
+    o[k] = t(o[k]); });
+}
+/* Tous les champs de texte des données, un par un. */
+function parcourir(faire){
+  const champ = (o, cles) => { if (o) cles.forEach(k => { if (typeof o[k] === 'string') faire(o, k); }); };
   (typeof EVENTS !== 'undefined' ? EVENTS : []).forEach(e => {
     champ(e, ['text', 'cat']);
     (e.options || []).forEach(op => {
-      if (typeof op.hint === 'string') op.hintFr = op.hint;   // la couleur de l'étiquette se décide sur le français
       champ(op, ['label', 'hint']);
       (op.outcomes || []).forEach(ou => champ(ou, ['text']));
     });
   });
   (typeof MICRO !== 'undefined' ? MICRO : []).forEach(m => champ(m, ['text']));
   if (typeof HEADLINES !== 'undefined')
-    Object.keys(HEADLINES).forEach(k => { HEADLINES[k] = HEADLINES[k].map(x => t(x)); });
+    Object.keys(HEADLINES).forEach(k => champ(HEADLINES[k], HEADLINES[k].map((x, i) => i)));
   (typeof NATIONS !== 'undefined' ? NATIONS : []).forEach(n => champ(n, ['name']));
   (typeof ORIGINS !== 'undefined' ? ORIGINS : []).forEach(o => champ(o, ['name', 'desc']));
   (typeof LIFESTYLES !== 'undefined' ? LIFESTYLES : []).forEach(o => champ(o, ['name', 'desc']));
@@ -108,7 +139,7 @@ traduireDonnees();
 traduirePage();
 brancherSelecteur();
 
-return { t, langue: L, choisir };
+return { t, langue: L, choisir, genre };
 })();
 window.I18N = I18N;
 /* TR et non t : le jeu regorge de variables locales nommees t (les tournois),

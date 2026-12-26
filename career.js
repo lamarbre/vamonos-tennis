@@ -83,7 +83,8 @@ function create(opt){
     slamFinals: 0, davis: 0, medals: 0, olympic: 0,
     awards: {}
   };
-  if (opt.origin.flag) c.flags[opt.origin.flag] = true;
+  c.flagsAt = {};
+  if (opt.origin.flag){ c.flags[opt.origin.flag] = true; c.flagsAt[opt.origin.flag] = w.year; }
   c.diff = (DIFFS[opt.diff] ? opt.diff : 0);
   me.handicap = DIFFS[c.diff].h;
   // L'hygiene de vie choisie a la creation faconne discipline, fraicheur et plafond.
@@ -131,6 +132,14 @@ function staffFx(c, key){
     else v += x;
   });
   return v;
+}
+/* Les traits de caractère : leurs effets sont écrits dans TRAITS (data.js). La somme
+   pour les bonus, le produit pour les multiplicateurs (croissance, sponsors). */
+function traitFx(c, key){
+  const mult = key === 'growth' || key === 'sponsor';
+  return c.traits.reduce((v, id) => {
+    const x = TRAITS[id] && TRAITS[id][key]; return x == null ? v : mult ? v * x : v + x;
+  }, mult ? 1 : 0);
 }
 /* Le plafond de progression réellement atteignable : le talent, plus ce que
    l'encadrement en tire. Un joueur seul dans son coin n'ira jamais au bout de ce
@@ -316,7 +325,7 @@ function train(c, trainingId, intensityId){
   const gain = BAL.trainGain * tr.gain * it.mult * room
              * trajFactor(c.me.age, c.me.peak) * coachMult
              * (0.72 + c.fitness / 300) * (0.85 + c.moral / 500)
-             * (c.traits.includes('grinder') ? 1.12 : 1)
+             * traitFx(c, 'growth')
              * (c._boost ? 2 : 1);          // séance doublée (coup de pouce), une semaine
   c._boost = false;
 
@@ -429,17 +438,21 @@ function weekEconomy(c){
 
 function sponsorOffers(c){
   const rank = c.me.rank;
+  let faite = false;                          // une seule offre à la fois sur la table
   SPONSOR_TYPES.forEach(t => {
     if (c.sponsors.some(s => s.type === t.k)) return;
     if (t.minRank && rank > t.minRank) return;
     if (rank > 420) return;
-    if (R() > 0.16) return;
+    if (R() > 0.16 || faite) return;
     const base = Math.pow(Math.max(1, 440 - rank) / 130, 2.5) * 0.05;
-    const annual = Math.max(0.004, base * t.mult * staffFx(c, 'sponsor') * (0.8 + R()*0.5));
+    const annual = Math.max(0.004, base * t.mult * staffFx(c, 'sponsor') * traitFx(c, 'sponsor') * (0.8 + R()*0.5));
     const years = ri(2, 4);
+    // Une offre laissée sans réponse n'est remplacée que par une meilleure.
+    if (c.pendingSponsor && c.pendingSponsor.annual >= annual) return;
+    faite = true;
     c.pendingSponsor = { type:t.k, name:t.name, icon:t.icon, annual, years };
     say(c, tx('Offre de sponsoring — {x}', { x: t.name }),
-        tx('Une marque vous propose {m} par an pendant {n} ans. À accepter ou refuser depuis l\'écran Équipe.', { m: money(annual), n: years }), 'good');
+        tx('Une marque vous propose {m} par an pendant {n} ans. L\'offre reste sur la table tant que vous n\'avez pas répondu.', { m: money(annual), n: years }), 'good');
   });
 }
 
@@ -495,7 +508,15 @@ function startTournament(c, t, status){
 
   // Le « cut » : le classement du dernier entrant direct.
   const cut = field.length ? field[Math.min(field.length, t.draw) - 1].rank : 99999;
-  const needQuali = c.me.rank > cut * 1.03;
+  let needQuali = c.me.rank > cut * 1.03;
+  /* Un bon agent décroche parfois une invitation : le tableau principal sans passer par
+     les qualifications. Jamais si la fédération vous a rayé de ses listes. */
+  const carnetAdresses = staffFx(c, 'wildcard');
+  if (needQuali && carnetAdresses && !c.flags.no_wildcards && R() < 0.10 * carnetAdresses){
+    needQuali = false;
+    say(c, tx('Invitation — {x}', { x: nomTournoi(t.name) }),
+        tx('Votre agent a passé trois coups de fil : vous entrez directement dans le tableau principal.'), 'good');
+  }
 
   const st = {
     t, status, rounds: t.rounds,
@@ -541,10 +562,15 @@ function adversaireDeNiveau(c, pool, surf){
   return best;
 }
 function adoucirDebut(c, st){
-  if (c.adouci || (c.seasons || []).length || st.davis) return;
+  if (st.davis) return;
+  /* Même coup de main au retour d'une longue absence (c.retour, posé par la page) :
+     le premier tour de la reprise se joue contre un adversaire à portée. */
+  const retour = !!c.retour && (c.seasons || []).length > 0;
+  if (!retour && (c.adouci || (c.seasons || []).length)) return;
   // Une carrière déjà entamée (sauvegarde d'avant ce réglage) n'est pas concernée.
   const debut = c.mode === 'express' ? !(c.express && c.express.premierJoue) : !(c.me.wins + c.me.losses);
-  if (!debut){ c.adouci = true; return; }
+  if (!retour && !debut){ c.adouci = true; return; }
+  c.retour = 0;
   const surf = st.t.surf;
   if (st.phase === 'quali'){
     const opp = adversaireDeNiveau(c, libresCetteSemaine(c), surf);
@@ -616,6 +642,7 @@ function resolveQuali(c, iWon){
   iWon ? c.me.wins++ : c.me.losses++;
   iWon ? c.seasonLog.w++ : c.seasonLog.l++;
   noteResult(c, st.t.surf, st.t.tier, iWon);
+  noteDuel(c, opp, st.t, tx('Qualifications'), iWon);
   matchXP(c, opp, iWon);
 
   if (!iWon){
@@ -669,6 +696,7 @@ function resolveRound(c, iWon){
       iWon ? c.me.wins++ : c.me.losses++;
       iWon ? c.seasonLog.w++ : c.seasonLog.l++;
       noteResult(c, st.t.surf, st.t.tier, iWon);
+      noteDuel(c, opp, st.t, st.rounds - st.round, iWon);
       matchXP(c, opp, iWon);
       continue;
     }
@@ -783,8 +811,11 @@ function finishTournament(c){
 /* ═══════════════ FICHE ADVERSAIRE ═══════════════
    Toutes les données existent déjà dans le monde : il s'agit de les lire. */
 /* Le moteur de match doit connaître l'ascendant psychologique sur le rival. */
+/* Tout ce qui joue dans la tête sur les points importants : l'ascendant pris sur le
+   rival, le préparateur mental, les traits, et la moitié du travail tactique du coach. */
 function clutchAgainst(c, opp){
-  return (opp && c.rival && opp.id === c.rival.id) ? (c.clutchVsRival || 0) : 0;
+  const rival = (opp && c.rival && opp.id === c.rival.id) ? (c.clutchVsRival || 0) : 0;
+  return clamp(rival + staffFx(c, 'clutch') + traitFx(c, 'clutch') + staffFx(c, 'tactic') * 0.5, -10, 18);
 }
 
 function scout(c, opp, surf){
@@ -1012,6 +1043,12 @@ function oneWeek(c, playedTid){
     const e = pickEvent(c);
     if (e) res.event = e;
   }
+  // Et de petites choses, sans choix à faire : la vie du circuit.
+  if (!res.event && R() < 0.085) res.micro = carnet(c);
+
+  // Le préparateur mental remonte le moral, semaine après semaine, sans l'emmener au plafond.
+  const soutien = staffFx(c, 'moral') + traitFx(c, 'mor');
+  if (soutien && c.moral < 78) c.moral = clamp(c.moral + soutien * 0.10, 0, 100);
 
   if (w.week % 8 === 0) sponsorOffers(c);
 
@@ -1029,13 +1066,95 @@ function oneWeek(c, playedTid){
     if (c.rival.retired){
       const next = w.ranking.find(p => !p.isHuman && !p.retired &&
         Math.abs(p.age - c.me.age) <= 3 && Math.abs(p.rank - c.me.rank) <= 60);
-      if (next){ c.rival = next; next.isRival = true;
+      if (next){
+        // Celui qu'on a le plus croisé reviendra peut-être pour le dernier match.
+        const n = p => { const h = p && c.h2h[p.id]; return h ? h.w + h.l : 0; };
+        if (n(c.rival) >= 3 && n(c.rival) > n(c.ancienRival)) c.ancienRival = c.rival;
+        // Le respect ou la haine s'adressaient à l'autre.
+        ['rival_haine', 'rival_respect', 'rival_paix'].forEach(k => { delete c.flags[k]; });
+        c.clutchVsRival = 0;
+        c.rival = next; next.isRival = true;
         say(c, tx('Une nouvelle rivalité'), tx('{x} s\'installe durablement à votre niveau. Vous allez beaucoup vous croiser.', { x: next.name }), 'info'); }
     }
+    releveAnnuelle(c);
+    if (typeof Livre !== 'undefined') Livre.alleger(w);
   }
   World.updateRankings(w);
-  checkBadges(c);
+  /* Chaque semaine passée tout en haut compte, une par une. */
+  if (c.me.rank === 1){ c.weeksNo1++; if (!c.ageNo1) c.ageNo1 = c.me.age; }
+  noterRecords(c);
+  noterBadges(c);
   return res;
+}
+
+/* Les badges gagnés depuis la dernière fois qu'on les a montrés. */
+function noterBadges(c){
+  const got = checkBadges(c);
+  if (got.length) c.nouveauxBadges = (c.nouveauxBadges || []).concat(got);
+  return got;
+}
+
+/* ───────────── Le livre du circuit, côté joueur ───────────── */
+function noterRecords(c){
+  if (typeof Livre === 'undefined') return;
+  Livre.moi(c).forEach(x => {
+    const d = LIVRE_RECORDS.find(r => r.k === x.k); if (!d) return;
+    c.records = (c.records || []).concat([{ k: x.k, n: x.n, an: c.world.year }]);
+    say(c, tx('RECORD — {r}', { r: tx(d.nom) }),
+        tx('{n} : le livre du circuit porte désormais votre nom. Le record appartenait à {x} ({m}).', { n: x.n, x: x.avant.nom, m: x.avant.n }), 'good');
+    World.pushNews(c.world, tx('RECORD — {x} : {r}, {n}.', { x: c.me.name, r: tx(d.nom).toLowerCase(), n: x.n }), 'big');
+    c.moral = clamp(c.moral + 8, 0, 100); c.rep = clamp(c.rep + 4, 0, 100);
+  });
+}
+
+/* ───────────── Le carnet : la vie du circuit ───────────── */
+function carnet(c){
+  if (typeof MICRO === 'undefined') return null;
+  const vus = c.usedMicro = c.usedMicro || [];
+  const conds = typeof CARNET_COND !== 'undefined' ? CARNET_COND : {};
+  const ok = m => eligibleEvent(c, { id: m.id, cond: conds[m.id] });
+  let pool = MICRO.filter(m => !vus.includes(m.id) && ok(m));
+  if (!pool.length){ vus.length = 0; pool = MICRO.filter(ok); }
+  if (!pool.length) return null;
+  let r = R() * pool.reduce((s, m) => s + (m.w || 1), 0), m = pool[pool.length - 1];
+  for (const x of pool){ r -= (x.w || 1); if (r <= 0){ m = x; break; } }
+  vus.push(m.id);
+  const note = { id: m.id, week: c.world.week, year: c.world.year, fx: applyFx(c, m.fx) };
+  c.carnet = [note].concat(c.carnet || []).slice(0, 12);
+  return note;
+}
+function texteCarnet(note){ const m = MICRO.find(x => x.id === note.id); return m ? m.text : ''; }
+
+/* ───────────── La relève ─────────────
+   Passé 27 ans, le joueur a sa place, ou du moins ses habitudes. Un plus jeune arrive,
+   et il monte. On le suit saison après saison : c'est lui qui prendra la suite. */
+function releveAnnuelle(c){
+  const w = c.world, me = c.me;
+  if (c.releve && (c.releve.retired || c.releve.age > 31)){ c.releve = null; c.releveFinie = 1; }
+  if (c.releve){
+    const p = c.releve;
+    // Un coup de pouce discret : la promesse doit se voir au classement.
+    ATTR_KEYS.forEach(k => { if (p.attrs[k] < p.pot + 4) p.attrs[k] = clamp(p.attrs[k] + 0.9, 20, 99); });
+    World.refreshLevel(p);
+    const v = { x: p.name, a: p.age, r: p.rank };
+    say(c, tx('La relève — {x}', v),
+        p.rank < me.rank ? tx('{x}, {a} ans, est #{r} mondial. C\'est la première fois que vous levez les yeux pour regarder quelqu\'un de plus jeune.', v)
+        : p.rank <= 100 ? tx('{x}, {a} ans, est #{r} mondial et ne cache pas sa cible : vous.', v)
+        : tx('{x}, {a} ans, est #{r} mondial. Ça monte, et ça se voit de loin.', v), 'info');
+    return;
+  }
+  if (c.releveFinie || me.age < 27 || (me.bestRank || 9999) > 600) return;
+  const niveau = World.levelOf(me);
+  const cand = w.players.filter(p => !p.isHuman && !p.retired && p !== c.rival && p.age >= 16 && p.age <= 20 && p.pot >= niveau - 1);
+  if (!cand.length) return;
+  cand.sort((a, b) => (b.pot + World.levelOf(b) * 0.4) - (a.pot + World.levelOf(a) * 0.4));
+  // Au sommet, le plus doué ; plus bas, quelqu'un dont le plafond dépasse un peu le vôtre.
+  const p = me.rank <= 60 ? cand[0] : (cand.filter(x => x.pot >= niveau + 3 && x.pot <= niveau + 9)[0] || cand[cand.length - 1]);
+  p.pot = clamp(Math.max(p.pot, Math.round(niveau) + 3), 50, 96);
+  if (p.traj === 'flash' || p.traj === 'late') p.traj = 'steady';
+  c.releve = p;
+  say(c, tx('La relève — {x}', { x: p.name }),
+      tx('On vous demande votre avis sur {x}, {a} ans, #{r} mondial. Les journalistes ont déjà le leur : « C\'est la suite. » Notez ce nom.', { x: p.name, a: p.age, r: p.rank }), 'info');
 }
 
 /* Un Grand Chelem ou un grand Masters occupe deux semaines : on fait donc
@@ -1046,6 +1165,7 @@ function endWeek(c, playedTid, extraWeeks){
     const r2 = oneWeek(c, null);
     if (r2.newYear){ res.newYear = true; res.season = r2.season; }
     if (r2.event && !res.event) res.event = r2.event;
+    if (r2.micro && !res.micro) res.micro = r2.micro;
   }
   return res;
 }
@@ -1133,6 +1253,14 @@ function noteResult(c, surf, tier, won){
   c.recTier[tier][won ? 'w' : 'l']++;
 }
 
+/* Les cinq derniers matchs contre un même adversaire : [année, tournoi, tours restants, gagné]. */
+function noteDuel(c, opp, t, tour, won){
+  const h = c.h2h[opp.id]; if (!h) return;
+  h.m = h.m || [];
+  h.m.unshift([c.world.year, t.name, typeof tour === 'number' ? tour : -1, won ? 1 : 0]);
+  if (h.m.length > 5) h.m.length = 5;
+}
+
 function resolveDavisTie(c, iWon){
   const st = c.tour, tie = st.tie;
   const opp = davisOpponent(c);
@@ -1142,6 +1270,7 @@ function resolveDavisTie(c, iWon){
   iWon ? c.me.wins++ : c.me.losses++;
   iWon ? c.seasonLog.w++ : c.seasonLog.l++;
   noteResult(c, st.t.surf, st.t.tier, iWon);
+  noteDuel(c, opp, st.t, 0, iWon);
   matchXP(c, opp, iWon);
 
   if (iWon) tie.score[0]++; else tie.score[1]++;
@@ -1238,6 +1367,10 @@ function isBigMatch(c, st){
       if (opp && MatchEngine.effLevel(opp, st.t.surf) <= moi + 1.5) return true;
     }
   }
+  /* La relève en face, ou un beau tour pendant la dernière saison : on le joue. */
+  const prio = TIERS[tier].prio;
+  if (c.releve && prio >= 3 && left <= 4){ const o = myOpponent(c); if (o && o.id === c.releve.id) return true; }
+  if (c.derniere === c.world.year && prio >= 5 && left <= 3) return true;
   if (tier === 'slam')     return left <= 3;   // quart, demie, finale
   if (tier === 'olympics') return left <= 2;
   if (tier === 'finals')   return left <= 2;
@@ -1345,7 +1478,7 @@ function expressBegin(c, plan, training){
   c.express = {
     plan: plan || 'points',
     training: training || 'ground',
-    keyCount: 0, maxKeys: 3,
+    keyCount: 0, maxKeys: c.derniere === c.world.year ? 5 : 3,   // la dernière saison se joue un peu plus
     year: c.world.year,
     log: []
   };
@@ -1557,8 +1690,7 @@ function endSeason(c){
   });
 
   c.seasons.push(s);
-  if (me.rank === 1){ c.yearEndNo1++; c.weeksNo1 += ri(26, W_SAFE()); }
-  else if (c.prevYearRank === 1) c.weeksNo1 += ri(4, 20);
+  if (me.rank === 1) c.yearEndNo1++;           // les semaines, elles, sont comptées une par une (oneWeek)
   if (me.rank <= 10) c.top10Seasons++;
   c.prevYearRank = me.rank;
   /* Objectif de la saison écoulée */
@@ -1613,7 +1745,7 @@ function endSeason(c){
   // Notoriété
   // On oublie vite un joueur, mais jamais completement : plancher a 5.
   const repGain = clamp((70 - me.rank) * 0.07, -2, 9)
-    + (c.seasonLog.titles ? 0 : 0) + (c.traits.includes('showman') ? 4 : 0);
+    + traitFx(c, 'repYear') + staffFx(c, 'rep') * 0.4;   // le caractère, et un entraîneur connu
   c.rep = clamp(c.rep + repGain, 5, 100);
 
   // Contrats de sponsoring
@@ -1622,9 +1754,79 @@ function endSeason(c){
   say(c, tx('Bilan {a}', { a: s.year }),
       tx('Vous terminez la saison #{r} mondial avec {p} points. {w} victoires, {l} défaites, {t} titre(s). {m} de gains en tournoi.',
          { r: s.rank, p: s.points, w: s.w, l: s.l, t: s.titles.length, m: money(s.prize) }), 'info');
+  if (c.derniere === s.year) s.derniere = true;
   return s;
 }
-function W_SAFE(){ return World.W; }
+
+/* ───────────── La dernière saison ─────────────
+   Elle s'annonce, elle se joue, et l'on peut se raviser une fois. */
+function peutAnnoncer(c){
+  return !c.retired && c.derniere !== c.world.year && !c.flags.wants_retire
+      && (c.seasons || []).length >= 3 && (c.me.age >= 30 || !!retirementPressure(c));
+}
+function annoncerDerniere(c){
+  c.derniere = c.world.year;
+  c.moral = clamp(c.moral + 8, 0, 100); c.rep = clamp(c.rep + 4, 0, 100);
+  if (c.express){ c.express.maxKeys = 5; }
+  say(c, tx('Votre dernière saison'),
+      tx('C\'est annoncé : {a} sera votre dernière saison. Les tournois l\'ont noté avant vous.', { a: c.world.year }), 'info');
+}
+function seRaviser(c){ c.derniere = 0; c.sursis = (c.sursis || 0) + 1; c.rep = clamp(c.rep - 3, 0, 100);
+  delete c.flags.farewell_tour; delete c.flags.farewell; }
+
+/* L'adversaire du dernier match : celui qu'on a le plus croisé, même s'il a raccroché.
+   Le public ne vient pas voir un classement : on remet les deux joueurs au même niveau.
+   On travaille sur une copie, rien de ce match ne touche au circuit. */
+function dernierAdversaire(c, surf){
+  const n = p => { const h = p && c.h2h[p.id]; return h ? h.w + h.l : 0; };
+  let role = 'rival', p = c.rival;
+  if (c.ancienRival && n(c.ancienRival) >= n(p)){ p = c.ancienRival; role = 'ancien'; }
+  if (n(p) < 2){
+    const x = c.world.ranking.filter(q => !q.isHuman).sort((a, b) => n(b) - n(a))[0];
+    if (c.releve){ p = c.releve; role = 'releve'; }
+    else if (x && n(x) >= 3 && n(x) > n(p)){ p = x; role = 'croise'; }
+  }
+  /* Le même joueur, ramené à portée : on fait jouer le match pour rien, plusieurs fois, et
+     on ajuste jusqu'à ce qu'il se gagne un peu plus d'une fois sur deux. */
+  const q = Object.assign({}, p, { attrs: Object.assign({}, p.attrs), fatigue: 0, form: 62 });
+  const regler = d => { ATTR_KEYS.forEach(k => { q.attrs[k] = clamp(p.attrs[k] + d, 15, 99); }); World.refreshLevel(q); };
+  const tac = scout(c, q, surf).tactic, N = 36;
+  const gagne = () => { let v = 0;
+    for (let i = 0; i < N; i++){ const m = MatchEngine.create(c.me, q, { surface: surf, tacticA: tac, interactive: false });
+      MatchEngine.playSilent(m); if (m.winner === 0) v++; }
+    return v / N; };
+  let d = MatchEngine.effLevel(c.me, surf) - MatchEngine.effLevel(q, surf) - 3, pas = 5;
+  for (let i = 0; i < 6; i++){ regler(d); d += gagne() > 0.57 ? pas : -pas; pas *= 0.62; }
+  regler(d);
+  return { p: q, role, h2h: c.h2h[p.id] || null };
+}
+
+/* ───────────── Le nom de la carrière ─────────────
+   Les faits, puis la première fin de FINS (suites.js) qui leur correspond. */
+function faits(c){
+  const me = c.me, S = c.seasons || [], surf = { clay:0, hard:0, grass:0 };
+  me.slams.forEach(s => { if (surf[s.surf] != null) surf[s.surf]++; });
+  const n = p => { const h = p && c.h2h[p.id]; return h ? h.w + h.l : 0; };
+  const duo = n(c.ancienRival) > n(c.rival) ? c.ancienRival : c.rival;
+  const top = S.reduce((b, s) => !b || s.rank < b.rank ? s : b, null);
+  return { records: typeof Livre !== 'undefined' ? Livre.vue(c).filter(x => x.tenu).length : 0,
+    slam: me.titles.slam, slamSurf: surf, no1: c.weeksNo1 || 0, best: me.bestRank || 9999,
+    carriereSlam: hasCareerSlam(c), or: c.olympic || 0, finales: c.slamFinals || 0, davis: c.davis || 0,
+    duels: n(duo), duo: duo ? duo.name : '', ruine: !!c.flags.ruine,
+    blesse: S.reduce((t, s) => t + (s.injWeeks || 0), (c.seasonLog || {}).injWeeks || 0),
+    ageBest: top ? top.age : me.age, age: me.age, saisons: S.length };
+}
+function finDe(c){
+  if (typeof FINS === 'undefined') return null;
+  const f = faits(c), x = FINS.find(y => y.si(f)) || FINS[FINS.length - 1];
+  return { id: x.id, icon: x.icon, nom: tx(c.me.gender === 'w' && x.nomF || x.nom), txt: tx(x.txt, { rival: f.duo }) };
+}
+/* Ce que sont devenus les choix : trois lignes au plus. */
+function epilogues(c){
+  if (typeof EPILOGUES === 'undefined') return [];
+  return EPILOGUES.filter(e => [].concat(e.flag).some(k => c.flags[k]) && !(e.sauf && c.flags[e.sauf]))
+    .slice(0, 3).map(e => tx(e.t, { rival: c.rival ? c.rival.name : '' }));
+}
 
 /* ───────────── Score final ───────────── */
 function careerScore(c){
@@ -1703,7 +1905,10 @@ function applyFx(c, fx){
         if (!c.traits.includes(v) && TRAITS[v]){ c.traits.push(v);
           log.push({ label: TRAITS[v].icon + ' ' + TRAITS[v].name, v:0, unit:'trait' }); }
         break;
-      case 'flag': c.flags[v] = true; if (v === 'medal') c.medals++; break;
+      case 'flag': c.flags[v] = true; if (v === 'medal') c.medals++;
+        (c.flagsAt = c.flagsAt || {})[v] = c.world.year;          // la date : les suites attendent leur heure
+        if (v === 'farewell_tour' || v === 'farewell') c.derniere = c.world.year;
+        break;
       /* Un avantage psychologique pris sur le rival : il compte vraiment. */
       case 'h2h':
         if (c.rival){
@@ -1721,7 +1926,7 @@ function applyFx(c, fx){
         c.ptsBonus = (c.ptsBonus || 0) + v;
         log.push({ label:tx('Points de la saison'), v: Math.round(v*100), unit:' %' });
         break;
-      case 'retire': c.flags.wants_retire = true; break;
+      case 'retire': c.flags.wants_retire = true; c.derniere = c.world.year; break;
     }
   }
   World.refreshLevel(me);
@@ -1734,6 +1939,7 @@ function worstSurf(c){ return ['clay','hard','grass'].sort((a,b) => c.me.surf[a]
 function eligibleEvent(c, e){
   const q = e.cond || {}, rank = c.me.rank, age = c.me.age;
   if (c.usedEvents.includes(e.id)) return false;
+  if (q.sexe && q.sexe !== c.me.gender) return false;
   if (q.aMin != null && age < q.aMin) return false;
   if (q.aMax != null && age > q.aMax) return false;
   if (q.rMin != null && rank < q.rMin) return false;
@@ -1743,18 +1949,34 @@ function eligibleEvent(c, e){
   if (q.minRep != null && c.rep < q.minRep) return false;
   if (q.maxForm != null && c.fitness > q.maxForm) return false;
   if (q.maxDisc != null && c.disc > q.maxDisc) return false;
-  if (q.flag != null && !c.flags[q.flag]) return false;
+  if (q.flag != null){
+    // Une marque sans date vient d'une carrière plus ancienne : elle a assez attendu.
+    const l = [].concat(q.flag).filter(k => c.flags[k]);
+    if (!l.length) return false;
+    if (q.delai && !l.some(k => c.world.year - ((c.flagsAt || {})[k] || 0) >= q.delai)) return false;
+  }
   if (q.noFlag != null && c.flags[q.noFlag]) return false;
+  if (q.argent != null && c.money < q.argent) return false;
+  if (q.derniere && c.derniere !== c.world.year) return false;
   return true;
+}
+/* Les événements déjà lus dans une carrière précédente reviennent rarement. La liste
+   vient de la page (elle est propre à l'appareil) et ne joue jamais dans le défi du
+   jour, qui doit être le même pour tous. */
+let DEJA = null;
+function dejaLus(ids){ DEJA = ids && ids.length ? new Set(ids) : null; }
+function poidsEvent(c, e){
+  const q = e.cond || {};
+  return (e.w || 1) * (DEJA && !c.defi && !q.delai && !q.derniere && DEJA.has(e.id) ? 0.12 : 1);
 }
 function pickEvent(c){
   const pool = EVENTS.filter(e => eligibleEvent(c, e));
   if (!pool.length) return null;
-  const total = pool.reduce((s,e) => s + (e.w||1), 0);
+  const total = pool.reduce((s,e) => s + poidsEvent(c, e), 0);
   let r = R() * total;
   // On note l'événement en attente : s'il est tiré puis que la page est rechargée avant
   // que le joueur ait choisi, il doit lui être reproposé — sinon usedEvents l'interdit à vie.
-  for (const e of pool){ r -= (e.w||1);
+  for (const e of pool){ r -= poidsEvent(c, e);
     if (r <= 0){ c.usedEvents.push(e.id); c.pendingEvent = e.id; return e; } }
   return null;
 }
@@ -1812,7 +2034,9 @@ function checkBadges(c){
   if (c.me.age >= 37) yes('long');
   if (c.earned >= 50) yes('rich');
   if (t.slam >= 1 && c.me.pot < 75) yes('underdog');
-  if (c.seasons.some(s => s.rank > 300) && c.me.bestRank <= 10) yes('phoenix');
+  // Il faut y avoir été, en être sorti, puis être remonté jusqu'au top 10.
+  const chute = c.seasons.findIndex((s, i) => s.rank > 300 && c.seasons.slice(0, i).some(x => x.rank <= 300));
+  if (chute > 0 && (c.me.rank <= 10 || c.seasons.slice(chute + 1).some(s => s.rank <= 10))) yes('phoenix');
   if (c.retired && (!c.me.bestRank || c.me.bestRank > 100)) yes('zero');
   if (c.seasons.some(s => (s.surfs||[]).length >= 3)) yes('triple');
   if (hasCareerSlam(c) && c.medals >= 1) yes('golden_slam');
@@ -1833,6 +2057,8 @@ return { create, DIFFS, jeuDe, money, say, unread, staffOf, staffFx, weeklyCost,
          buildMainDraw, makeQualiOpponent,
          beginWeek, endWeek, matchCost, matchWear, endSeason,
          expressBegin, expressAdvance, expressResolveKey, isBigMatch,
+         traitFx, noterBadges, texteCarnet, peutAnnoncer, annoncerDerniere, seRaviser, dernierAdversaire,
+         faits, finDe, epilogues, dejaLus,
          scout, makeObjective, objectiveDone, retirementPressure, clutchAgainst, noteResult,
          seasonHeadline, seasonAwards, careerScore, hasCareerSlam, tierFor, percentile,
          applyFx, pickEvent, resolveOption, checkBadges, bestSurf, worstSurf };

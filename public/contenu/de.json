@@ -32,7 +32,7 @@
         },
         {
           "h2": "Zwei Tempos für deinen Tennis Manager",
-          "html": "<p>Im <b>Express-Modus</b> legst du pro Saison einen Plan fest – etwa „Punkte jagen“ oder „Alles für die großen Termine“ –, die Tour erledigt den Rest, und du greifst nur bei den entscheidenden Matches ein. Eine ganze Karriere dauert 10 bis 15 Minuten, perfekt für einen Abend. In der <b>vollen Karriere</b> spielst du alle 46 Wochen einzeln: Kalender, Training, Ruhe und jedes Match Spiel für Spiel. Du kannst mitten in der Laufbahn das Tempo wechseln.</p>"
+          "html": "<p>Im <b>Express-Modus</b> legst du pro Saison einen Plan fest – etwa „Punkte jagen“ oder „Alles für die großen Termine“ –, die Tour erledigt den Rest, und du greifst nur bei den entscheidenden Matches ein. Eine ganze Karriere dauert etwa eine Stunde, perfekt für einen Abend. In der <b>vollen Karriere</b> spielst du alle 46 Wochen einzeln: Kalender, Training, Ruhe und jedes Match Spiel für Spiel. Du kannst mitten in der Laufbahn das Tempo wechseln.</p>"
         },
         {
           "h2": "Kostenlos spielen, jeden Tag wiederkommen",
@@ -44,7 +44,7 @@
         { "q": "Kostet das Tennis Manager Spiel etwas?", "a": "Nein. Im Browser ist es komplett kostenlos und werbefrei. Die Apps sind kostenlos mit Werbung, ein einmaliger Kauf entfernt die Anzeigen." },
         { "q": "Kann ich die Matches selbst spielen?", "a": "Ja. Du wählst vor dem Match einen Matchplan, und in den entscheidenden Momenten entscheidest du dich zwischen einem sicheren und einem riskanten Schlag." },
         { "q": "Gibt es eine Damen-Tour?", "a": "Ja. Du kannst eine Karriere auf der Herren-Tour (Grand Slams über drei Gewinnsätze) oder auf der Damen-Tour (zwei Gewinnsätze) spielen." },
-        { "q": "Wie lange dauert eine Karriere?", "a": "Von 16 Jahren bis zum Rücktritt, also rund zwanzig Saisons. Im Express-Modus schaffst du das in 10 bis 15 Minuten, in der vollen Karriere brauchst du mehrere Stunden." }
+        { "q": "Wie lange dauert eine Karriere?", "a": "Von 16 Jahren bis zum Rücktritt, also rund zwanzig Saisons. Im Express-Modus schaffst du das in etwa einer Stunde, in der vollen Karriere brauchst du mehrere Stunden." }
       ]
     },
     "simulateur": {
@@ -73,7 +73,7 @@
         },
         {
           "h2": "Dein Tempo, deine Simulation",
-          "html": "<p>Nicht jeder hat jeden Abend Stunden Zeit. Darum kannst du wählen: Im <b>Express-Modus</b> legst du pro Saison einen Plan fest, die Tour spielt den Rest, und du greifst nur bei den entscheidenden Matches ein – eine ganze Karriere in 10 bis 15 Minuten. In der <b>vollen Karriere</b> erlebst du alle 46 Wochen einzeln, mit Kalender, Training, Ruhewochen und Trainerstunden, die du gibst, um Geld zu verdienen. Gewechselt werden kann jederzeit. Und wer sich messen will, findet in der Tages-Challenge, in Ligen mit Freunden und in der Rangliste der echten Spieler genug Ansporn.</p>"
+          "html": "<p>Nicht jeder hat jeden Abend Stunden Zeit. Darum kannst du wählen: Im <b>Express-Modus</b> legst du pro Saison einen Plan fest, die Tour spielt den Rest, und du greifst nur bei den entscheidenden Matches ein – eine ganze Karriere in etwa einer Stunde. In der <b>vollen Karriere</b> erlebst du alle 46 Wochen einzeln, mit Kalender, Training, Ruhewochen und Trainerstunden, die du gibst, um Geld zu verdienen. Gewechselt werden kann jederzeit. Und wer sich messen will, findet in der Tages-Challenge, in Ligen mit Freunden und in der Rangliste der echten Spieler genug Ansporn.</p>"
         }
       ],
       "faq": [
@@ -110,7 +110,7 @@
         },
         {
           "h2": "Kurz oder lang: Du bestimmst das Tempo",
-          "html": "<p>Manchmal hast du nur eine Kaffeepause, manchmal einen ganzen Sonntag. Im <b>Express-Modus</b> wählst du pro Saison einen Plan wie „Punkte jagen“ oder „Den Körper schonen“, die Tour erledigt den Rest, und du spielst nur die entscheidenden Matches – eine komplette Karriere in 10 bis 15 Minuten. In der <b>vollen Karriere</b> gehst du alle 46 Wochen einzeln durch und spielst jedes Match Spiel für Spiel, mit Matchplan und Entscheidungen bei Break-, Satz- und Matchbällen. Du kannst jederzeit wechseln, ohne etwas zu verlieren. So bleibt dieses Tennisspiel online genau so lang oder kurz, wie du es gerade brauchst.</p>"
+          "html": "<p>Manchmal hast du nur eine Kaffeepause, manchmal einen ganzen Sonntag. Im <b>Express-Modus</b> wählst du pro Saison einen Plan wie „Punkte jagen“ oder „Den Körper schonen“, die Tour erledigt den Rest, und du spielst nur die entscheidenden Matches – eine komplette Karriere in etwa einer Stunde. In der <b>vollen Karriere</b> gehst du alle 46 Wochen einzeln durch und spielst jedes Match Spiel für Spiel, mit Matchplan und Entscheidungen bei Break-, Satz- und Matchbällen. Du kannst jederzeit wechseln, ohne etwas zu verlieren. So bleibt dieses Tennisspiel online genau so lang oder kurz, wie du es gerade brauchst.</p>"
         }
       ],
       "faq": [
@@ -244,7 +244,7 @@
       "sections": [
         {
           "h2": "Express: eine ganze Karriere an einem Abend",
-          "html": "<p>Im Express-Modus legst du zu Beginn jeder Saison einen Plan fest. Die Tour spielt den Rest, und du greifst nur bei den entscheidenden Matches ein. Eine komplette Laufbahn von 16 Jahren bis zum Rücktritt dauert so 10 bis 15 Minuten. Zur Wahl stehen fünf Pläne:</p><ul><li><b>Punkte jagen</b>: maximal viele Ranglistenpunkte.</li><li><b>Alles für die großen Termine</b>: volle Konzentration auf die wichtigsten Turniere.</li><li><b>Auf meinen Belag setzen</b>: das Beste aus deiner Lieblingsoberfläche holen.</li><li><b>Geld in die Kasse bringen</b>: das Konto für Team und Reisen füllen.</li><li><b>Den Körper schonen</b>: gesund bleiben und Verletzungen vermeiden.</li></ul>"
+          "html": "<p>Im Express-Modus legst du zu Beginn jeder Saison einen Plan fest. Die Tour spielt den Rest, und du greifst nur bei den entscheidenden Matches ein. Eine komplette Laufbahn von 16 Jahren bis zum Rücktritt dauert so etwa eine Stunde. Zur Wahl stehen fünf Pläne:</p><ul><li><b>Punkte jagen</b>: maximal viele Ranglistenpunkte.</li><li><b>Alles für die großen Termine</b>: volle Konzentration auf die wichtigsten Turniere.</li><li><b>Auf meinen Belag setzen</b>: das Beste aus deiner Lieblingsoberfläche holen.</li><li><b>Geld in die Kasse bringen</b>: das Konto für Team und Reisen füllen.</li><li><b>Den Körper schonen</b>: gesund bleiben und Verletzungen vermeiden.</li></ul>"
         },
         {
           "h2": "Komplette Karriere: jede Woche, jedes Match",
@@ -283,7 +283,7 @@
         { "q": "Wie wird mein Fortschritt gespeichert?", "a": "Mit einem freiwilligen Konto über Apple oder Google sicherst du deinen Fortschritt online und spielst auf mehreren Geräten weiter." },
         { "q": "Auf welchen Plattformen kann ich spielen?", "a": "Im Browser auf Computer und Tablet, als App bei Google Play für Android und im App Store für das iPhone." },
         { "q": "In welchen Sprachen gibt es das Spiel?", "a": "Auf Deutsch, Englisch, Französisch, Spanisch, Italienisch und Portugiesisch." },
-        { "q": "Wie lange dauert eine Karriere?", "a": "Sie läuft von 16 Jahren bis zum Rücktritt, rund zwanzig Saisons. Im Express-Modus sind das 10 bis 15 Minuten, in der vollen Karriere mehrere Stunden." },
+        { "q": "Wie lange dauert eine Karriere?", "a": "Sie läuft von 16 Jahren bis zum Rücktritt, rund zwanzig Saisons. Im Express-Modus ist das etwa eine Stunde, in der vollen Karriere mehrere Stunden." },
         { "q": "Was ist die Tages-Challenge?", "a": "Jeden Tag bekommen alle denselben Spieler und dieselbe Tour. Du spielst eine Express-Saison und vergleichst dein Ergebnis in der Tagesrangliste." },
         { "q": "Wie funktionieren Ligen mit Freunden?", "a": "Du gründest eine Liga und teilst ihren Code aus 6 Zeichen. Deine Freunde treten bei, und ihr vergleicht eure Ergebnisse. Einen Echtzeit-Mehrspielermodus gibt es nicht." },
         { "q": "Gibt es Werbung und kann ich sie entfernen?", "a": "Im Browser gibt es keine Werbung. In den Apps entfernt ein einmaliger Kauf „Ohne Werbung“ die eingeblendeten Anzeigen." },

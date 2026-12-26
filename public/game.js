@@ -99,8 +99,9 @@ document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => {
 });
 
 /* ══════════════════ ACCUEIL ══════════════════ */
-/* ═════════ Série de jours ═════════
-   Un jour compte dès qu'on lance ou reprend une partie, ou qu'on joue le défi.
+/* ═════════ Jours joués ═════════
+   Un jour compte dès qu'on lance ou reprend une partie, ou qu'on joue le défi. On
+   montre le total : il monte et ne redescend jamais, une absence ne fait rien perdre.
    Date locale du joueur : sa journée, pas celle du serveur. */
 const Serie = (() => {
   const CLE = 'vamonos_serie';
@@ -111,13 +112,15 @@ const Serie = (() => {
     const hier = jour(new Date(Date.now() - 864e5));
     // Série rompue si le dernier jour joué n'est ni aujourd'hui ni hier.
     const vivante = s.dernier === jour() || s.dernier === hier;
-    return { dernier: s.dernier, n: vivante ? s.n : 0, record: s.record || 0, faitAujourdhui: s.dernier === jour() };
+    // Le total n'était pas compté avant : on part du plus long passage connu.
+    return { dernier: s.dernier, n: vivante ? s.n : 0, record: s.record || 0, faitAujourdhui: s.dernier === jour(),
+             total: Math.max(s.total || 0, s.record || 0, s.n || 0) };
   }
   function marquer(){
     const s = lire();
     if (s.faitAujourdhui) return s;
     const n = s.n + 1, rec = Math.max(s.record, n);
-    try { localStorage.setItem(CLE, JSON.stringify({ dernier: jour(), n, record: rec })); } catch (e){}
+    try { localStorage.setItem(CLE, JSON.stringify({ dernier: jour(), n, record: rec, total: s.total + 1 })); } catch (e){}
     if (window.Stats) Stats.evt('serie', String(n));
     return lire();
   }
@@ -125,6 +128,7 @@ const Serie = (() => {
 })();
 
 function home(){
+  Saga.taire(); I18N.genre('m');
   const badges = Store.get('badges', []);
   const pan = Store.get('pantheon', []);
   const sv = Save.peek();
@@ -139,14 +143,20 @@ function home(){
       if (!c){ alert(TR('Sauvegarde illisible.')); Save.clear(); return home(); }
       G.c = c; G.tab = 'week'; G.back = [];
       Serie.marquer();
+      Career.dejaLus(Store.get('vus', []));
+      Saga.rangerBadges(c); c.nouveauxBadges = []; G.badgesSaison = [];
+      const jours = Saga.absence(sv);
       // Un plan de saison ne vaut que pour son année : reprendre une sauvegarde faite
       // sur l'écran de bilan doit ramener au choix du plan, pas relancer l'année écoulée
       // avec son quota de matchs clés déjà épuisé.
-      Pub.interstitiel('partie').then(() => {
+      const suite = () => Pub.interstitiel('partie').then(() => {
+        // La dernière saison est finie, le dernier match pas encore joué.
+        if (Saga.finie(c)) return Saga.raccrocher();
         if (c.mode === 'express')
           return (c.express && c.express.year === c.world.year) ? exRun() : exPlan();
         setTab('week');
       });
+      I18N.genre(c.me.gender).then(() => jours >= Saga.ABSENCE && c.seasons.length ? Saga.retour(c, jours, suite) : suite());
     };
   } else bc.classList.add('hidden');
   document.querySelector('.home-meta').textContent =
@@ -186,11 +196,8 @@ function home(){
   // La série et le défi du jour, visibles dès l'accueil : la raison de revenir.
   const se = Serie.lire(), zs = $('home-serie');
   if (zs){
-    zs.innerHTML = se.n > 0
-      ? `🔥 <b>${se.n}</b> ${se.n > 1 ? TR('jours de suite') : TR('jour de suite')}`
-        + (se.faitAujourdhui ? '' : ` · <span class="warn">${TR('jouez aujourd\'hui pour la garder')}</span>`)
-        + (se.record > se.n ? ` · ${TR('record')} ${se.record}` : '')
-      : `🔥 ${TR('Jouez chaque jour pour lancer une série')}`;
+    zs.innerHTML = `📅 <b>${se.total}</b> ${se.total > 1 ? TR('jours passés sur le circuit') : TR('jour passé sur le circuit')}`;
+    zs.classList.toggle('hidden', !se.total);
   }
   let defiFait = null; try { defiFait = JSON.parse(localStorage.getItem('vamonos_defi_' + jourDefi()) || 'null'); } catch (e){}
   if ($('btn-defi')) $('btn-defi').innerHTML = '🎯 ' + TR('Défi du jour') + (defiFait ? ' ✓' : ' <span class="pastille"></span>');
@@ -247,7 +254,7 @@ function importerCarriere(){
    d'entrée. Pas de compte, pas de mot de passe, pas d'adresse. L'écran suivant est la
    fiche du joueur : visage, tenue, main, revers — on le fait sien avant le premier point. */
 const RYTHMES = [
-  { id:'express', titre:'⚡ Carrière express', duree:'10 à 15 minutes',
+  { id:'express', titre:'⚡ Carrière express', duree:'Environ une heure, en plusieurs fois si vous voulez',
     desc:"Un plan par saison, le circuit s'occupe du reste. Vous jouez les matchs qui comptent." },
   { id:'full', titre:'🗓️ Carrière complète', duree:'Plusieurs heures',
     desc:'Semaine après semaine : votre calendrier, votre entraînement, chaque match jeu par jeu.' }
@@ -333,15 +340,17 @@ function launch(){
     <p class="week-why" style="margin-top:10px">${TR('1 150 joueurs, 900 tournois, une saison entière jouée à blanc pour que le classement mondial soit réel avant votre arrivée…')}</p>
     <div class="charge"><i></i></div></div>`);
   Serie.marquer();
-  creerMonde(G.draft, c => {
+  const accord = I18N.genre(G.draft.gender);
+  creerMonde(G.draft, c => accord.then(() => {
     G.c = c;
     G.c.mode = G.draft.mode || 'full';
     // Un retirage garde le visage et le nom déjà choisis : seul le talent change.
     c.look = G.lookGarde || lookAlea(c.me.gender);
     if (G.nomGarde) c.me.name = G.nomGarde;
+    Career.dejaLus(Store.get('vus', [])); G.badgesSaison = [];
     G.tab = 'week'; G.back = [];
     ficheJoueur();
-  });
+  }));
 }
 /* La partie n'existe — télémétrie et sauvegarde — qu'une fois le joueur validé.
    Avant, chaque retirage créait une partie fantôme et écrasait la sauvegarde. */
@@ -503,7 +512,7 @@ function creation(){
     { k:'mode', t:TR('VOTRE RYTHME'), items:['express', 'full'],
       lab:v => v === 'express' ? '⚡ ' + TR('Carrière express') : '🗓️ ' + TR('Carrière complète'),
       det:v => v === 'express'
-        ? `${TR('Une saison se décide en un plan. Le circuit s\'occupe du reste, et vous ne reprenez la main que sur les matchs qui comptent.')}<br><b>${TR('Une carrière complète en dix à quinze minutes.')}</b>`
+        ? `${TR('Une saison se décide en un plan. Le circuit s\'occupe du reste, et vous ne reprenez la main que sur les matchs qui comptent.')}<br><b>${TR('Une carrière entière en une heure environ. Elle s\'arrête et se reprend quand vous voulez.')}</b>`
         : `${TR('Semaine après semaine. Vous composez votre calendrier, vous choisissez chaque bloc de travail, vous jouez vos matchs jeu par jeu.')}<br><b>${TR('Plusieurs heures. C\'est le simulateur intégral.')}</b>` },
     { k:'diff', t:TR('VOTRE NIVEAU'), items:[0, 1, 2], lab:i => ['🎾', '🔥', '👑'][i] + ' ' + TR(Career.DIFFS[i].name),
       det:i => `${tDiff[i][0]}<br><b>${tDiff[i][1]}</b>` }
@@ -892,7 +901,7 @@ function tabWeek(){
       <button class="btn btn-primary" id="go">${TR('DISPUTER LE TOURNOI')}</button>
       <button class="btn btn-ghost" id="skip">${TR('Renoncer et travailler cette semaine')}</button>
       <button class="btn btn-ghost" id="ff">⏩ ${TR('AVANCE RAPIDE')}</button>
-      ${objectiveHtml()}${feedHtml(4)}`);
+      ${objectiveHtml()}${Saga.recordsEnVue(c)}${Saga.carnetHtml(c)}${feedHtml(4)}`);
     $('go').onclick = () => openTournament(t, wk.status);
     $('skip').onclick = () => { Career.clearEntry(c, w.week); setTab('week'); };
     $('ff').onclick = ffScreen;
@@ -913,7 +922,7 @@ function tabWeek(){
     ${best ? `<button class="btn btn-accent" id="ins">${TR('S\'INSCRIRE À')} ${esc(nomTournoi(best.t.name).toUpperCase())}</button>` : ''}
     <button class="btn btn-primary" id="work">${TR('CHOISIR LE TRAVAIL DE LA SEMAINE')}</button>
     <button class="btn btn-ghost" id="ff">⏩ ${TR('AVANCE RAPIDE')}</button>
-    ${objectiveHtml()}${feedHtml(5)}
+    ${objectiveHtml()}${Saga.recordsEnVue(c)}${Saga.carnetHtml(c)}${feedHtml(5)}
     <div class="sec">${TR('BOÎTE DE RÉCEPTION')}</div>${inboxHtml(3)}`);
   if (best) $('ins').onclick = () => { Career.enter(c, w.week, best.t.id); setTab('week'); };
   $('work').onclick = () => setTab('train');
@@ -935,7 +944,7 @@ function exPlan(){
 
   let h = `<div class="week-hero">
       <div class="week-when">${TR('SAISON')} ${c.world.year} · ${c.me.age} ${TR('ANS')}</div>
-      <div class="week-what">${TR('Votre plan pour l\'année')}</div>
+      <div class="week-what">${c.derniere === c.world.year ? TR('Votre dernière saison') : TR('Votre plan pour l\'année')}</div>
       <div class="week-why">${TR('Vous fixez une ligne, le circuit s\'occupe du reste.')}</div>
       <div class="chips"><span class="chip">#${c.me.rank} ${TR('mondial')}</span>
         <span class="chip">${TR('Fraîcheur')} ${Math.round(c.fitness)} %</span>
@@ -944,6 +953,9 @@ function exPlan(){
     ${ob ? `<div class="panel" style="border-left:3px solid var(--warn)">
       <div class="r-t">🎯 ${esc(ob.label)}</div>
       <div class="r-s">${TX('Prime de {m} si vous y arrivez.', { m:M$(ob.reward) })}</div></div>` : ''}
+    ${c.derniere === c.world.year ? Saga.derniereHtml(c) : ''}
+    ${Saga.sponsorHtml(c)}
+    ${Saga.recordsEnVue(c)}
     <div class="sec">${TR('OÙ JOUER CETTE ANNÉE')}</div><div id="explans"></div>
     <div class="sec">${TR('QUOI TRAVAILLER')}</div><div id="extr"></div>
     <div class="sec">${TR('VOTRE ÉQUIPE')}</div>
@@ -953,10 +965,14 @@ function exPlan(){
       }).join(' · ')}<br><span style="color:var(--txt3)">${TX('Charges {m} par semaine.', { m:M$(Career.weeklyCost(c)) })}</span></div></div>
     <button class="btn btn-ghost" id="exteam">🧢 ${TR('CHANGER MON ÉQUIPE')}</button>
     <button class="btn btn-primary" id="exgo">${TR('LANCER LA SAISON')}</button>
+    ${c.derniere === c.world.year ? '' : Saga.derniereHtml(c)}
+    ${c.seasons.length ? `<button class="btn btn-ghost" id="exlivre">📖 ${TR('LE LIVRE DU CIRCUIT')}</button>` : ''}
     ${modeSwitchBtn()}
     ${feedHtml(3)}`;
   fullScreen(h);
   wireModeSwitch();
+  Saga.sponsorBrancher(c, exPlan); Saga.derniereBrancher(c, exPlan);
+  if ($('exlivre')) $('exlivre').onclick = () => Saga.livre(exPlan);
   $('exteam').onclick = exTeam;
 
   SEASON_PLANS.forEach(pl => {
@@ -1055,12 +1071,13 @@ function exRun(){
     // Un blocage muet est le pire des défauts : on le rend visible et on offre une sortie.
     try { r = Career.expressAdvance(c); }
     catch (err){ return exCrash(err); }
+    Saga.nouveautes(c);
     autosave();
     if (!r) return exCrash(new Error('expressAdvance n\'a rien renvoyé'));
     if (r.type === 'keyMatch')   return exKeyMatch(r);
     if (r.type === 'event')      return eventScreen(r.event, exRun);
     if (r.type === 'seasonEnd')  return exSeasonEnd(r);
-    if (r.type === 'careerEnd')  return endCareer();
+    if (r.type === 'careerEnd')  return Saga.raccrocher();
     if (r.type === 'needPlan')   return exPlan();
     exRun();
   }, 30);
@@ -1102,6 +1119,12 @@ function exKeyMatch(r){
           ? TR('Votre premier match sur le circuit. Vous n\'en jouerez que les points décisifs.')
         : !(c.seasons || []).length
           ? TR('Un match à votre portée. Vous n\'en jouerez que les points décisifs.')
+        : c.releve && opp.id === c.releve.id
+          ? TR('La relève est de l\'autre côté du filet. Tout le monde regarde ce match, et personne ne vous le dira.')
+        : opp.id === c.rival.id
+          ? TR('Votre rival est de l\'autre côté du filet. Vous n\'en jouerez que les points décisifs.')
+        : c.derniere === c.world.year
+          ? TR('Il n\'y en aura plus beaucoup comme celui-là. Vous en jouerez les points décisifs.')
           : TR('Le match de votre saison. Vous n\'en jouerez que les points décisifs.')}</div>
     </div>
     <div class="week-hero">
@@ -1189,19 +1212,21 @@ function exSeasonEnd(r){
         <span class="r-v ${x.res==='VAINQUEUR'?'dl-w':''}">${esc(TR(x.res))}</span></div>`).join('')}</div>`:''}
     ${s.injWeeks?`<div class="panel"><div class="r-s">🩹 ${s.injWeeks} ${TR('semaines d\'indisponibilité cette saison.')}</div></div>`:''}
     ${s.rivalNews?`<div class="panel"><div class="r-t" style="font-weight:400">⚔️ ${esc(s.rivalNews)}</div></div>`:''}
+    ${Saga.bilanHtml(c, s)}
     ${feedHtml(3)}`;
 
-  const pr = Career.retirementPressure(c);
-  if (pr) h += `<div class="sec">${TR('FIN DE CARRIÈRE ?')}</div>
+  const pr = Career.retirementPressure(c), fini = Saga.finie(c);
+  if (pr && !fini) h += `<div class="sec">${TR('FIN DE CARRIÈRE ?')}</div>
     <div class="panel" style="border-left:3px solid var(--warn)">
       ${pr.reasons.map(x=>`<div class="scnote">${esc(x)}</div>`).join('')}</div>`;
 
-  h += `<button class="btn btn-primary" id="exnext">${TR('SAISON')} ${s.year+1}</button>
+  h += `<button class="btn btn-primary" id="exnext">${fini ? TR('VOTRE DERNIER MATCH') : `${TR('SAISON')} ${s.year+1}`}</button>
     ${Appli.rappel('saison', s, () => exSeasonEnd(r))}
     <button class="btn btn-ghost" id="detail">📊 ${TR('VOIR MA PROGRESSION')}</button>
     <button class="btn btn-ghost" id="exshare">📣 ${TR('PARTAGER MA SAISON')}</button>
-    ${modeSwitchBtn()}
-    ${pr?`<button class="btn btn-ghost" id="stop">🎾 ${TR('RACCROCHER LA RAQUETTE')}</button>`:''}`;
+    <button class="btn btn-ghost" id="exlivre">📖 ${TR('LE LIVRE DU CIRCUIT')}</button>
+    ${fini ? '' : modeSwitchBtn()}
+    ${pr && !fini?`<button class="btn btn-ghost" id="stop">🎾 ${TR('RACCROCHER LA RAQUETTE')}</button>`:''}`;
   fullScreen(h);
   setSurface('');
   wireModeSwitch();
@@ -1209,7 +1234,8 @@ function exSeasonEnd(r){
   // id distinct de celui du match : le bouton « CONTINUER » de l'écran de match reste
   // dans le DOM, et comme sc-match précède sc-full, getElementById('next') tombait sur
   // lui. Le bouton visible du bilan se retrouvait sans gestionnaire — clic sans effet.
-  $('exnext').onclick = () => Pub.interstitiel('saison').then(() => (c.me.age > BAL.ageMax || c.flags.wants_retire) ? endCareer() : exPlan());
+  $('exnext').onclick = () => Pub.interstitiel('saison').then(() => { G.badgesSaison = []; Saga.finie(c) ? Saga.raccrocher() : exPlan(); });
+  $('exlivre').onclick = () => Saga.livre(() => exSeasonEnd(r));
   $('detail').onclick = () => { G.exReturn = () => exSeasonEnd(r); setTab('prog'); };
   $('exshare').onclick = () => shareScreen(c, () => exSeasonEnd(r));
   if (fete){
@@ -1222,7 +1248,7 @@ function exSeasonEnd(r){
       else if (etat === 'partagé') b.textContent = '✅ ' + TR('PARTAGÉ');
     };
   }
-  if ($('stop')) $('stop').onclick = () => { if (confirm(TR('Mettre un terme à votre carrière ?'))) endCareer(); };
+  if ($('stop')) $('stop').onclick = () => { if (confirm(TR('Mettre un terme à votre carrière ?'))) Saga.raccrocher(); };
 }
 
 /* ══════════════════ AVANCE RAPIDE ══════════════════ */
@@ -1320,7 +1346,7 @@ function ffRecap(r){
   $('ok').onclick = () => {
     if (r.stop === 'event' && r.event) return eventScreen(r.event, () => setTab('week'));
     if (r.stop === 'season' && r.season) return seasonScreen(r.season);
-    if (c.me.age > BAL.ageMax) return endCareer();
+    if (c.me.age > BAL.ageMax || c.retired) return Saga.raccrocher();
     setTab('week');
   };
 }
@@ -1434,16 +1460,7 @@ function tabTeam(){
       <div class="row"><span class="r-main"><span class="r-t">${TR('Gains en carrière')}</span></span>
         <span class="r-v">${M$(c.earned)}</span></div></div>`;
 
-  if (c.pendingSponsor){
-    const s = c.pendingSponsor;
-    h += `<div class="sec">${TR('OFFRE EN ATTENTE')}</div>
-      <div class="inbox-item good"><div class="it">${s.icon} ${s.name}</div>
-      <div class="ib">${TX('{m} par an pendant {n} ans.', { m:M$(s.annual), n:s.years })}</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px">
-        <button class="btn btn-primary" id="sp-yes" style="margin:0;font-size:13px;padding:9px">${TR('Accepter')}</button>
-        <button class="btn btn-ghost" id="sp-no" style="margin:0;font-size:13px;padding:9px">${TR('Refuser')}</button>
-      </div></div>`;
-  }
+  h += Saga.sponsorHtml(c);
   if (c.sponsors.length){
     h += `<div class="sec">${TR('SPONSORS')}</div><div class="panel">` +
       c.sponsors.map(s => `<div class="row"><span class="r-main"><span class="r-t">${s.icon} ${s.name}</span>
@@ -1462,12 +1479,7 @@ function tabTeam(){
   body(h);
   wireStaffPicks(c, () => setTab('team'), 'tab-body');
   $('team-det').onclick = () => { G.ui.staffDetail = !G.ui.staffDetail; setTab('team'); };
-  if (c.pendingSponsor){
-    $('sp-yes').onclick = () => { const s=c.pendingSponsor;
-      c.sponsors.push({ type:s.type, name:s.name, icon:s.icon, annual:s.annual, years:s.years });
-      c.pendingSponsor = null; setTab('team'); };
-    $('sp-no').onclick = () => { c.pendingSponsor = null; setTab('team'); };
-  }
+  Saga.sponsorBrancher(c, () => setTab('team'));
 }
 
 /* La liste des postes à pourvoir, partagée par l'onglet Équipe du mode complet et
@@ -1497,16 +1509,20 @@ function tabRank(){
   const me = c.me.rank;
   const line = p => {
     const isMe = p.isHuman, isRival = p.id === c.rival.id;
-    return `<div class="draw-line${isMe?' me':''}">
+    return `<div class="draw-line${isMe?' me':' pj'}"${isMe?'':` data-pj="${p.id}"`}>
       <span class="dl-r">#${p.rank}</span>
-      <span style="min-width:0"><span class="rg-nom">${p.nation.flag} ${esc(p.name)}${isRival?' <span class="seed">rival</span>':''}</span>
+      <span style="min-width:0"><span class="rg-nom">${p.nation.flag} ${esc(p.name)}${isRival?` <span class="seed">${TR('rival')}</span>`:c.releve && p.id === c.releve.id?' <span class="seed">🌱</span>':''}</span>
         <span class="rg-meta">${p.age} ${TR('ans')} · ${p.style.short}</span></span>
       <span class="r-v">${p.points}</span></div>`;
   };
   const around = w.ranking.slice(Math.max(0, me-4), me+4);
-  body(`<div class="sec">${TR('TOP 30 MONDIAL')}</div><div class="panel">${w.ranking.slice(0,30).map(line).join('')}</div>
+  body(`<button class="btn btn-ghost" id="rk-livre">📖 ${TR('LE LIVRE DU CIRCUIT')}</button>
+    <div class="sec">${TR('TOP 30 MONDIAL')}</div><p class="p-meta">${TR('Touchez un nom pour ouvrir sa fiche.')}</p><div class="panel">${w.ranking.slice(0,30).map(line).join('')}</div>
     ${me > 34 ? `<div class="sec">${TR('AUTOUR DE VOUS')}</div><div class="panel">${around.map(line).join('')}</div>` : ''}
-    <div class="sec">${TR('VOTRE RIVAL')}</div>${rivalHtml(c)}`);
+    <div class="sec">${TR('VOTRE RIVAL')}</div>${rivalHtml(c)}
+    ${c.releve ? `<div class="sec">${TR('LA RELÈVE')}</div>${Saga.releveHtml(c)}` : ''}`);
+  $('rk-livre').onclick = () => Saga.livre(() => setTab('rank'));
+  document.querySelectorAll('#tab-body [data-pj]').forEach(b => b.onclick = () => Saga.fiche(b.dataset.pj, () => setTab('rank')));
 }
 
 /* ══════════════════ ONGLET PROGRÈS ══════════════════
@@ -1715,7 +1731,9 @@ function tabMe(){
     <div class="panel"><div class="r-s">${TR('La sauvegarde vit dans ce navigateur, sur cet appareil. Elle disparaît si vous videz l\'historique, changez de téléphone, ou naviguez en privé. Le fichier exporté est le seul moyen de l\'emporter ailleurs.')}</div></div>
     <button class="btn btn-ghost" id="quit">↩ ${TR('SAUVEGARDER ET REVENIR AU MENU')}</button>
     <div class="sec">${TR('FIN DE CARRIÈRE')}</div>
+    ${Saga.derniereHtml(c)}
     <button class="btn btn-ghost" id="retire">${TR('RACCROCHER LA RAQUETTE')}</button>`);
+  Saga.derniereBrancher(c, () => setTab('me'));
 
   wireModeSwitch();
 
@@ -1733,7 +1751,7 @@ function tabMe(){
   };
   $('quit').onclick = () => { Save.write(c); home(); };
 
-  $('retire').onclick = () => { if (confirm(TR('Mettre un terme à votre carrière maintenant ?'))) endCareer(); };
+  $('retire').onclick = () => { if (confirm(TR('Mettre un terme à votre carrière maintenant ?'))) Saga.raccrocher(); };
 }
 
 /* L'atelier d'apparence, en cours de carrière. Purement esthétique : la main et le
@@ -2251,10 +2269,10 @@ function renderMatch(){
     ctrl.innerHTML = statsHtml(m) +
       `<button class="btn ${won?'btn-primary':'btn-ghost'}" id="next">
         ${won ? TR('VICTOIRE — CONTINUER') : TR('DÉFAITE — CONTINUER')}</button>` +
-      (!won && !c.defi && !m._rejoue && m._re && Pub.peutRecompense()
+      (!won && !c.defi && !m.adieu && !m._rejoue && m._re && Pub.peutRecompense()
         ? `<button class="btn btn-ghost btn-bonus" id="rejouer">🎬 ${TR('Rejouer ce match')}${bonusSuffixe()}</button>` : '') +
       // Pas après le tout premier match : le joueur découvre à peine le jeu.
-      (!won && !c.defi && !m.premier ? Appli.rappel('defaite', m, () => { renderMatch(); show('sc-match'); }) : '');
+      (!won && !c.defi && !m.premier && !m.adieu ? Appli.rappel('defaite', m, () => { renderMatch(); show('sc-match'); }) : '');
     if ($('rejouer')) $('rejouer').onclick = () => Pub.recompense('rejouer').then(ok => {
       if (!ok) return;
       c.aides = (c.aides || 0) + 1;
@@ -2267,6 +2285,7 @@ function renderMatch(){
       renderMatch(); window.scrollTo(0, 0);
     });
     $('next').onclick = () => {
+      if (m.adieu) return Saga.finAdieu(m, won);      // le dernier match ne touche ni au corps, ni au classement
       if (m.premier && window.Stats && Stats.premierResultat) Stats.premierResultat(won);
       c.fitness = Math.max(0, c.fitness - Career.matchCost(m.minutes));
       const inj = Career.matchWear(c, m.minutes, m.surface);
@@ -2281,7 +2300,8 @@ function renderMatch(){
       autosave();
       if (inj){
         // Une blessure met fin au tournoi sur-le-champ.
-        if (c.tour && !c.tour.done){ c.tour.out = true; Career.finishTournament(c); c.tour.done = true; }
+        // Une rencontre par équipes n'a pas de tableau à clore : le pays continue sans vous.
+        if (c.tour && !c.tour.done){ c.tour.out = true; if (!c.tour.davis) Career.finishTournament(c); c.tour.done = true; }
         fullScreen(`<div class="card"><div class="card-cat">🩹 ${TR('BLESSURE')}</div>
           <div class="card-txt">${TX('{l} à {z}.', { l:esc(inj.label), z:esc(inj.name.toLowerCase()) })}
           ${TR('Indisponibilité estimée :')} <b>${inj.weeks} ${inj.weeks>1?TR('semaines'):TR('semaine')}</b>.</div>
@@ -2357,10 +2377,12 @@ function advanceWeek(playedTid, log, extraWeeks){
   const c = G.c;
   const res = Career.endWeek(c, playedTid, extraWeeks);
 
+  if (res.micro) log = (log || []).concat([{ note: res.micro }]);
   const after = () => {
+    Saga.nouveautes(c);
     autosave(true);
     if (res.newYear) return seasonScreen(res.season);
-    if (c.me.age > BAL.ageMax) return endCareer();
+    if (c.me.age > BAL.ageMax || c.retired) return Saga.raccrocher();
     setTab('week');
   };
 
@@ -2371,13 +2393,16 @@ function advanceWeek(playedTid, log, extraWeeks){
 
 function logScreen(log, next){
   fullScreen(`<div class="card"><div class="card-cat">${TR('SEMAINE ÉCOULÉE')}</div>
-    <div class="fx-list">${log.map(l => `<span class="fx ${l.good===false?'down':'up'}">${esc(l.txt)}</span>`).join('')}</div>
+    <div class="fx-list">${log.filter(l => !l.note).map(l => `<span class="fx ${l.good===false?'down':'up'}">${esc(l.txt)}</span>`).join('')}</div>
+    ${log.filter(l => l.note).map(l => `<div class="card-txt">${esc(Career.texteCarnet(l.note))}</div>${fxHtml(l.note.fx)}`).join('')}
     <div class="card-opts"><button class="btn btn-primary" id="ok">${TR('CONTINUER')}</button></div></div>`);
   $('ok').onclick = next;
 }
 
 function eventScreen(e, next){
   const c = G.c;
+  // Retenu d'une carrière à l'autre : un événement déjà lu reviendra beaucoup plus rarement.
+  if (!c.defi){ const vus = Store.get('vus', []); if (!vus.includes(e.id)) Store.set('vus', vus.concat(e.id).sort()); }
   const txt = e.text.replace('{rival}', c.rival.name).replace('{nation}', c.me.nation.name)
     .replace(/\{rang\}/g, '#' + c.me.rank).replace(/\{age\}/g, c.me.age);
   let h = `<div class="card"><div class="card-cat">${e.icon} ${e.cat.toUpperCase()}</div>
@@ -2442,21 +2467,22 @@ function seasonScreen(s){
       <div class="panel"><div class="r-t" style="font-weight:400">${esc(s.rivalNews)}</div>
       <div class="p-meta">${esc(c.rival.name)} · #${c.rival.rank} ${TR('mondial')} · ${TR('face à face')} ${
         (c.h2h[c.rival.id]||{w:0}).w||0}–${(c.h2h[c.rival.id]||{l:0}).l||0}</div></div>`:''}
+    ${Saga.bilanHtml(c, s)}
     <div class="sec">${TR('LE CIRCUIT')}</div><div class="panel">
       ${c.world.ranking.slice(0,5).map(p=>`<div class="draw-line"><span class="dl-r">#${p.rank}</span>
         <span>${p.nation.flag} ${esc(p.name)}</span><span class="r-v">${p.points}</span></div>`).join('')}</div>
-    ${(() => { const pr = Career.retirementPressure(c); if (!pr) return '';
+    ${(() => { const pr = Career.retirementPressure(c); if (!pr || Saga.finie(c)) return '';
       return `<div class="sec">${TR('FIN DE CARRIÈRE ?')}</div>
         <div class="panel" style="border-left:3px solid var(--warn)">
           ${pr.reasons.map(r => `<div class="scnote">${esc(r)}</div>`).join('')}
           <div class="p-meta" style="margin-top:8px">${TR('Personne ne décidera à votre place.')}</div>
         </div>`; })()}
-    <button class="btn btn-primary" id="ok">${TR('SAISON')} ${s.year+1}</button>
+    <button class="btn btn-primary" id="ok">${Saga.finie(c) ? TR('VOTRE DERNIER MATCH') : `${TR('SAISON')} ${s.year+1}`}</button>
     ${Appli.rappel('saison', s, () => seasonScreen(s))}
-    ${Career.retirementPressure(c) ? `<button class="btn btn-ghost" id="stop">🎾 ${TR('RACCROCHER LA RAQUETTE')}</button>` : ''}`);
-  $('ok').onclick = () => Pub.interstitiel('saison').then(() => (c.me.age > BAL.ageMax || c.flags.wants_retire) ? endCareer() : setTab('week'));
+    ${Career.retirementPressure(c) && !Saga.finie(c) ? `<button class="btn btn-ghost" id="stop">🎾 ${TR('RACCROCHER LA RAQUETTE')}</button>` : ''}`);
+  $('ok').onclick = () => Pub.interstitiel('saison').then(() => { G.badgesSaison = []; Saga.finie(c) ? Saga.raccrocher() : setTab('week'); });
   if ($('stop')) $('stop').onclick = () => {
-    if (confirm(TR('Mettre un terme à votre carrière maintenant ?'))) endCareer();
+    if (confirm(TR('Mettre un terme à votre carrière maintenant ?'))) Saga.raccrocher();
   };
 }
 
@@ -2472,9 +2498,9 @@ function endCareer(){
   if (score >= 75) Pub.avis();
   const pct = Career.percentile(score);
 
-  const badges = Store.get('badges', []);
-  c.badges.forEach(b => { if (!badges.includes(b)) badges.push(b); });
-  Store.set('badges', badges);
+  const neufs = got.concat(c.nouveauxBadges || []).filter((x, i, l) => l.indexOf(x) === i);
+  Saga.rangerBadges(c);
+  const fin = Career.finDe(c);
   const pan = Store.get('pantheon', []);
   /* Une carrière n'entre qu'une fois au palmarès, même si l'écran de fin est rouvert
      (retour depuis le partage ou le classement). */
@@ -2484,7 +2510,8 @@ function endCareer(){
       name:c.me.name, flag:c.me.nation.flag, score, tier:tier.label,
       slams:c.me.titles.slam, best:c.me.bestRank, age:c.me.age, earned:c.earned,
       titres:Object.values(c.me.titles).reduce((a, b) => a + b, 0), w:c.me.wins, l:c.me.losses,
-      no1:c.weeksNo1 || 0, saisons:c.seasons.length, diff:c.diff || 0, mode:c.mode || '', look:lookDe(c) });
+      no1:c.weeksNo1 || 0, saisons:c.seasons.length, diff:c.diff || 0, mode:c.mode || '', look:lookDe(c),
+      fin:fin ? fin.id : '', g:c.me.gender });
     pan.length = Math.min(pan.length, 100); Store.set('pantheon', pan);
     if (window.Compte && Compte.connecte) Compte.synchroniser().catch(() => {});
   }
@@ -2496,6 +2523,7 @@ function endCareer(){
       <div class="final-score">${score}</div>
       <div class="final-pct">${TR('Meilleure carrière que')} <b>${pct} %</b> ${TR('des destins simulés')}</div>
     </div>
+    ${Saga.finHtml(c, fin)}
     <div class="panel">
       <div class="row"><span class="r-main"><span class="r-t">${TR('Meilleur classement')}</span></span><span class="r-v">#${c.me.bestRank||'—'}</span></div>
       <div class="row"><span class="r-main"><span class="r-t">${TR('Bilan en carrière')}</span></span><span class="r-v">${TX('{w}V – {l}D', { w:c.me.wins, l:c.me.losses })}</span></div>
@@ -2508,15 +2536,17 @@ function endCareer(){
       `<div class="draw-line"><span class="dl-r">${s.age} ${TR('ans')}</span>
        <span>${s.titles.length ? esc(s.titles.slice(0,2).map(x => nomTournoi(x)).join(', ')) + (s.titles.length>2?` +${s.titles.length-2}`:'') : '<span style="color:var(--txt3)">—</span>'}</span>
        <span class="r-v">#${s.rank}</span></div>`).join('')}</div>
-    ${got.length?`<div class="sec">${TR('NOUVEAUX BADGES')}</div><div class="badge-grid">${got.map(id=>{
+    ${neufs.length?`<div class="sec">${TR('NOUVEAUX BADGES')}</div><div class="badge-grid">${neufs.map(id=>{
       const b = BADGES.find(x=>x.id===id);
       return `<div class="badge"><span class="bi">${b.icon}</span><div class="bn">${b.name}</div>
         <div class="bd">${b.desc}</div></div>`; }).join('')}</div>`:''}
     <button class="btn btn-primary" id="share">📣 ${TR('PARTAGER CETTE CARRIÈRE')}</button>
+    <button class="btn btn-ghost" id="fin-livre">📖 ${TR('LE LIVRE DU CIRCUIT')}</button>
     <button class="btn btn-ghost" id="mondial">🌍 ${TR('CLASSEMENT DES VRAIS JOUEURS')}</button>
     <button class="btn btn-ghost hidden" id="garder">💾 ${TR('SAUVEGARDER MON PALMARÈS')}</button>
     <button class="btn btn-ghost" id="again">${TR('NOUVELLE CARRIÈRE')}</button>
     <button class="btn btn-ghost" id="hm">${TR('MENU PRINCIPAL')}</button>`);
+  $('fin-livre').onclick = () => Saga.livre(endCareer);
   $('mondial').onclick = () => classementScreen(score, endCareer);
   $('share').onclick = () => shareScreen(c, endCareer);
   $('again').onclick = pickPseudo;
@@ -2580,7 +2610,8 @@ function lancerDefi(sem){
   fullScreen(`<div class="card" style="text-align:center;padding:40px 20px">
     <div class="week-what">${TR('CONSTRUCTION DU CIRCUIT')}</div>
     <p class="week-why" style="margin-top:10px">${TR('Le même pour tout le monde aujourd\'hui.')}</p></div>`);
-  setTimeout(() => {
+  const accord = I18N.genre(G.draft.gender);
+  setTimeout(() => accord.then(() => {
     G.c = Career.create(G.draft);
     G.c.mode = 'express'; G.c.defi = sem;
     if (window.Stats) Stats.nouvellePartie(G.c, G.draft);
@@ -2588,7 +2619,7 @@ function lancerDefi(sem){
     // On NE sauvegarde PAS le défi par-dessus la carrière du joueur.
     Career.expressBegin(G.c, 'points', 'faible');
     exRun();
-  }, 60);
+  }), 60);
 }
 /* Fin d'un défi : score, envoi, retour au tableau. Appelé par exSeasonEnd. */
 function finDefi(c, s){
@@ -2598,7 +2629,7 @@ function finDefi(c, s){
   const cle = 'vamonos_defi_' + c.defi;
   let ancien = null; try { ancien = JSON.parse(localStorage.getItem(cle) || 'null'); } catch (e){}
   if (!ancien || score > ancien.score){ try { localStorage.setItem(cle, JSON.stringify(rec)); } catch (e){} }
-  if (window.Stats) Stats.evt('defi_score', c.defi + ':' + score);
+  if (window.Stats){ Stats.evt('defi_score', c.defi + ':' + score); Stats.finPartie(c, 'défi'); }
   fetch('/api/defi', { method:'POST', headers:{ 'Content-Type':'application/json' },
     body: JSON.stringify({ joueur: window.Stats ? Stats.id : '', semaine: c.defi, score,
       nom: c.me.name, rang: s.rank, titres: s.titles.length,
@@ -2794,7 +2825,7 @@ function palmaresHtml(){
     [TR('Titres'), som(p => p.titres != null ? p.titres : p.slams)],
     [TR('Semaines n°1'), som(p => p.no1)],
     [TR('Gains cumulés'), M$(som(p => p.earned))],
-    [TR('Record de série'), se.record + ' ' + TR('j')]
+    [TR('Jours joués'), se.total]
   ];
   const diffs = Career.DIFFS || [];
   return `<div class="week-hero"><div class="week-when">${TR('PALMARÈS')}</div>
@@ -2802,29 +2833,34 @@ function palmaresHtml(){
       <div class="week-why">${TR('Votre meilleure')}${TR(' : ')}<b>${esc(meilleure.name)}</b> ${meilleure.flag || ''} — ${meilleure.score} ${TR('pts')}</div></div>
     <div class="sec">${TR('VOS RECORDS')}</div>
     <div class="prec-grille">${rec.map(r => `<div class="prec"><div class="prec-v">${r[1]}</div><div class="prec-l">${r[0]}</div></div>`).join('')}</div>
+    ${Saga.finsHtml(list)}
     <div class="sec">${TR('VOS CARRIÈRES')}</div>` +
     list.map(p => `<div class="panel pal${p === meilleure ? ' pal-top' : ''}">
         ${p.look ? `<span class="pal-ava">${visageSvg(p.look, 46)}</span>` : `<span class="pal-ava pal-vide"></span>`}
         <span class="pal-corps"><span class="pal-nom">${esc(p.name)} ${p.flag || ''}</span>
           <span class="pal-tier">${esc(p.tier || '')}${p.diff ? ' · ' + TR('niveau') + ' ' + TR((diffs[p.diff] || {}).name || '') : ''}${p.mode === 'express' ? ' · ' + TR('Express') : ''}</span>
+          ${p.fin ? (() => { const f = FINS.find(x => x.id === p.fin); return f ? `<span class="pal-fin">${f.icon} ${esc(TR(p.g === 'w' && f.nomF || f.nom))}</span>` : ''; })() : ''}
           <span class="pal-meta">#${p.best || '—'} ${TR('au mieux')} · ${p.titres != null ? p.titres + ' ' + TR('titres') + ' · ' : ''}${p.slams} ${TR('GC')}${p.no1 ? ' · ' + p.no1 + ' ' + TR('sem. n°1') : ''} · ${TR('retraite à')} ${p.age} ${TR('ans')}</span></span>
         <span class="r-v">${p.score}</span></div>`).join('');
 }
 
 /* ══════════════════ COMPTE ══════════════════
    Facultatif : on joue sans. Il ne sert qu'à garder la progression en ligne. */
-/* L'application programme les rappels (défi du jour, série en danger). Le jeu lui
-   dit où en est le joueur et fournit les textes, déjà dans sa langue. */
+/* L'application programme les rappels. Le jeu lui dit où en est le joueur et fournit les
+   textes, déjà dans sa langue. Un titre vide : l'application ne programme pas ce rappel.
+   Plus de « série en danger » : on ne menace pas quelqu'un qui a passé une bonne soirée
+   ailleurs. À trois et sept jours, on parle de sa carrière, avec ses vrais chiffres. */
 function rappels(se, defiFait){
   if (!Pub.natif) return;
-  Pub.appel('rappels', { serie: se.n, faitAujourdhui: !!se.faitAujourdhui, defiFait,
+  const sv = Save.peek();
+  Pub.appel('rappels', { serie: se.total ? 1 : 0, faitAujourdhui: !!se.faitAujourdhui, defiFait,
     textes: {
       defiTitre: TR('Le défi du jour vous attend'),
       defiCorps: TR('Une saison, le même joueur pour tout le monde. Où finirez-vous au classement ?'),
-      serieTitre: TR('Votre série est en danger'),
-      serieCorps: TR('Jouez aujourd\'hui pour garder votre série de jours.'),
-      retourTitre: TR('Le circuit continue sans vous'),
-      retourCorps: TR('Votre carrière vous attend. Reprenez là où vous vous êtes arrêté.')
+      serieTitre: '', serieCorps: '',
+      retourTitre: sv ? TX('{x}, #{r} mondial', { x: sv.name, r: sv.rank }) : TR('Une carrière à écrire'),
+      retourCorps: sv ? TX('{a} ans, semaine {s} de la saison {y}. La suite se joue quand vous voulez.', { a: sv.age, s: sv.week, y: sv.year })
+                      : TR('Un nom, un visage, et le circuit démarre. La première saison tient en quelques minutes.')
     } }, 5e3);
 }
 function compteAccueil(){

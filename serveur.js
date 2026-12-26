@@ -131,7 +131,7 @@ function tropVite(ip, cle, max, fenetreMs){
   return ++e.n > max;
 }
 setInterval(() => { const t = Date.now(); for (const [k, e] of debit) if (t - e.t0 > 3600e3) debit.delete(k); }, 600e3).unref();
-const MODES = ['express', 'full', ''];
+const MODES = ['express', 'full', 'defi', ''];
 const jour = t => new Date(t).toISOString().slice(0, 10);
 
 /* ───────────── Comptes ─────────────
@@ -634,10 +634,14 @@ function api(req, res, url, corps){
 
 /* ───────────── Chiffres du tableau de bord ───────────── */
 function stats(){
-  const n = un(`SELECT COUNT(*) c FROM parties`).c;
-  const finies = un(`SELECT COUNT(*) c FROM parties WHERE statut!='en cours'`).c;
-  const duree = un(`SELECT AVG(secondes) a, COUNT(*) c FROM parties WHERE secondes>60`);
-  const med = q(`SELECT secondes FROM parties WHERE secondes>60 ORDER BY secondes`).map(r => r.secondes);
+  /* Le défi du jour (une saison) n'est pas une carrière : il n'entre ni dans les durées, ni
+     dans les abandons. Il est compté à part depuis la version 75 du site ; avant, il était
+     mélangé aux carrières express. */
+  const C = `COALESCE(mode,'')!='defi'`;
+  const n = un(`SELECT COUNT(*) c FROM parties WHERE ${C}`).c;
+  const finies = un(`SELECT COUNT(*) c FROM parties WHERE statut!='en cours' AND ${C}`).c;
+  const duree = un(`SELECT AVG(secondes) a, COUNT(*) c FROM parties WHERE secondes>60 AND ${C}`);
+  const med = q(`SELECT secondes FROM parties WHERE secondes>60 AND ${C} ORDER BY secondes`).map(r => r.secondes);
 
   return {
     joueurs:   un(`SELECT COUNT(*) c FROM joueurs`).c,
@@ -660,11 +664,11 @@ function stats(){
 
     /* Là où les gens décrochent : la statistique la plus utile pour le jeu. */
     abandons:  q(`SELECT saisons s, COUNT(*) n FROM parties
-                  WHERE statut='en cours' AND maj < ? GROUP BY s ORDER BY s LIMIT 20`, now() - 2 * 864e5),
+                  WHERE statut='en cours' AND maj < ? AND ${C} GROUP BY s ORDER BY s LIMIT 20`, now() - 2 * 864e5),
 
     /* Le tunnel : ou exactement les 43 % de la saison 0 s'arretent. */
     ecrans:    q(`SELECT COALESCE(NULLIF(ecran,''),'?') k, COUNT(*) n FROM parties
-                  WHERE statut='en cours' AND maj < ? AND saisons=0
+                  WHERE statut='en cours' AND maj < ? AND saisons=0 AND ${C}
                   GROUP BY k ORDER BY n DESC LIMIT 14`, now() - 2 * 864e5),
     tunnel:    q(`SELECT valeur k, COUNT(DISTINCT joueur_id) n FROM evenements
                   WHERE type='ecran' AND valeur LIKE 'creation:%' AND quand > ?
@@ -674,7 +678,7 @@ function stats(){
         SUM(CASE WHEN match_joue=0 THEN 1 ELSE 0 END) sans,
         SUM(CASE WHEN match_joue=1 AND statut='en cours' AND maj < ? THEN 1 ELSE 0 END) avecAbandon,
         SUM(CASE WHEN match_joue=0 AND statut='en cours' AND maj < ? THEN 1 ELSE 0 END) sansAbandon
-      FROM parties WHERE debut > ?`, now() - 2*864e5, now() - 2*864e5, now() - 30*864e5),
+      FROM parties WHERE debut > ? AND ${C}`, now() - 2*864e5, now() - 2*864e5, now() - 30*864e5),
     /* L'issue du tout premier match de chaque carrière (mesurée depuis le 12/12/2026,
        quand ce match est devenu gagnable). */
     premierResultat: un(`SELECT
@@ -694,7 +698,7 @@ function stats(){
         SUM(CASE WHEN meilleur_rang<=10 THEN 1 ELSE 0 END) top10,
         SUM(CASE WHEN meilleur_rang<=100 THEN 1 ELSE 0 END) top100,
         SUM(chelems) chelems, AVG(saisons) saisons, AVG(titres) titres
-      FROM parties WHERE meilleur_rang IS NOT NULL`)[0] || {},
+      FROM parties WHERE meilleur_rang IS NOT NULL AND ${C}`)[0] || {},
 
     derniers: q(`SELECT p.id, j.pseudo, p.mode, p.debut, p.maj, p.statut, p.saisons,
                         p.meilleur_rang, p.titres, p.chelems, p.secondes, p.nation
@@ -718,7 +722,7 @@ function retention(){
   const js = q(`SELECT j.cree_le c, MAX(j.vu_le, COALESCE(p.maj, 0), COALESCE(e.q, 0)) v,
         COALESCE(NULLIF(j.appareil, ''), '?') appareil, LOWER(SUBSTR(COALESCE(j.langue, ''), 1, 2)) langue,
         COALESCE(p.n, 0) n, COALESCE(p.sec, 0) sec, COALESCE(p.saisons, 0) saisons, COALESCE(p.mj, 0) mj,
-        (SELECT mode FROM parties WHERE joueur_id = j.id ORDER BY debut LIMIT 1) mode,
+        (SELECT mode FROM parties WHERE joueur_id = j.id ORDER BY COALESCE(mode, '') = 'defi', debut LIMIT 1) mode,
         e.rapide, e.issue, f.q fin, f.valeur ecran
       FROM joueurs j
       LEFT JOIN (SELECT joueur_id, COUNT(*) n, MAX(maj) maj, SUM(secondes) sec, MAX(saisons) saisons, MAX(match_joue) mj
@@ -758,7 +762,7 @@ function retention(){
       ['10 à 30 min', j => duree(j) >= 10 && duree(j) < 30], ['plus de 30 min', j => duree(j) >= 30]]],
     ['Premier match', [['gagné', j => issue(j) === 'gagne'], ['perdu', j => issue(j) === 'perdu'],
       ['commencé, pas fini', j => !issue(j) && j.mj], ['pas joué', j => !issue(j) && !j.mj]]],
-    ['Rythme', [['express', j => j.mode === 'express'], ['carrière complète', j => j.mode === 'full'], ['autre', j => !['express', 'full'].includes(j.mode)]]],
+    ['Rythme', [['express', j => j.mode === 'express'], ['carrière complète', j => j.mode === 'full'], ['défi du jour seulement', j => j.mode === 'defi'], ['autre', j => !['express', 'full', 'defi'].includes(j.mode)]]],
     ['Création', [['départ rapide', j => j.rapide], ['choix détaillés', j => !j.rapide]]],
     ['Appareil', ['mobile', 'tablette', 'ordinateur'].map(a => [a, j => j.appareil === a])],
     ['Langue', ['fr', 'en', 'es', 'it', 'pt', 'de'].map(a => [a, j => j.langue === a]).concat([['autres', j => !['fr', 'en', 'es', 'it', 'pt', 'de'].includes(j.langue)]])]

@@ -22,7 +22,7 @@ const EVENTS_EXTRA = [
       { weight:40, text:'Vous changez d\'hôtel, et découvrez que le nouveau est à quarante minutes du club. Vous passez la semaine dans les taxis.', fx:{ money:-0.0006, form:-3 } }
     ]},
     { label:'Rester et faire ami avec le chat', hint:'Économe', outcomes:[
-      { weight:55, text:'Le chat s\'appelle désormais Break. Il dort sur vos raquettes et vous portez chance. Trois tours gagnés.', fx:{ mor:9, men:1, flag:'cat' } },
+      { weight:55, text:'Le chat s\'appelle désormais Break. Il dort sur vos raquettes et vous porte chance. Trois tours gagnés.', fx:{ mor:9, men:1, flag:'cat' } },
       { weight:45, text:'Deux nuits à quatre heures de sommeil. Vous jouez le premier tour dans un état second.', fx:{ form:-9, mor:-4 } }
     ]}
   ]},
@@ -775,7 +775,7 @@ const MICRO_EXTRA = [
   { id:'mx13', w:7, text:'Un entraîneur adverse vous complimente sincèrement dans le couloir. Ça vaut trois victoires.', fx:{ mor:7, men:1 } },
   { id:'mx14', w:8, text:'Votre nom est mal orthographié sur le tableau officiel toute la semaine.', fx:{ mor:-2 } },
   { id:'mx15', w:7, text:'Vous changez de grip pour un modèle plus fin. Sensations décuplées, ampoules aussi.', fx:{ fh:1, bh:1, body:-2 } },
-  { id:'mx16', w:8, text:'Un stage à l\'altitude avant la tournée sur terre : les jambes suivent enfin.', fx:{ sta:2, clay:1 } },
+  { id:'mx16', w:8, text:'Un stage en altitude avant la tournée sur terre : les jambes suivent enfin.', fx:{ sta:2, clay:1 } },
   { id:'mx17', w:7, text:'Vous perdez quatre matchs de suite en ayant mené 5-2 au troisième. Statistiquement improbable.', fx:{ men:-3, mor:-7 } },
   { id:'mx18', w:8, text:'Vous découvrez que vous jouez nettement mieux quand vous ne regardez pas le tableau d\'affichage.', fx:{ men:3 } },
   { id:'mx19', w:7, text:'Le tournoi vous loge chez l\'habitant. Vous repartez avec des confitures et un ami de 74 ans.', fx:{ mor:9, money:0.0005 } },

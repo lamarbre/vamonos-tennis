@@ -108,7 +108,9 @@ function servePointProb(m, s, big){
 
   if (big){
     logit += (S.men - Rr.men) * 0.0060;   // le sang-froid ne compte que sur les points qui comptent
-    logit += (m.clutchBonus && s === 0 ? m.clutchBonus : 0) * 0.010;
+    // Le sang-froid acquis hors du court (préparateur mental, traits, ascendant sur le
+    // rival) compte au service comme au retour : le joueur humain est toujours le côté 0.
+    logit += (m.clutchBonus || 0) * (s === 0 ? 0.010 : -0.010);
   }
 
   return clamp(1 / (1 + Math.exp(-logit)), 0.34, 0.90);

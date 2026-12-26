@@ -139,6 +139,10 @@ function unpackTour(o, byId, cal){
   };
 }
 
+/* Un rival parti à la retraite a quitté le circuit, mais pas l'histoire du joueur :
+   on garde sa fiche, pour le dernier match et pour les pages de fin. */
+function packHors(w, p){ return p && !w.players.some(x => x.id === p.id) ? packPlayer(p) : null; }
+
 /* ───────────── Sérialisation complète ───────────── */
 function serialize(c){
   const w = c.world;
@@ -150,9 +154,13 @@ function serialize(c){
       players: w.players.map(packPlayer),
       calendar: w.calendar.map(packCal),
       feed: (w.feed || []).slice(0, 40),
-      davisSemis: (w.davisSemis || []).map(n => n.nation.id)
+      davisSemis: (w.davisSemis || []).map(n => n.nation.id),
+      livre: w.livre || null
     },
     me: c.me.id, rival: c.rival.id,
+    rivalHors: packHors(w, c.rival),
+    ancienRival: c.ancienRival ? packPlayer(c.ancienRival) : null,
+    releve: c.releve ? c.releve.id : null,
     car: {
       money: c.money, earned: c.earned, spent: c.spent,
       staff: c.staff, staffPack: c.staffPack || null, body: c.body,
@@ -181,6 +189,11 @@ function serialize(c){
       ptsBonus: c.ptsBonus || 0,
       clutchVsRival: c.clutchVsRival || 0,
       prevYearRank: c.prevYearRank || null,
+      /* Ajouts de décembre 2026, tous facultatifs : une carrière plus ancienne s'en passe. */
+      flagsAt: c.flagsAt || {}, usedMicro: c.usedMicro || [], carnet: (c.carnet || []).slice(0, 12),
+      nouveauxBadges: c.nouveauxBadges || [], records: c.records || [], ageNo1: c.ageNo1 || 0,
+      derniere: c.derniere || 0, sursis: c.sursis || 0, releveFinie: c.releveFinie || 0,
+      retour: c.retour || 0,
       retired: c.retired
     },
     tour: packTour(c.tour)
@@ -199,6 +212,9 @@ function hydrate(d){
     feed: d.world.feed || [],
     ranking: [], news: []
   };
+  if (d.world.livre) w.livre = d.world.livre;
+  World.reprendre(w);
+  dedoubler(w, d);
   const byId = {};
   w.players.forEach(p => byId[p.id] = p);
   World.updateRankings(w);
@@ -213,7 +229,8 @@ function hydrate(d){
     w.davisSemis.forEach(x => x.strength = x.squad.reduce((s2,p) => s2 + (p._lvl||55), 0));
   }
 
-  const me = byId[d.me], rival = byId[d.rival];
+  const me = byId[d.me];
+  const rival = d.rivalHors ? unpackPlayer(d.rivalHors, W) : byId[d.rival];
   if (!me) return null;
 
   const c = Object.assign({
@@ -221,10 +238,28 @@ function hydrate(d){
     tour: null, match: null, plan: null,
     lastResults: [], weekLog: []
   }, d.car);
+  c.ancienRival = d.ancienRival ? unpackPlayer(d.ancienRival, W) : null;
+  c.releve = (d.releve && byId[d.releve]) || null;
   c.tour = unpackTour(d.tour, byId, w.calendar);
   me.handicap = (Career.DIFFS[c.diff || 0] || Career.DIFFS[0]).h;
   me.jeu = Career.jeuDe(c.look);
+  if (typeof Livre !== 'undefined' && !w.livre){ Livre.rattraper(w); Livre.semaine(w); Livre.moi(c); }
   return c;
+}
+
+/* Jusqu'en décembre 2026, une carrière reprise redonnait à ses nouveaux joueurs des
+   numéros déjà portés. On rend un numéro unique à chacun, en gardant l'ancien à celui
+   que la carrière connaît : le joueur lui-même, son rival, puis l'adversaire déjà croisé. */
+function dedoubler(w, d){
+  const par = {};
+  w.players.forEach(p => (par[p.id] = par[p.id] || []).push(p));
+  const h2h = (d.car && d.car.h2h) || {};
+  Object.keys(par).forEach(id => {
+    const l = par[id]; if (l.length < 2) return;
+    const garde = l.find(p => p.isHuman) || l.find(p => p.isRival)
+               || l.find(p => h2h[id] && h2h[id].name === p.name) || l[0];
+    l.forEach(p => { if (p !== garde) p.id = World.nouvelId(); });
+  });
 }
 
 /* ───────────── Accès disque ───────────── */
@@ -257,7 +292,7 @@ function peek(txt){
     if (!raw || raw.v !== VERSION) return null;
     const me = raw.world.players.find(p => p.i === raw.me);
     if (!me) return null;
-    return { name: me.n, age: me.a, rank: me.r, year: raw.world.year,
+    return { name: me.n, age: me.a, rank: me.r, year: raw.world.year, stamp: raw.stamp || 0,
              week: raw.world.week, nation: (NATIONS.find(n => n.id === me.na)||{}).flag || '' };
   } catch (e){ return null; }
 }

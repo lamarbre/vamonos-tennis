@@ -36,14 +36,14 @@
         },
         {
           "h2": "Due ritmi per il tuo tennis manager",
-          "html": "<p>Con il ritmo <b>Express</b> imposti un piano a stagione e giochi solo le partite decisive: una carriera intera in 10-15 minuti, il tempo di una serata. Con la <b>Carriera completa</b> gestisci le 46 settimane una per una, tra calendario, allenamento e riposo, e giochi ogni match game per game: ore di <strong>tennis manager</strong> puro. Puoi passare da un ritmo all'altro quando vuoi.</p>"
+          "html": "<p>Con il ritmo <b>Express</b> imposti un piano a stagione e giochi solo le partite decisive: una carriera intera in circa un'ora, il tempo di una serata. Con la <b>Carriera completa</b> gestisci le 46 settimane una per una, tra calendario, allenamento e riposo, e giochi ogni match game per game: ore di <strong>tennis manager</strong> puro. Puoi passare da un ritmo all'altro quando vuoi.</p>"
         }
       ],
       "faq": [
         { "q": "Vamonos Tennis è un tennis manager gratuito?", "a": "Sì. Su computer si gioca gratis nel browser, senza download, senza account e senza pubblicità. Le app per Android e iPhone sono gratuite con pubblicità." },
         { "q": "Gestisco un club o un solo giocatore?", "a": "Un solo giocatore: te stesso. Segui la tua carriera dai 16 anni al ritiro, con tutte le decisioni sportive ed economiche." },
         { "q": "Posso scegliere il circuito femminile?", "a": "Sì, puoi giocare nel circuito maschile, con gli Slam al meglio dei cinque set, oppure in quello femminile, al meglio dei tre." },
-        { "q": "Quanto dura una carriera?", "a": "In modalità Express bastano 10-15 minuti, una serata. In Carriera completa ci vogliono diverse ore, perché gestisci ogni settimana e ogni partita." },
+        { "q": "Quanto dura una carriera?", "a": "In modalità Express basta circa un'ora, una serata. In Carriera completa ci vogliono diverse ore, perché gestisci ogni settimana e ogni partita." },
         { "q": "Esiste un multigiocatore?", "a": "Non c'è multigiocatore in tempo reale, ma puoi misurarti con tutti grazie alla sfida del giorno, alla classifica mondiale dei giocatori reali e alle leghe tra amici." }
       ]
     },
@@ -102,7 +102,7 @@
         },
         {
           "h2": "Gioca quanto vuoi: Express o Carriera completa",
-          "html": "<p>Hai poco tempo? Con la modalità Express scegli un piano a stagione e giochi solo le partite decisive: una carriera intera in 10-15 minuti. Vuoi immergerti? La Carriera completa ti fa gestire le 46 settimane una per una e giocare ogni match game per game, per diverse ore. Puoi cambiare ritmo in qualsiasi momento.</p>"
+          "html": "<p>Hai poco tempo? Con la modalità Express scegli un piano a stagione e giochi solo le partite decisive: una carriera intera in circa un'ora. Vuoi immergerti? La Carriera completa ti fa gestire le 46 settimane una per una e giocare ogni match game per game, per diverse ore. Puoi cambiare ritmo in qualsiasi momento.</p>"
         },
         {
           "h2": "Un account solo se ti serve",
@@ -244,7 +244,7 @@
       "sections": [
         {
           "h2": "La modalità Express: una carriera in una serata",
-          "html": "<p>In Express prendi una decisione strategica a inizio stagione scegliendo un piano: Andare a caccia di punti, Tutto per i grandi appuntamenti, Puntare sulla mia superficie, Far entrare soldi o Preservare il corpo. Il circuito fa il resto, e tu giochi solo le partite decisive.</p><p>Una carriera intera, dai 16 anni al ritiro, dura circa 10-15 minuti. Perfetta per provare stili diversi o per una carriera veloce sul telefono.</p>"
+          "html": "<p>In Express prendi una decisione strategica a inizio stagione scegliendo un piano: Andare a caccia di punti, Tutto per i grandi appuntamenti, Puntare sulla mia superficie, Far entrare soldi o Preservare il corpo. Il circuito fa il resto, e tu giochi solo le partite decisive.</p><p>Una carriera intera, dai 16 anni al ritiro, dura circa un'ora. Perfetta per provare stili diversi o per una carriera veloce sul telefono.</p>"
         },
         {
           "h2": "La Carriera completa: ogni settimana conta",
@@ -252,7 +252,7 @@
         },
         {
           "h2": "Express o Carriera completa: le differenze chiave",
-          "html": "<ul><li><b>Durata</b>: 10-15 minuti contro diverse ore</li><li><b>Controllo</b>: un piano a stagione contro ogni singola settimana</li><li><b>Partite</b>: solo quelle decisive contro tutte, game per game</li><li><b>In comune</b>: stile, staff, corpo, classifica su 46 settimane e rivale</li></ul><p>Le due modalità condividono lo stesso circuito vivo e le stesse regole: cambia solo quanto tempo dedichi e quanto spesso intervieni.</p>"
+          "html": "<ul><li><b>Durata</b>: circa un'ora contro diverse ore</li><li><b>Controllo</b>: un piano a stagione contro ogni singola settimana</li><li><b>Partite</b>: solo quelle decisive contro tutte, game per game</li><li><b>In comune</b>: stile, staff, corpo, classifica su 46 settimane e rivale</li></ul><p>Le due modalità condividono lo stesso circuito vivo e le stesse regole: cambia solo quanto tempo dedichi e quanto spesso intervieni.</p>"
         },
         {
           "h2": "Cambiare ritmo durante la carriera",
@@ -283,7 +283,7 @@
         { "q": "Come funziona il salvataggio su più dispositivi?", "a": "Collegandoti con Apple o Google la tua progressione viene salvata online: la ritrovi sul computer, sul tablet o sul telefono." },
         { "q": "Su quali piattaforme posso giocare?", "a": "Nel browser su computer e tablet, con l'app Android su Google Play e con l'app per iPhone sull'App Store." },
         { "q": "In quali lingue è disponibile il gioco?", "a": "Italiano, francese, inglese, spagnolo, tedesco e portoghese." },
-        { "q": "Quanto dura una carriera?", "a": "Una carriera va dai 16 anni al ritiro, circa una ventina di stagioni. In Express la giochi in 10-15 minuti, in Carriera completa servono diverse ore." },
+        { "q": "Quanto dura una carriera?", "a": "Una carriera va dai 16 anni al ritiro, circa una ventina di stagioni. In Express la giochi in circa un'ora, in Carriera completa servono diverse ore." },
         { "q": "Che cos'è la sfida del giorno?", "a": "Ogni giorno tutti ricevono lo stesso giocatore e lo stesso circuito. Giochi la tua carriera e confronti il risultato nella classifica del giorno." },
         { "q": "Come funzionano le leghe tra amici?", "a": "Crei una lega e condividi il suo codice di 6 caratteri: i tuoi amici entrano e confrontate i vostri risultati in una classifica dedicata." },
         { "q": "Ci sono pubblicità? Posso toglierle?", "a": "Sul sito no, nessuna pubblicità. Nelle app Android e iPhone sì, ma puoi rimuovere quelle imposte con un acquisto unico «Senza pubblicità»." },

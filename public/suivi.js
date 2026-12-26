@@ -82,7 +82,8 @@ function nouvellePartie(c, draft){
   partie = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   debut = Date.now(); secondes = 0; actions = 0;
   envoi('/api/partie', {
-    id: partie, mode: (c && c.mode) || (draft && draft.mode) || '',
+    // Le défi du jour est compté à part : une saison, ce n'est pas une carrière abandonnée.
+    id: partie, mode: c && c.defi ? 'defi' : (c && c.mode) || (draft && draft.mode) || '',
     nation: draft && draft.nation && draft.nation.name,
     style:  draft && draft.style  && draft.style.name,
     origine:draft && draft.origin && draft.origin.name,
@@ -111,7 +112,7 @@ function pouls(c, statut){
   const me = c.me || {}, S = c.seasons || [];
   const ti = me.titles || {};
   envoi('/api/partie', {
-    id: partie, mode: c.mode,
+    id: partie, mode: c.defi ? 'defi' : c.mode,
     saisons: S.length, semaines: (c.world && c.world.absWeek) || 0,
     meilleur: me.bestRank || null, rang: me.rank || null,
     titres: ['slam','finals','m1000','atp500','atp250','ch','itf']

@@ -36,13 +36,13 @@
         },
         {
           "h2": "Express ou carrière complète : à votre rythme",
-          "html": "<p>Peu de temps ? Le mode <b>Express</b> vous fait choisir un plan par saison, le circuit fait le reste et vous ne jouez que les matchs décisifs : une carrière entière en 10 à 15 minutes. Envie de tout contrôler ? La <b>carrière complète</b> vous fait vivre les 46 semaines une par une, chaque match joué jeu par jeu. Vous pouvez passer de l'un à l'autre en cours de carrière.</p>"
+          "html": "<p>Peu de temps ? Le mode <b>Express</b> vous fait choisir un plan par saison, le circuit fait le reste et vous ne jouez que les matchs décisifs : une carrière entière en une heure environ. Envie de tout contrôler ? La <b>carrière complète</b> vous fait vivre les 46 semaines une par une, chaque match joué jeu par jeu. Vous pouvez passer de l'un à l'autre en cours de carrière.</p>"
         }
       ],
       "faq": [
         { "q": "Ce tennis manager est-il vraiment gratuit ?", "a": "Oui. Sur ordinateur, dans le navigateur, le jeu est gratuit, sans publicité et sans téléchargement. Sur Android et iPhone, il est gratuit avec publicités, et un achat unique « Sans publicité » à 5,99 € retire les pubs imposées." },
         { "q": "Est-ce un jeu où l'on gère un club ?", "a": "Non. Vous incarnez un seul joueur ou une seule joueuse et gérez sa carrière de 16 ans à la retraite : entraînement, staff, calendrier, argent et matchs." },
-        { "q": "Combien de temps dure une carrière ?", "a": "Une vingtaine de saisons. En Express, comptez 10 à 15 minutes ; en carrière complète, plusieurs heures." },
+        { "q": "Combien de temps dure une carrière ?", "a": "Une vingtaine de saisons. En Express, comptez environ une heure ; en carrière complète, plusieurs heures." },
         { "q": "Faut-il créer un compte ?", "a": "Non. Le compte (connexion Apple ou Google) est facultatif : il sert uniquement à sauvegarder votre progression en ligne et à la retrouver sur plusieurs appareils." },
         { "q": "Les joueurs du circuit sont-ils réels ?", "a": "Non, les 1 150 joueurs du circuit portent des noms fictifs. Le classement mondial des joueurs de Vamonos Tennis, lui, réunit de vraies personnes." }
       ]
@@ -73,7 +73,7 @@
         },
         {
           "h2": "Deux façons de vivre votre carrière de tennis",
-          "html": "<p>En <b>Express</b>, vous choisissez un plan par saison (Chasser les points, Tout pour les grands rendez-vous, Miser sur ma surface, Faire rentrer de l'argent ou Préserver le corps) et vous ne jouez que les matchs décisifs : une carrière en 10 à 15 minutes. En <b>carrière complète</b>, vous gérez les 46 semaines une par une. Et pour rejouer chaque jour, le défi du jour met tout le monde aux commandes du même joueur, sur le même circuit.</p>"
+          "html": "<p>En <b>Express</b>, vous choisissez un plan par saison (Chasser les points, Tout pour les grands rendez-vous, Miser sur ma surface, Faire rentrer de l'argent ou Préserver le corps) et vous ne jouez que les matchs décisifs : une carrière en une heure environ. En <b>carrière complète</b>, vous gérez les 46 semaines une par une. Et pour rejouer chaque jour, le défi du jour met tout le monde aux commandes du même joueur, sur le même circuit.</p>"
         }
       ],
       "faq": [
@@ -106,7 +106,7 @@
         },
         {
           "h2": "Une partie rapide ou une longue carrière",
-          "html": "<p>Avec le mode <b>Express</b>, une carrière entière tient en 10 à 15 minutes : un plan par saison, le circuit fait le reste et vous ne jouez que les matchs décisifs. Idéal pour une soirée. Avec la <b>carrière complète</b>, vous gérez les 46 semaines une par une et jouez chaque match jeu par jeu, pendant plusieurs heures. Vous pouvez changer de rythme en cours de route.</p>"
+          "html": "<p>Avec le mode <b>Express</b>, une carrière entière tient en une heure environ : un plan par saison, le circuit fait le reste et vous ne jouez que les matchs décisifs. Idéal pour une soirée. Avec la <b>carrière complète</b>, vous gérez les 46 semaines une par une et jouez chaque match jeu par jeu, pendant plusieurs heures. Vous pouvez changer de rythme en cours de route.</p>"
         },
         {
           "h2": "Des raisons de revenir chaque jour",
@@ -118,7 +118,7 @@
         { "q": "Dois-je créer un compte pour jouer ?", "a": "Non. Le compte Apple ou Google est facultatif et sert seulement à sauvegarder votre progression en ligne pour la retrouver sur un autre appareil." },
         { "q": "Y a-t-il des publicités ?", "a": "Pas sur le site web. Les applications mobiles sont gratuites avec publicités ; l'achat unique « Sans publicité » à 5,99 € retire les pubs imposées." },
         { "q": "Peut-on jouer à plusieurs ?", "a": "Il n'y a pas de multijoueur en temps réel, mais vous pouvez vous mesurer aux autres via le défi du jour, le classement mondial et les ligues entre amis." },
-        { "q": "Combien de temps dure une partie ?", "a": "Une carrière Express prend 10 à 15 minutes. Une carrière complète demande plusieurs heures." }
+        { "q": "Combien de temps dure une partie ?", "a": "Une carrière Express prend environ une heure. Une carrière complète demande plusieurs heures." }
       ]
     },
     "numero1": {
@@ -248,7 +248,7 @@
       "sections": [
         {
           "h2": "Le mode Express : une carrière en une soirée",
-          "html": "<p>En Express, vous fixez un plan par saison et le circuit fait le reste. Vous n'intervenez que sur les matchs décisifs. Résultat : une carrière entière, de 16 ans à la retraite, en 10 à 15 minutes. Cinq plans de saison sont proposés :</p><ul><li>Chasser les points ;</li><li>Tout pour les grands rendez-vous ;</li><li>Miser sur ma surface ;</li><li>Faire rentrer de l'argent ;</li><li>Préserver le corps.</li></ul>"
+          "html": "<p>En Express, vous fixez un plan par saison et le circuit fait le reste. Vous n'intervenez que sur les matchs décisifs. Résultat : une carrière entière, de 16 ans à la retraite, en une heure environ. Cinq plans de saison sont proposés :</p><ul><li>Chasser les points ;</li><li>Tout pour les grands rendez-vous ;</li><li>Miser sur ma surface ;</li><li>Faire rentrer de l'argent ;</li><li>Préserver le corps.</li></ul>"
         },
         {
           "h2": "La carrière complète : chaque semaine compte",
@@ -256,7 +256,7 @@
         },
         {
           "h2": "Express ou carrière complète : le comparatif",
-          "html": "<ul><li><b>Durée</b> : 10 à 15 minutes en Express, plusieurs heures en carrière complète.</li><li><b>Contrôle</b> : un plan par saison en Express, chaque semaine en carrière complète.</li><li><b>Matchs</b> : seulement les décisifs en Express, tous jeu par jeu en carrière complète.</li><li><b>Pour qui</b> : les joueurs pressés ou curieux pour l'Express, les passionnés de gestion pour la carrière complète.</li></ul>"
+          "html": "<ul><li><b>Durée</b> : environ une heure en Express, plusieurs heures en carrière complète.</li><li><b>Contrôle</b> : un plan par saison en Express, chaque semaine en carrière complète.</li><li><b>Matchs</b> : seulement les décisifs en Express, tous jeu par jeu en carrière complète.</li><li><b>Pour qui</b> : les joueurs pressés ou curieux pour l'Express, les passionnés de gestion pour la carrière complète.</li></ul>"
         },
         {
           "h2": "Changer de rythme en cours de route",
@@ -291,7 +291,7 @@
         { "q": "Comment sauvegarder ma progression ?", "a": "En vous connectant avec Apple ou Google, votre progression est sauvegardée en ligne et vous la retrouvez sur plusieurs appareils." },
         { "q": "Sur quelles plateformes peut-on jouer ?", "a": "Sur ordinateur dans le navigateur (www.vamonostennis.com), sur Android via Google Play et sur iPhone via l'App Store." },
         { "q": "Dans quelles langues le jeu est-il disponible ?", "a": "En français, anglais, espagnol, allemand, italien et portugais." },
-        { "q": "Combien de temps dure une carrière ?", "a": "Une carrière va de 16 ans à la retraite, soit une vingtaine de saisons. En Express, comptez 10 à 15 minutes ; en carrière complète, plusieurs heures." },
+        { "q": "Combien de temps dure une carrière ?", "a": "Une carrière va de 16 ans à la retraite, soit une vingtaine de saisons. En Express, comptez environ une heure ; en carrière complète, plusieurs heures." },
         { "q": "Qu'est-ce que le défi du jour ?", "a": "Chaque jour, tout le monde joue avec le même joueur sur le même circuit. Un classement du jour départage les participants." },
         { "q": "Comment fonctionnent les ligues entre amis ?", "a": "Vous créez une ligue et partagez son code à 6 caractères avec vos amis pour comparer vos résultats." },
         { "q": "Y a-t-il des publicités, et comment les retirer ?", "a": "Le site web n'a pas de publicité. Sur Android et iPhone, un achat unique « Sans publicité » à 5,99 € retire les pubs imposées." },

@@ -403,7 +403,7 @@ const EVENTS = [
   options:[
     { label:'Exploser', hint:'Volcanique', outcomes:[
       { weight:50, text:'Raquette brisée, insultes, avertissement, jeu de pénalité. L\'extrait fait cinq millions de vues en douze heures.', fx:{rep:8,money:-0.012,m:-3,trait:'hothead'} },
-      { weight:50, text:'Vous explosez, puis vous canalisez. Vous gagnez les quatre jeux suivants portés par la rage.', fx:{rep:6,m:3,form:5,trait:'hothead'} }
+      { weight:50, text:'Vous explosez, puis vous canalisez. Vous gagnez les quatre jeux suivants, porté par la rage.', fx:{rep:6,m:3,form:5,trait:'hothead'} }
     ]},
     { label:'Un mot glacial et retourner jouer', hint:'Classe', outcomes:[
       { weight:65, text:'Une phrase, un regard, et vous retournez au fond du court. Les commentateurs saluent le sang-froid.', fx:{rep:4,m:4,trait:'zen'} },
@@ -440,7 +440,7 @@ const EVENTS = [
     ]}
   ]},
 
-{ id:'ev_child', cat:'Vie perso', icon:'👶', w:10, cond:{aMin:26,aMax:36},
+{ id:'ev_child', cat:'Vie perso', icon:'👶', w:10, cond:{sexe:'m',aMin:26,aMax:36},
   text:'Vous allez être parent. La saison commence dans onze jours, à l\'autre bout du monde.',
   options:[
     { label:'Sauter la tournée pour être présent', outcomes:[
@@ -707,7 +707,7 @@ const MICRO = [
   { id:'m12', w:8,  text:'Vous prenez cinq kilos de muscle. Le service en profite, la mobilité un peu moins.', fx:{s:3,p:2,f:-1} },
   { id:'m13', w:8,  text:'Une longue série de défaites au premier tour entame sérieusement la confiance.', fx:{form:-7,mor:-6} },
   { id:'m14', w:7,  text:'Vous engagez un nutritionniste. Les fins de match sont transformées.', fx:{p:3,body:5,money:-0.02} },
-  { id:'m15', w:8,  text:'Un stage à l\'altitude avant la saison sur terre paie immédiatement.', fx:{p:3,clay:2} },
+  { id:'m15', w:8,  text:'Un stage en altitude avant la saison sur terre paie immédiatement.', fx:{p:3,clay:2} },
   { id:'m16', w:7,  text:'Une prise de bec avec un joueur du top 10 dans le vestiaire fait le tour du circuit.', fx:{rep:3,mor:-3} },
   { id:'m17', w:8,  text:'Vous apprenez à lire le service adverse. Les pourcentages de retour explosent.', fx:{m:3,f:2} },
   { id:'m18', w:7,  text:'Le kiné détecte un déséquilibre postural. Six mois de correction, et plus aucune douleur.', fx:{body:8,p:2} },
@@ -735,7 +735,7 @@ const RIVAL_NEWS = {
   ahead: ['{rival} enchaîne les titres et s\'installe durablement devant vous.',
           '{rival} fait la couverture de tous les magazines. Vous êtes cité en dernière ligne.',
           'Une nouvelle grosse victoire pour {rival}, qui creuse l\'écart au classement.'],
-  behind:['{rival} traverse une saison difficile et vous double au classement.',
+  behind:['{rival} traverse une saison difficile et vous regarde de loin au classement.',
           '{rival} se blesse gravement : la voie est libre pendant six mois.',
           'On parle de vous comme du meilleur joueur de votre génération, devant {rival}.'],
   close: ['{rival} et vous : les journalistes ne parlent plus que de cette rivalité.',
@@ -806,9 +806,9 @@ const BADGES = [
   { id:'davis',       cat:'nation',  icon:'🏆', name:'Pour le pays',         desc:'Remporter la Coupe Davis.' },
   { id:'olympic',     cat:'nation',  icon:'🥇', name:'Médaillé',             desc:'Décrocher une médaille olympique.' },
   { id:'golden_slam', cat:'graal',   icon:'🌟', name:'Golden Slam',          desc:'Grand Chelem en carrière + médaille olympique.' },
-  { id:'clay_king',   cat:'parcours',icon:'🟠', name:'Roi de l\'ocre',       desc:'Atteindre 90 d\'affinité sur terre battue.' },
-  { id:'grass_king',  cat:'parcours',icon:'🟢', name:'Seigneur du gazon',    desc:'Atteindre 90 d\'affinité sur gazon.' },
-  { id:'hard_king',   cat:'parcours',icon:'🔵', name:'Maître du dur',        desc:'Atteindre 90 d\'affinité sur dur.' },
+  { id:'clay_king',   cat:'parcours',icon:'🟠', name:'Roi de l\'ocre',       desc:'Atteindre 12 d\'affinité sur terre battue.' },
+  { id:'grass_king',  cat:'parcours',icon:'🟢', name:'Seigneur du gazon',    desc:'Atteindre 12 d\'affinité sur gazon.' },
+  { id:'hard_king',   cat:'parcours',icon:'🔵', name:'Maître du dur',        desc:'Atteindre 12 d\'affinité sur dur.' },
   { id:'triple',      cat:'parcours',icon:'🎨', name:'Toutes surfaces',      desc:'Gagner un titre sur les trois surfaces la même saison.' },
   { id:'wins500',     cat:'parcours',icon:'✅', name:'500 victoires',        desc:'Gagner 500 matchs en carrière.' },
   { id:'wins1000',    cat:'graal',   icon:'🧱', name:'Mille',                desc:'Gagner 1000 matchs en carrière.' },

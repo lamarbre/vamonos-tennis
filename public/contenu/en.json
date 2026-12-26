@@ -36,7 +36,7 @@
         },
         {
           "h2": "Two speeds, one career",
-          "html": "<p>Short on time? <b>Express</b> mode has you set one plan per season, lets the tour handle the rest and only puts you on court for the matches that decide things. A whole career fits in 10 to 15 minutes, one evening. Want the deep version? <b>Full career</b> mode walks you through all 46 weeks one at a time, with every match played game by game, for several hours of play. You can switch mid-career.</p>"
+          "html": "<p>Short on time? <b>Express</b> mode has you set one plan per season, lets the tour handle the rest and only puts you on court for the matches that decide things. A whole career fits in about an hour, one evening. Want the deep version? <b>Full career</b> mode walks you through all 46 weeks one at a time, with every match played game by game, for several hours of play. You can switch mid-career.</p>"
         }
       ],
       "faq": [
@@ -44,7 +44,7 @@
         { "q": "Is it free to play?", "a": "Yes. On a computer, in your browser, it's free with no ads, no download and no account. The Android app is free with ads, and a one-time <b>No ads</b> purchase removes the forced ads. The iPhone app is available on the App Store." },
         { "q": "Can I play on the women's tour?", "a": "Yes. You choose the men's tour, where Grand Slam matches are best of five sets, or the women's tour, where they are best of three." },
         { "q": "Do I need to create an account?", "a": "No. An account is optional (sign in with Apple or Google) and only used to save your progress online and pick it up on several devices." },
-        { "q": "How long does a career take?", "a": "About twenty seasons: 10 to 15 minutes in Express mode, several hours in full career mode." }
+        { "q": "How long does a career take?", "a": "About twenty seasons: about an hour in Express mode, several hours in full career mode." }
       ]
     },
     "simulateur": {
@@ -73,7 +73,7 @@
         },
         {
           "h2": "Pick your pace",
-          "html": "<p>In <b>Express</b> mode you set one plan per season, the tour does the rest and you only play the matches that decide things: a full career in 10 to 15 minutes. In <b>full career</b> mode you manage all 46 weeks one by one (schedule, training, rest, lessons for extra money) and play every match game by game over several hours. Switch modes whenever you want.</p>"
+          "html": "<p>In <b>Express</b> mode you set one plan per season, the tour does the rest and you only play the matches that decide things: a full career in about an hour. In <b>full career</b> mode you manage all 46 weeks one by one (schedule, training, rest, lessons for extra money) and play every match game by game over several hours. Switch modes whenever you want.</p>"
         }
       ],
       "faq": [
@@ -106,7 +106,7 @@
         },
         {
           "h2": "Quick sessions or a long campaign",
-          "html": "<p>This online tennis game adapts to your schedule. In <b>Express</b> mode you pick one plan per season and only play the decisive matches, so a whole career takes 10 to 15 minutes. In <b>full career</b> mode you go week by week through all 46 weeks and play every match game by game, which adds up to several hours. You can change modes in the middle of a career.</p>"
+          "html": "<p>This online tennis game adapts to your schedule. In <b>Express</b> mode you pick one plan per season and only play the decisive matches, so a whole career takes about an hour. In <b>full career</b> mode you go week by week through all 46 weeks and play every match game by game, which adds up to several hours. You can change modes in the middle of a career.</p>"
         },
         {
           "h2": "Reasons to come back every day",
@@ -237,14 +237,14 @@
     "rythme": {
       "slug": "guide-express-or-full-career",
       "title": "Express or Full Career: Which Mode? | Vamonos Tennis",
-      "description": "Express or full career in Vamonos Tennis? Compare both modes: a whole career in 10 to 15 minutes, or every week and match over hours. Switch anytime.",
+      "description": "Express or full career in Vamonos Tennis? Compare both modes: a whole career in about an hour, or every week and match over hours. Switch anytime.",
       "h1": "Express or Full Career: Which Mode Should You Pick?",
       "nav": "Express or full career",
       "intro": "<p>Vamonos Tennis gives you two ways to live a pro career: <b>Express</b> and <b>full career</b>. Same player, same living tour, same goal of reaching the top, but a very different pace. Here's what each mode offers and how to pick the one that suits you.</p>",
       "sections": [
         {
           "h2": "Express: a whole career in one evening",
-          "html": "<p>In Express mode you set <b>one plan per season</b> and the tour does the rest. You only step on court for the matches that decide things. A complete career, from 16 to retirement, takes about 10 to 15 minutes. The five season plans are:</p><ul><li><b>Chase points</b>: keep climbing and defend what you've earned.</li><li><b>All in on the big events</b>: save your best for the biggest stages.</li><li><b>Back my surface</b>: build the season around your favorite courts.</li><li><b>Bring in money</b>: fill the bank account to pay for your staff.</li><li><b>Protect the body</b>: ease off and stay healthy.</li></ul><p>It's perfect for trying out new builds, testing a playing style or enjoying a full story arc without a big time commitment.</p>"
+          "html": "<p>In Express mode you set <b>one plan per season</b> and the tour does the rest. You only step on court for the matches that decide things. A complete career, from 16 to retirement, takes about an hour. The five season plans are:</p><ul><li><b>Chase points</b>: keep climbing and defend what you've earned.</li><li><b>All in on the big events</b>: save your best for the biggest stages.</li><li><b>Back my surface</b>: build the season around your favorite courts.</li><li><b>Bring in money</b>: fill the bank account to pay for your staff.</li><li><b>Protect the body</b>: ease off and stay healthy.</li></ul><p>It's perfect for trying out new builds, testing a playing style or enjoying a full story arc without a big time commitment.</p>"
         },
         {
           "h2": "Full career: every week is yours",
@@ -260,7 +260,7 @@
         }
       ],
       "faq": [
-        { "q": "How long does a career take in Express mode?", "a": "About 10 to 15 minutes, from age 16 to retirement." },
+        { "q": "How long does a career take in Express mode?", "a": "About an hour, from age 16 to retirement." },
         { "q": "Can I switch modes in the middle of a career?", "a": "Yes. You can move between Express and full career whenever you want during the same career." },
         { "q": "Do I play matches in Express mode?", "a": "Yes, but only the decisive ones. The rest of the season is handled by the tour based on the plan you chose." }
       ]
@@ -279,7 +279,7 @@
         { "q": "How does saving work?", "a": "If you sign in with Apple or Google, your progress is saved online so you can pick it up on several devices. Signing in is optional and used only for that." },
         { "q": "Which platforms can I play on?", "a": "On a computer in any web browser, on Android through Google Play, and on iPhone through the App Store." },
         { "q": "Which languages are available?", "a": "English, French, Spanish, German, Italian and Portuguese." },
-        { "q": "How long does a career last?", "a": "A career runs from age 16 to retirement, about twenty seasons. In Express mode that takes 10 to 15 minutes; in full career mode, several hours." },
+        { "q": "How long does a career last?", "a": "A career runs from age 16 to retirement, about twenty seasons. In Express mode that takes about an hour; in full career mode, several hours." },
         { "q": "What is the daily challenge?", "a": "Every day, everyone gets the same player and the same tour, and results go on that day's leaderboard." },
         { "q": "How do leagues with friends work?", "a": "A league has a 6-character code. Share it with your friends so they can join, and compare your careers." },
         { "q": "Are there ads, and can I remove them?", "a": "The website has no ads. The Android and iPhone apps are free with ads, and a one-time <b>No ads</b> purchase removes the forced ads." },
