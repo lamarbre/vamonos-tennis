@@ -448,31 +448,21 @@ const Son = (() => {
   };
 })();
 
-/* ══════════════════ PREMIER MATCH : TROIS BULLES ══════════════════ */
+/* ══════════════════ PREMIER MATCH : UNE SEULE BULLE ══════════════════
+   Trois fenêtres à la suite retardaient le premier choix : l'essentiel tient en une. */
 function tutoMatch(){
   let vu = false; try { vu = localStorage.getItem('vamonos_tuto') === '1'; } catch (e){}
   if (vu || $('tuto') || !G.c || (G.c.seasons || []).length > 0) return;
-  /* En Express, le match défile seul jusqu'au premier point décisif : parler de
-     « boutons du bas » décrivait un écran que le joueur n'avait pas. */
-  const pas = [
-    G.exMatch
-      ? [TR('Le match défile tout seul'), TR('Le moteur joue chaque point et s\'arrête aux moments qui comptent : c\'est là que vous décidez.')]
-      : [TR('Le match se joue jeu par jeu'), TR('Vous avancez avec les boutons du bas : un jeu, un set, ou tout le match d\'un coup.')],
-    [TR('Aux points décisifs, c\'est vous'), TR('Balle de break, balle de set : le match s\'arrête et vous choisissez quoi tenter. Le pourcentage est votre chance de gagner le point.')],
-    [TR('Sûr ou risqué'), TR('Un choix sûr passe plus souvent mais rapporte moins. Votre fraîcheur et votre mental font bouger ces chances.')]
-  ];
-  let i = 0;
   const d = document.createElement('div'); d.id = 'tuto'; d.className = 'tuto';
-  const fin = () => { try { localStorage.setItem('vamonos_tuto', '1'); } catch (e){} d.remove(); };
-  const rend = () => {
-    d.innerHTML = `<div class="tuto-c"><div class="card-cat">${i + 1}/3 · ${TR('COMMENT ÇA MARCHE')}</div>
-      <div class="r-t" style="margin:6px 0">${pas[i][0]}</div><div class="card-txt">${pas[i][1]}</div>
-      <button class="btn btn-primary" id="tuto-ok">${i < 2 ? TR('SUIVANT') : TR('COMPRIS')}</button>
-      <button class="btn-mini" id="tuto-non" type="button">${TR('Passer')}</button></div>`;
-    d.querySelector('#tuto-ok').onclick = () => { if (++i > 2) fin(); else rend(); };
-    d.querySelector('#tuto-non').onclick = fin;
-  };
-  rend(); document.body.appendChild(d);
+  /* En Express, le match défile seul jusqu'au premier point décisif : parler de
+     « boutons du bas » décrirait un écran que le joueur n'a pas. */
+  d.innerHTML = `<div class="tuto-c"><div class="card-cat">${TR('COMMENT ÇA MARCHE')}</div>
+      <div class="r-t" style="margin:6px 0">${TR('Aux points décisifs, c\'est vous')}</div>
+      ${G.exMatch ? '' : `<div class="card-txt">${TR('Vous avancez avec les boutons du bas : un jeu, un set, ou tout le match d\'un coup.')}</div>`}
+      <div class="card-txt">${TR('Balle de break, balle de set : le match s\'arrête et vous choisissez quoi tenter. Le pourcentage est votre chance de gagner le point.')}</div>
+      <button class="btn btn-primary" id="tuto-ok">${TR('COMPRIS')}</button></div>`;
+  d.querySelector('#tuto-ok').onclick = () => { try { localStorage.setItem('vamonos_tuto', '1'); } catch (e){} d.remove(); };
+  document.body.appendChild(d);
 }
 
 /* ══════════════════ CRÉATION EN UN SEUL ÉCRAN ══════════════════
@@ -572,6 +562,7 @@ function mainTexte(lk){
 
 function ficheJoueur(){
   const c = G.c, me = c.me, lk = lookDe(c);
+  const rapide = c.mode === 'express' && !!(G.draft && G.draft.rapide);
   if (window.Stats) Stats.voir('fiche-joueur');
   const reste = Math.max(0, 3 + (G.retiragesBonus || 0) - (G.retirages || 0));
   const forts = ATTRS.slice().sort((a, b) => me.attrs[b.k] - me.attrs[a.k]).slice(0, 3);
@@ -591,7 +582,8 @@ function ficheJoueur(){
       <div class="bascule" id="brev">
         <button type="button" data-v="2">${TR('Revers à deux mains')}</button><button type="button" data-v="1">${TR('Revers à une main')}</button></div>
     </div>
-    <button class="btn btn-primary" id="fgo">🎾 ${TR('COMMENCER LA CARRIÈRE')}</button>
+    <div class="cr-bas"><button class="btn btn-primary" id="fgo">🎾 ${TR('COMMENCER LA CARRIÈRE')}</button></div>
+    ${rapide ? `<button class="btn btn-ghost" id="fplan">${TR('Je préfère choisir mon plan')}</button>` : ''}
     <button class="btn btn-ghost" id="fre"${reste ? '' : ' disabled'}>🎲 ${TR('Retirer mon talent')} (${reste})</button>
     ${!reste && !G.retiragesBonus && Pub.peutRecompense() ? `<button class="btn btn-ghost btn-bonus" id="frebonus">🎬 ${TR('3 retirages de plus')}${bonusSuffixe()}</button>` : ''}
     <p class="p-meta" style="margin-top:12px">${TR('Le talent fixe votre plafond pour toute la carrière. Gaucher : service +1, échange −0,5. Revers à une main : volée +1,5, retour −1. Droitier à deux mains : neutre.')}</p>`, home);
@@ -614,12 +606,18 @@ function ficheJoueur(){
   };
   const origine = me.name;
   const nomSaisi = () => { const v = ($('fnom').value || '').trim().slice(0, 24); return v || origine; };
-  $('fgo').onclick = () => {
+  const lancer = choisirPlan => {
     me.name = nomSaisi();
     G.lookGarde = null; G.nomGarde = null;
     demarrerPartie();
     Pub.interstitiel('partie').then(() => {
-      if (c.mode === 'express') return G.draft && G.draft.rapide ? exRapideIntro() : exPlan();
+      if (c.mode === 'express'){
+        if (choisirPlan || !rapide) return exPlan();
+        // Départ rapide : le meilleur plan pour un débutant, mesuré (chasser les points,
+        // travailler la faiblesse du moment), et on va droit au premier match.
+        Career.expressBegin(c, 'points', 'faible');
+        return exRun();
+      }
       /* Carrière complète : la première semaine s'ouvrait sur « Semaine libre, aucun
          tournoi au programme », sept onglets et trois boutons. On inscrit d'office le
          joueur au tournoi de la semaine : son premier écran est son premier tournoi. */
@@ -630,6 +628,8 @@ function ficheJoueur(){
       setTab('week');
     });
   };
+  $('fgo').onclick = () => lancer(false);
+  if ($('fplan')) $('fplan').onclick = () => lancer(true);
   if ($('frebonus')) $('frebonus').onclick = () => Pub.recompense('retirages').then(ok => {
     if (!ok) return;
     G.retiragesBonus = 3; me.name = nomSaisi(); ficheJoueur();
@@ -670,27 +670,6 @@ function creerMonde(draft, fini){
       gender: draft.gender, diff: draft.diff || 0, name: draft.name, mode: draft.mode || 'full',
       langue: (window.I18N && I18N.langue) || 'fr' });
   } catch (e){ repli(); }
-}
-
-/* Le seul écran entre le clic « Départ rapide » et le jeu : qui est le joueur,
-   en trois lignes, et un bouton. Le plan est pré-choisi (chasser les points, la
-   faiblesse du moment) — c'est le meilleur plan pour un débutant, mesuré. */
-function exRapideIntro(){
-  const c = G.c, me = c.me;
-  if (window.Stats) Stats.voir('depart-rapide');
-  fullScreen(`<div class="week-hero" style="text-align:center">
-      <div class="week-when">${TR('VOTRE JOUEUR')}</div>
-      <div class="fiche-visage">${visageSvg(lookDe(c), 88)}</div>
-      <div class="week-what">${esc(me.name)} ${me.nation.flag}</div>
-      <div class="week-why">${me.age} ${TR('ans')} · ${esc(me.style.name)} · ${esc(me.origin ? me.origin.name : '')}<br>
-        ${TR('Talent')} ${potStars(me.pot)} · #${me.rank} ${TR('mondial')}</div>
-      <div class="chips"><span class="chip">${TR('Plan')}${TR(' : ')}${esc(SEASON_PLANS[0].name)}</span>
-        <span class="chip">${TR('Travail')}${TR(' : ')}${esc((TRAIN_AXES.find(a => a.id === 'faible') || TRAIN_AXES[0]).name)}</span></div></div>
-    <div class="panel"><div class="r-s">${TR('Le circuit va dérouler votre première saison. Vous reprendrez la main sur les matchs qui comptent — et vous pourrez tout régler ensuite, du plan à l\'équipe.')}</div></div>
-    <button class="btn btn-primary" id="rgo">🎾 ${TR('C\'EST PARTI')}</button>
-    <button class="btn btn-ghost" id="rplan">${TR('Je préfère choisir mon plan')}</button>`);
-  $('rgo').onclick = () => { Career.expressBegin(c, 'points', 'faible'); exRun(); };
-  $('rplan').onclick = exPlan;
 }
 
 /* ══════════════════ CHANGEMENT DE RYTHME ══════════════════
@@ -810,7 +789,8 @@ function creeMatch(a, b, o){ const m = MatchEngine.create(a, b, o); m._re = [a, 
    direct, puis on met l'écran à jour. Un appui sur « Passer » saute à la fin. */
 function animerPuis(m, points, vitesse){
   const ctrl = $('match-ctrl');
-  ctrl.innerHTML = `<button class="btn btn-ghost" id="dpasser">⏩ ${TR('Passer')}</button>`;
+  $('sc-match').classList.remove('decision'); ctrl.classList.add('jeu');   // le point se joue sur le grand court
+  ctrl.innerHTML = `<div class="jeu-bas"><button class="btn btn-ghost" id="dpasser">⏩ ${TR('Passer')}</button></div>`;
   $('dpasser').onclick = () => Direct.passer();
   Direct.jouer(points, m, { vitesse }, () => { if (G.match === m) renderMatch(); });
 }
@@ -1127,7 +1107,7 @@ function exKeyMatch(r){
     </div>
     ${sc ? scoutHtml(sc) : ''}
     <div class="sec">${TR('VOTRE PLAN DE JEU')}</div><div id="tacbox"></div>
-    <button class="btn btn-primary" id="play">${TR('ENTRER SUR LE COURT')}</button>`);
+    <div class="cr-bas"><button class="btn btn-primary" id="play">${TR('ENTRER SUR LE COURT')}</button></div>`);
 
   const reco = sc ? sc.tactic : 'balanced';
   if (!G.ui.tacticTouched) G.ui.tactic = reco;
@@ -1836,7 +1816,7 @@ function davisScreen(){
         st.mine.squad.map((pl,i) => `<div class="draw-line${pl.isHuman?' me':''}">
           <span class="dl-r">${i===0?'N°1':'N°'+(i+1)}</span>
           <span>${pl.nation.flag} ${esc(pl.name)}</span><span class="r-v">#${pl.rank}</span></div>`).join('')}</div>
-      <button class="btn btn-primary" id="play">${TR('ENTRER SUR LE COURT')}</button>`;
+      <div class="cr-bas"><button class="btn btn-primary" id="play">${TR('ENTRER SUR LE COURT')}</button></div>`;
   }
 
   if (st.ties.length){
@@ -1922,7 +1902,7 @@ function drawScreen(){
       </div></div>
       ${scoutHtml(Career.scout(c, opp, t.surf))}
       <div class="sec">${TR('VOTRE PLAN DE JEU')}</div><div id="tacbox"></div>
-      <button class="btn btn-primary" id="play">${TR('ENTRER SUR LE COURT')}</button>`;
+      <div class="cr-bas"><button class="btn btn-primary" id="play">${TR('ENTRER SUR LE COURT')}</button></div>`;
   } else if (!st.done){
     /* Tête de série exemptée : sans ce bouton, l'écran était un cul-de-sac —
        le tableau s'affichait et plus rien ne bougeait. Le moteur sait déjà
@@ -2231,8 +2211,13 @@ function renderMatch(){
   feed.scrollTop = feed.scrollHeight;
 
   const ctrl = $('match-ctrl');
+  ctrl.classList.toggle('jeu', !m.moment && !m.over);    // boutons du match : toujours à l'écran
 
-  /* Un point décisif : le match s'arrête et vous choisissez. */
+  /* Un point décisif : le match s'arrête et vous choisissez. L'écran se resserre
+     (ni en-tête ni fil du match) : les quatre choix étaient sous le bas du téléphone. */
+  const ecran = $('sc-match'), avant = ecran.classList.contains('decision');
+  ecran.classList.toggle('decision', !!m.moment);
+  if (m.moment && !avant) window.scrollTo({ top:0, behavior:'instant' });
   if (m.moment){
     const mo = m.moment;
     ctrl.innerHTML = `<div class="card moment">
@@ -2313,13 +2298,13 @@ function renderMatch(){
       drawScreen();
     };
   } else if (G.simu){
-    ctrl.innerHTML = `<button class="btn btn-ghost" id="gskip">⏩ ${TR('Simulation en accéléré — touchez pour passer')}</button>`;
+    ctrl.innerHTML = `<div class="jeu-bas"><button class="btn btn-ghost" id="gskip">⏩ ${TR('Simulation en accéléré — touchez pour passer')}</button></div>`;
     $('gskip').onclick = () => { if (G.simuPasser) G.simuPasser(); };
   } else {
-    ctrl.innerHTML = `<div class="ctrl-row">
+    ctrl.innerHTML = `<div class="jeu-bas"><div class="ctrl-row">
       <button class="btn btn-primary" id="g1">${G.exMatch ? TR('POINT SUIVANT QUI COMPTE') : TR('JEU SUIVANT')}</button>
       <button class="btn btn-ghost" id="gs">${TR('JOUER LE SET')}</button></div>
-      <button class="btn btn-ghost" id="ga">${TR('SIMULER LE RESTE DU MATCH')}</button>
+      <button class="btn btn-ghost" id="ga">${TR('SIMULER LE RESTE DU MATCH')}</button></div>
       <div class="chips"><span class="chip">${TR('Fatigue vous')} ${Math.round(m.fatigue[0])} · ${TR('lui')} ${Math.round(m.fatigue[1])}</span>
       <span class="chip" id="tacnow">${TR('Plan :')} ${TACTICS.find(t=>t.id===m.tac[0]).name}</span>
       ${window.Direct ? `<span class="chip" id="direct-tg" style="cursor:pointer">🎥 ${TR('Direct')} ${Direct.actif ? '✓' : '✗'}</span>` : ''}</div>`;

@@ -249,12 +249,13 @@ const MOMENT_OPTS = {
 };
 
 const MOMENT_TITLES = {
-  mp_serve:  { t:'BALLE DE MATCH', s:'Vous servez pour le match.' },
+  /* s : le cas courant · d : dans le set décisif · r : quand c'est l'autre camp qui sert */
+  mp_serve:  { t:'BALLE DE MATCH', s:'Vous servez pour le match.', r:'Un point et le match est à vous.' },
   mp_save:   { t:'BALLE DE MATCH CONTRE VOUS', s:'Un point vous sépare de la sortie.' },
-  bp_save:   { t:'BALLE DE BREAK À SAUVER', s:'Set décisif. Votre mise en jeu est en danger.' },
-  bp_take:   { t:'BALLE DE BREAK', s:'Set décisif. L\'occasion de faire basculer le match.' },
-  sp_serve:  { t:'BALLE DE SET', s:'Vous servez pour empocher le set.' },
-  sp_save:   { t:'BALLE DE SET CONTRE VOUS', s:'Il sert pour prendre le set.' },
+  bp_save:   { t:'BALLE DE BREAK À SAUVER', s:'Votre mise en jeu est en danger.', d:'Set décisif. Votre mise en jeu est en danger.' },
+  bp_take:   { t:'BALLE DE BREAK', s:'L\'occasion de prendre le service adverse.', d:'Set décisif. L\'occasion de faire basculer le match.' },
+  sp_serve:  { t:'BALLE DE SET', s:'Vous servez pour empocher le set.', r:'Un point et le set est à vous.' },
+  sp_save:   { t:'BALLE DE SET CONTRE VOUS', s:'Il sert pour prendre le set.', r:'Un point et le set est perdu.' },
   tb:        { t:'TIE-BREAK', s:'Le point qui décide du set.' }
 };
 
@@ -278,6 +279,13 @@ function momentKind(m, bp, sp){
   return null;
 }
 
+function momentSub(m, kind){
+  const T = MOMENT_TITLES[kind];
+  if (T.d && m.setsWon[0] + m.setsWon[1] === (m.setsToWin - 1) * 2) return T.d;
+  if (T.r && m.server !== (kind === 'sp_save' ? 1 : 0)) return T.r;
+  return T.s;
+}
+
 function buildMoment(m, kind){
   const iServe = m.server === 0;
   const base = iServe ? servePointProb(m, 0, true) : 1 - servePointProb(m, 1, true);
@@ -293,7 +301,7 @@ function buildMoment(m, kind){
   return {
     kind, serving: iServe,
     title: MOMENT_TITLES[kind].t,
-    sub: MOMENT_TITLES[kind].s,
+    sub: momentSub(m, kind),
     score: `${m.sets.map(x => x.g.join('-')).join(' ')} ${m.g.join('-')} · ${pointLabel(m)}`,
     options
   };
