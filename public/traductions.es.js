@@ -967,6 +967,26 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "Disponible sur":"Disponible en",
 "Télécharger dans l’":"Descárgalo en el",
 
+/* ── du site vers l'application (appli.js) ── */
+"L'APPLI":"LA APP",
+"Emportez votre carrière":"Llévate tu carrera",
+"Sauvegardez-la ici, puis retrouvez-la dans l'appli avec le même compte.":"Guárdala aquí y recupérala en la app con la misma cuenta.",
+"Continuer sans ma carrière":"Continuar sin mi carrera",
+"Votre carrière est prête":"Tu carrera está lista",
+"Dans l'appli, touchez « Retrouver ma carrière » et connectez-vous avec {f}.":"En la app, toca «Recuperar mi carrera» e inicia sesión con {f}.",
+"TÉLÉCHARGER L'APPLI":"DESCARGAR LA APP",
+"Continuez dans l'appli":"Continúa en la app",
+"Votre carrière vous suit, avec des coups de pouce en plus : rejouer une défaite, doubler une séance.":"Tu carrera te acompaña, con ayudas extra: repetir un partido perdido, doblar un entrenamiento.",
+"Jouez dans l'appli":"Juega en la app",
+"Gratuite, avec des coups de pouce en plus : rejouer une défaite, doubler une séance.":"Gratuita, con ayudas extra: repetir un partido perdido, doblar un entrenamiento.",
+"Deux clics, aucun mot de passe. Nous ne conservons ni votre adresse e-mail, ni votre nom.":"Dos toques, sin contraseña. No guardamos ni tu correo electrónico ni tu nombre.",
+"Retrouver ma carrière":"Recuperar mi carrera",
+"Dans l'appli, une défaite peut se rejouer":"En la app puedes repetir un partido perdido",
+"Et d'autres coups de pouce vous y attendent.":"Y allí te esperan otras ayudas.",
+"Continuez votre carrière dans l'appli":"Continúa tu carrera en la app",
+"Elle vous suit, avec des coups de pouce en plus.":"Te acompaña, con ayudas extra.",
+"Fermer":"Cerrar",
+
 /* ── référencement : présentation de l'accueil ── */
 "home.seo.t":"UN JUEGO DE TENIS GRATIS, DE LOS 16 AÑOS A LA RETIRADA",
 "home.seo":"<b>Vamonos Tennis</b> es un <b>juego de tenis gratis</b> en el que vives toda una carrera de tenista profesional. Este <b>simulador de tenis</b> combina partidos y gestión, como un <b>tennis manager</b>: eliges tus torneos, tu entrenamiento y tu equipo, y luego juegas tus partidos contra 1150 rivales en tierra batida, pista dura y hierba. Apunta al top 100, a los Grand Slams y al número 1 mundial. El juego funciona directamente en el navegador, sin descargas ni registro, y también está disponible como app para <b>Android</b> y <b>iPhone</b>."

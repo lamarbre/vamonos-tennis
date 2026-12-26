@@ -967,6 +967,26 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "Disponible sur":"Jetzt bei",
 "Télécharger dans l’":"Laden im",
 
+/* ── du site vers l'application (appli.js) ── */
+"L'APPLI":"DIE APP",
+"Emportez votre carrière":"Nimm deine Karriere mit",
+"Sauvegardez-la ici, puis retrouvez-la dans l'appli avec le même compte.":"Sichere sie hier und hol sie dir in der App mit demselben Konto zurück.",
+"Continuer sans ma carrière":"Ohne meine Karriere weiter",
+"Votre carrière est prête":"Deine Karriere ist bereit",
+"Dans l'appli, touchez « Retrouver ma carrière » et connectez-vous avec {f}.":"Tippe in der App auf „Meine Karriere holen“ und melde dich mit {f} an.",
+"TÉLÉCHARGER L'APPLI":"APP HERUNTERLADEN",
+"Continuez dans l'appli":"Spiel in der App weiter",
+"Votre carrière vous suit, avec des coups de pouce en plus : rejouer une défaite, doubler une séance.":"Deine Karriere kommt mit, dazu gibt es extra Boosts: Match wiederholen, Training verdoppeln.",
+"Jouez dans l'appli":"Spiel in der App",
+"Gratuite, avec des coups de pouce en plus : rejouer une défaite, doubler une séance.":"Kostenlos, mit extra Boosts: Match wiederholen, Training verdoppeln.",
+"Deux clics, aucun mot de passe. Nous ne conservons ni votre adresse e-mail, ni votre nom.":"Zweimal tippen, kein Passwort. Wir speichern weder deine E-Mail-Adresse noch deinen Namen.",
+"Retrouver ma carrière":"Meine Karriere holen",
+"Dans l'appli, une défaite peut se rejouer":"In der App kannst du ein verlorenes Match wiederholen",
+"Et d'autres coups de pouce vous y attendent.":"Und dort warten noch weitere Boosts auf dich.",
+"Continuez votre carrière dans l'appli":"Führe deine Karriere in der App fort",
+"Elle vous suit, avec des coups de pouce en plus.":"Sie kommt mit, dazu gibt es extra Boosts.",
+"Fermer":"Schließen",
+
 /* ── référencement : présentation de l'accueil ── */
 "home.seo.t":"EIN KOSTENLOSES TENNISSPIEL, VON 16 BIS ZUM RÜCKTRITT",
 "home.seo":"<b>Vamonos Tennis</b> ist ein <b>kostenloses Tennisspiel</b>, in dem du eine ganze Karriere als Tennisprofi erlebst. Dieser <b>Tennis-Simulator</b> verbindet Matches und Management wie ein <b>Tennis-Manager</b>: Du wählst deine Turniere, dein Training und dein Team und spielst deine Matches gegen 1.150 Gegner auf Sand, Hartplatz und Rasen. Ziel: die Top 100, die Grand Slams und Platz 1 der Weltrangliste. Das Spiel läuft direkt im Browser, ohne Download und ohne Anmeldung, und gibt es auch als App für <b>Android</b> und <b>iPhone</b>."

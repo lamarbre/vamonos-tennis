@@ -1053,3 +1053,18 @@ h1.home-mark{ font-size:inherit; font-weight:inherit; line-height:normal; paddin
 .home-guides a:hover{ text-decoration:underline; }
 /* Premier tournoi en carrière complète : la consigne, mise en avant. */
 .panel.guide-1{ border-left:3px solid var(--marque-clair); }
+
+/* ─────────── Du site vers l'application (appli.js) ─────────── */
+.appli-carte{ display:flex; align-items:center; gap:12px; padding:12px 14px; margin:0 0 14px; border-radius:15px; text-decoration:none; color:var(--txt);
+  background:linear-gradient(100deg, rgba(74,200,120,.17), rgba(74,200,120,.05)); border:1px solid rgba(74,200,120,.45); }
+.appli-carte:active{ transform:scale(.985); filter:brightness(1.1); }
+.appli-carte img{ flex:none; width:44px; height:44px; border-radius:10px; }
+.appli-t{ flex:1; min-width:0; }
+.appli-t b{ display:block; font-size:15.5px; line-height:1.25; }
+.appli-t > span{ display:block; font-size:12.5px; line-height:1.4; color:var(--txt2); margin-top:3px; }
+.appli-b{ flex:none; padding:7px 11px; border-radius:999px; background:var(--marque-clair); color:#04140C; font-size:12px; font-weight:700; white-space:nowrap; }
+.appli-rappel{ position:relative; margin:4px 0 14px; }
+.appli-rappel .appli-carte{ margin:0; padding-right:42px; flex-wrap:wrap; }
+.appli-rappel .appli-t{ flex:1 1 180px; }
+.appli-rappel .appli-b{ margin-left:56px; }
+.appli-x{ position:absolute; top:0; right:0; width:44px; height:44px; border:0; background:none; color:var(--txt2); font-size:22px; line-height:1; cursor:pointer; }

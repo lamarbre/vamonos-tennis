@@ -967,6 +967,26 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "Disponible sur":"Disponibile su",
 "Télécharger dans l’":"Scarica su",
 
+/* ── du site vers l'application (appli.js) ── */
+"L'APPLI":"L'APP",
+"Emportez votre carrière":"Porta con te la tua carriera",
+"Sauvegardez-la ici, puis retrouvez-la dans l'appli avec le même compte.":"Salvala qui, poi ritrovala nell'app con lo stesso account.",
+"Continuer sans ma carrière":"Continua senza la mia carriera",
+"Votre carrière est prête":"La tua carriera è pronta",
+"Dans l'appli, touchez « Retrouver ma carrière » et connectez-vous avec {f}.":"Nell'app, tocca «Ritrova la mia carriera» e accedi con {f}.",
+"TÉLÉCHARGER L'APPLI":"SCARICA L'APP",
+"Continuez dans l'appli":"Continua nell'app",
+"Votre carrière vous suit, avec des coups de pouce en plus : rejouer une défaite, doubler une séance.":"La tua carriera ti segue, con aiuti in più: rigiocare una partita persa, raddoppiare un allenamento.",
+"Jouez dans l'appli":"Gioca nell'app",
+"Gratuite, avec des coups de pouce en plus : rejouer une défaite, doubler une séance.":"Gratuita, con aiuti in più: rigiocare una partita persa, raddoppiare un allenamento.",
+"Deux clics, aucun mot de passe. Nous ne conservons ni votre adresse e-mail, ni votre nom.":"Due tocchi, nessuna password. Non conserviamo né il tuo indirizzo e-mail né il tuo nome.",
+"Retrouver ma carrière":"Ritrova la mia carriera",
+"Dans l'appli, une défaite peut se rejouer":"Nell'app puoi rigiocare una partita persa",
+"Et d'autres coups de pouce vous y attendent.":"E lì ti aspettano altri aiuti.",
+"Continuez votre carrière dans l'appli":"Continua la tua carriera nell'app",
+"Elle vous suit, avec des coups de pouce en plus.":"Ti segue, con aiuti in più.",
+"Fermer":"Chiudi",
+
 /* ── référencement : présentation de l'accueil ── */
 "home.seo.t":"UN GIOCO DI TENNIS GRATIS, DAI 16 ANNI AL RITIRO",
 "home.seo":"<b>Vamonos Tennis</b> è un <b>gioco di tennis gratis</b> in cui vivi un'intera carriera da tennista professionista. Questo <b>simulatore di tennis</b> unisce partite e gestione, come un <b>tennis manager</b>: scegli i tuoi tornei, il tuo allenamento e il tuo staff, poi giochi le tue partite contro 1.150 avversari su terra rossa, cemento ed erba. Punta alla top 100, agli Slam e al numero 1 del mondo. Il gioco si avvia direttamente nel browser, senza download né registrazione, ed è disponibile anche come app per <b>Android</b> e <b>iPhone</b>."

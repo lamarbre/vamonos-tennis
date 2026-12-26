@@ -153,7 +153,7 @@ function finPartie(c, comment, score){
   partie = null;
 }
 
-function evt(type, valeur){ envoi('/api/evt', { partie, type, valeur: valeur || '' }); }
+function evt(type, valeur, urgent){ envoi('/api/evt', { partie, type, valeur: valeur || '' }, urgent); }
 
 /* Le sponsor : combien de fois la bannière est vue, combien de fois cliquée.
    C'est ce qui dira si le partenariat paie réellement l'hébergement. */

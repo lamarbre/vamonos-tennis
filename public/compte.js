@@ -50,6 +50,9 @@ const script = src => new Promise((ok, ko) => {
 /* ───────────── Connexion ───────────── */
 function connecter(fournisseur, jeton){
   return poste('/api/connexion', { fournisseur, jeton, joueur: (window.Stats && Stats.id) || '' }).then(r => {
+    // Passer d'un compte à un autre (Apple vers Google, pour l'application Android) : l'état commun
+    // retenu était celui de l'ancien. Le garder ferait remplacer la carrière d'ici par celle, vide, du nouveau.
+    if (lire(CLE_ID) && r.compte && lire(CLE_ID) !== r.compte) oter(CLE_ENV);
     session = r.session; ecrire(CLE, session); ecrire(CLE_F, r.fournisseur); if (r.compte) ecrire(CLE_ID, r.compte);
     if (window.Stats) Stats.evt('compte', (r.nouveau ? 'creation:' : 'connexion:') + r.fournisseur);
     return r;

@@ -686,6 +686,9 @@ function stats(){
     sponsorVu:   un(`SELECT COUNT(*) c FROM evenements WHERE type='sponsor_vu'`).c,
     sponsorClic: un(`SELECT COUNT(*) c FROM evenements WHERE type='sponsor_clic'`).c,
     partages:    un(`SELECT COUNT(*) c FROM evenements WHERE type='partage'`).c,
+    /* Du site vers les applis : « quoi:où:téléphone », des personnes et non des touches (appli.js). */
+    versAppli:   q(`SELECT valeur k, COUNT(DISTINCT joueur_id) n FROM evenements
+                    WHERE type='appli' AND quand > ? GROUP BY k`, now() - 30 * 864e5),
 
     reussite: q(`SELECT
         SUM(CASE WHEN meilleur_rang<=10 THEN 1 ELSE 0 END) top10,
@@ -728,6 +731,22 @@ function moderationHtml(){
   ${masq.length ? `<details style="margin-top:10px"><summary style="cursor:pointer;color:#7C9A8A">${masq.length} joueur(s) masqué(s)</summary>
     <table>${masq.map(r => `<tr><td>${esc(r.h)}</td><td>${new Date(r.quand).toLocaleString('fr-FR')}</td>
       <td>${r.auto ? 'automatique' : 'décidé'}</td><td>${bouton(r.h, 'retablir', 'Rétablir')}</td></tr>`).join('')}</table></details>` : ''}`;
+}
+
+/* Combien voient les boutons vers les applis, combien les touchent, combien vont à la boutique. */
+function versAppliHtml(s){
+  const n = (quoi, lieu, os) => s.versAppli.filter(r => { const [a, b, c] = String(r.k).split(':');
+    return a === quoi && (!lieu || b === lieu) && (!os || c === os); }).reduce((t, r) => t + r.n, 0);
+  const lieux = [['accueil', 'Accueil'], ['defaite', 'Après une défaite'], ['saison', 'Fin de saison'], ['ordinateur', 'Ordinateur (accueil)']];
+  return `<table><tr><th>Où</th><th>Vu</th><th>Bouton touché</th><th>Partis à la boutique</th><th>dont iPhone</th><th>dont Android</th></tr>
+    ${lieux.map(([l, nom]) => { const v = n('vu', l), c = n('clic', l), b = n('boutique', l);
+      return `<tr><td>${nom}</td><td>${l === 'ordinateur' ? '—' : v}</td><td>${l === 'ordinateur' ? '—' : c + (v ? ' · ' + Math.round(c / v * 100) + ' %' : '')}</td>
+        <td><b class="ok">${b}</b></td><td>${n('boutique', l, 'ios')}</td><td>${n('boutique', l, 'android')}</td></tr>`; }).join('')}</table>
+  <div class="grid" style="margin-top:12px">
+    <div class="k"><b>${n('sauve')}</b><span>carrières sauvegardées pour l'appli</span></div>
+    <div class="k"><b>${n('retrouver')}</b><span>« retrouver ma carrière » dans l'appli</span></div>
+    <div class="k"><b>${n('ferme')}</b><span>rappels fermés</span></div>
+  </div>`;
 }
 
 function admin(){
@@ -792,6 +811,9 @@ ${moderationHtml()}
   <div class="k"><b>${ctr} %</b><span>taux de clic</span></div>
   <div class="k"><b>${s.partages}</b><span>partages</span></div>
 </div>
+
+<h2>Du site vers les applis (30 jours, en personnes)</h2>
+${versAppliHtml(s)}
 
 <h2>Parties par jour (30 derniers jours)</h2>
 <div class="jours">${s.parJour.map(r =>

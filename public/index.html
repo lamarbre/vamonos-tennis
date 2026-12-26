@@ -6,8 +6,10 @@
 <title>Vamonos Tennis — Jeu de tennis gratuit : simulateur de carrière</title>
 <meta name="description" content="Jeu de tennis gratuit en ligne : vivez une carrière de joueur pro, de 16 ans à la retraite. 1 150 joueurs, classement mondial, matchs joués jeu par jeu, Grands Chelems. Navigateur, Android et iPhone.">
 <meta name="theme-color" content="#0E2A1E">
-<link rel="icon" type="image/png" href="icone.png?v=69">
-<link rel="apple-touch-icon" href="icone-512.png?v=69">
+<!-- Le bandeau officiel d'Apple, dans Safari sur iPhone et iPad. Il ne s'affiche pas dans l'application. -->
+<meta name="apple-itunes-app" content="app-id=6844173767">
+<link rel="icon" type="image/png" href="icone.png?v=70">
+<link rel="apple-touch-icon" href="icone-512.png?v=70">
 <link rel="canonical" href="https://www.vamonostennis.com/">
 
 <!-- Aperçu au partage. Sans ces balises, un lien envoyé sur WhatsApp, X ou Discord
@@ -44,12 +46,12 @@
   }
   window.__LANGUE=l;
   if(l!=='fr'){
-    document.write('<scr'+'ipt src="traductions.'+l+'.js?v=69"></scr'+'ipt>');
-    document.write('<scr'+'ipt src="traductions2.'+l+'.js?v=69"></scr'+'ipt>');
+    document.write('<scr'+'ipt src="traductions.'+l+'.js?v=70"></scr'+'ipt>');
+    document.write('<scr'+'ipt src="traductions2.'+l+'.js?v=70"></scr'+'ipt>');
   }
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=69">
+<link rel="stylesheet" href="style.css?v=70">
 </head>
 <body>
 <div id="app">
@@ -66,13 +68,14 @@
       <button id="btn-son" type="button" aria-label="Son">🔊</button>
     </div>
     <div class="home-hero">
-      <h1 class="home-mark"><img src="logo.png?v=69" alt="Vamonos Tennis — jeu de tennis gratuit et simulateur de carrière"></h1>
+      <h1 class="home-mark"><img src="logo.png?v=70" alt="Vamonos Tennis — jeu de tennis gratuit et simulateur de carrière"></h1>
       <p class="home-tag" data-tr="home.tag">Un circuit vivant de 1 150 joueurs. Un classement sur 46 semaines glissantes.
         Des matchs joués jeu par jeu.<br><b>De vos 16 ans à la retraite, une semaine après l'autre.</b></p>
     </div>
     <p id="home-serie" class="home-serie"></p>
     <button id="btn-start" class="btn btn-primary" data-tr="COMMENCER UNE CARRIÈRE">COMMENCER UNE CARRIÈRE</button>
     <button id="btn-continue" class="btn btn-ghost hidden" data-tr="REPRENDRE LA CARRIÈRE EN COURS">REPRENDRE LA CARRIÈRE EN COURS</button>
+    <div id="home-appli"></div>
     <div class="home-row">
       <button id="btn-badges" class="btn btn-ghost" data-tr="🏅 Badges">🏅 Badges</button>
       <button id="btn-pantheon" class="btn btn-ghost" data-tr="🏆 Palmarès">🏆 Palmarès</button>
@@ -164,26 +167,27 @@
 
 </div>
 
-<script src="alea.js?v=69"></script>
-<script src="data.js?v=69"></script>
-<script src="events.js?v=69"></script>
-<script src="events2.js?v=69"></script>
-<script src="tour.js?v=69"></script>
-<script src="match.js?v=69"></script>
-<script src="world.js?v=69"></script>
-<script src="career.js?v=69"></script>
-<script src="save.js?v=69"></script>
-<script src="langue.js?v=69"></script>
-<script src="share.js?v=69"></script>
-<script src="suivi.js?v=69"></script>
-<script src="mesure.js?v=69"></script>
-<script src="compte.js?v=69"></script>
-<script src="pub.js?v=69"></script>
-<script src="graphisme.js?v=69"></script>
-<script src="direct.js?v=69"></script>
-<script src="moderation.js?v=69"></script>
-<script src="ligues.js?v=69"></script>
-<script src="game.js?v=69"></script>
-<script src="icones.js?v=69"></script>
+<script src="alea.js?v=70"></script>
+<script src="data.js?v=70"></script>
+<script src="events.js?v=70"></script>
+<script src="events2.js?v=70"></script>
+<script src="tour.js?v=70"></script>
+<script src="match.js?v=70"></script>
+<script src="world.js?v=70"></script>
+<script src="career.js?v=70"></script>
+<script src="save.js?v=70"></script>
+<script src="langue.js?v=70"></script>
+<script src="share.js?v=70"></script>
+<script src="suivi.js?v=70"></script>
+<script src="mesure.js?v=70"></script>
+<script src="compte.js?v=70"></script>
+<script src="pub.js?v=70"></script>
+<script src="appli.js?v=70"></script>
+<script src="graphisme.js?v=70"></script>
+<script src="direct.js?v=70"></script>
+<script src="moderation.js?v=70"></script>
+<script src="ligues.js?v=70"></script>
+<script src="game.js?v=70"></script>
+<script src="icones.js?v=70"></script>
 </body>
 </html>

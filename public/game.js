@@ -124,8 +124,6 @@ const Serie = (() => {
   return { lire, marquer };
 })();
 
-const LIEN_PLAY = 'https://play.google.com/store/apps/details?id=com.vamonostennis.app';
-const LIEN_APPSTORE = 'https://apps.apple.com/app/id6844173767';
 function home(){
   const badges = Store.get('badges', []);
   const pan = Store.get('pantheon', []);
@@ -165,19 +163,18 @@ function home(){
   }
   /* Les liens vers les guides : utiles sur le site, inutiles dans l'application. */
   const hg = document.querySelector('.home-guides'); if (hg) hg.classList.toggle('hidden', !!Pub.natif);
-  /* Sur le site seulement : les applications existent aussi (dans l'appli, ce serait absurde).
-     La boutique de l'appareil passe en premier : App Store sur iPhone et iPad, Google Play ailleurs. */
+  /* Sur téléphone : un seul bouton, vers la bonne boutique, juste sous « Commencer » (appli.js).
+     Sur ordinateur, les deux boutiques, plus bas. Dans l'appli, ce serait absurde. */
+  Appli.accueil();
   const zst = $('home-stores');
   if (zst){
-    const play = `<a class="btn btn-ghost store-lien" href="${LIEN_PLAY}" target="_blank" rel="noopener">
+    const play = `<a class="btn btn-ghost store-lien" href="${Appli.lien('ordinateur', false)}" data-boutique="ordinateur" target="_blank" rel="noopener">
       <span class="store-ico" aria-hidden="true">▶</span><span><small>${TR('Disponible sur')}</small>Google Play</span></a>`;
-    const apple = `<a class="btn btn-ghost store-lien" href="${LIEN_APPSTORE}" target="_blank" rel="noopener">
+    const apple = `<a class="btn btn-ghost store-lien" href="${Appli.lien('ordinateur', true)}" data-boutique="ordinateur" target="_blank" rel="noopener">
       <svg class="store-ico" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
         stroke-width="2.2" stroke-linecap="round"><path d="M12.6 4.5 6.2 15.6M11.4 4.5l6.4 11.1M4.6 13.2h14.8M5.6 18.2l.9-1.6"/></svg>
       <span><small>${TR('Télécharger dans l’')}</small>App Store</span></a>`;
-    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent)
-      || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    zst.innerHTML = Pub.natif ? '' : `<div class="home-row home-stores">${ios ? apple + play : play + apple}</div>`;
+    zst.innerHTML = Pub.natif || Appli.mobile ? '' : `<div class="home-row home-stores">${play + apple}</div>`;
   }
   const zp = $('home-pub');
   if (zp){
@@ -1216,6 +1213,7 @@ function exSeasonEnd(r){
       ${pr.reasons.map(x=>`<div class="scnote">${esc(x)}</div>`).join('')}</div>`;
 
   h += `<button class="btn btn-primary" id="exnext">${TR('SAISON')} ${s.year+1}</button>
+    ${Appli.rappel('saison', s, () => exSeasonEnd(r))}
     <button class="btn btn-ghost" id="detail">📊 ${TR('VOIR MA PROGRESSION')}</button>
     <button class="btn btn-ghost" id="exshare">📣 ${TR('PARTAGER MA SAISON')}</button>
     ${modeSwitchBtn()}
@@ -2265,7 +2263,9 @@ function renderMatch(){
       `<button class="btn ${won?'btn-primary':'btn-ghost'}" id="next">
         ${won ? TR('VICTOIRE — CONTINUER') : TR('DÉFAITE — CONTINUER')}</button>` +
       (!won && !c.defi && !m._rejoue && m._re && Pub.peutRecompense()
-        ? `<button class="btn btn-ghost btn-bonus" id="rejouer">🎬 ${TR('Rejouer ce match')}${bonusSuffixe()}</button>` : '');
+        ? `<button class="btn btn-ghost btn-bonus" id="rejouer">🎬 ${TR('Rejouer ce match')}${bonusSuffixe()}</button>` : '') +
+      // Pas après le tout premier match : le joueur découvre à peine le jeu.
+      (!won && !c.defi && !m.premier ? Appli.rappel('defaite', m, () => { renderMatch(); show('sc-match'); }) : '');
     if ($('rejouer')) $('rejouer').onclick = () => Pub.recompense('rejouer').then(ok => {
       if (!ok) return;
       c.aides = (c.aides || 0) + 1;
@@ -2463,6 +2463,7 @@ function seasonScreen(s){
           <div class="p-meta" style="margin-top:8px">${TR('Personne ne décidera à votre place.')}</div>
         </div>`; })()}
     <button class="btn btn-primary" id="ok">${TR('SAISON')} ${s.year+1}</button>
+    ${Appli.rappel('saison', s, () => seasonScreen(s))}
     ${Career.retirementPressure(c) ? `<button class="btn btn-ghost" id="stop">🎾 ${TR('RACCROCHER LA RAQUETTE')}</button>` : ''}`);
   $('ok').onclick = () => Pub.interstitiel('saison').then(() => (c.me.age > BAL.ageMax || c.flags.wants_retire) ? endCareer() : setTab('week'));
   if ($('stop')) $('stop').onclick = () => {
@@ -2872,6 +2873,7 @@ function choixCarriere(ici, laBas){
   });
 }
 
+const LOGO_APPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.9-.8-3.1-.8-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.200 1.200 9.500.8 1.100 1.700 2.400 3 2.400 1.200 0 1.700-.8 3.100-.8 1.500 0 1.900.8 3.100.8 1.300 0 2.100-1.200 2.900-2.300.900-1.300 1.300-2.600 1.300-2.700-.100 0-2.700-1-2.700-4.100zM14.300 5.800c.6-.8 1.100-1.900 1-3-.900 0-2.100.6-2.800 1.400-.6.7-1.100 1.800-1 2.900 1.100.1 2.100-.5 2.800-1.300z"/></svg>';
 function compteScreen(retour){
   retour = retour || home;
   if (Compte.connecte){
@@ -2904,7 +2906,7 @@ function compteScreen(retour){
       <div class="week-why">${TR('Palmarès, badges, série et carrière en cours : retrouvez tout sur un autre téléphone, ou si votre navigateur efface ses données.')}</div></div>
     <div class="cp-boutons">
       <div id="cp-google" class="cp-google"></div>
-      <button class="cp-apple hidden" id="cp-apple" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.9-.8-3.1-.8-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.200 1.200 9.500.8 1.100 1.700 2.400 3 2.400 1.200 0 1.700-.8 3.100-.8 1.500 0 1.900.8 3.100.8 1.300 0 2.100-1.200 2.900-2.300.900-1.300 1.300-2.600 1.300-2.700-.100 0-2.700-1-2.700-4.100zM14.300 5.800c.6-.8 1.100-1.900 1-3-.900 0-2.100.6-2.800 1.400-.6.7-1.100 1.800-1 2.900 1.100.1 2.100-.5 2.800-1.300z"/></svg><span>${TR('Continuer avec Apple')}</span></button>
+      <button class="cp-apple hidden" id="cp-apple" type="button">${LOGO_APPLE}<span>${TR('Continuer avec Apple')}</span></button>
     </div>
     <div id="cp-msg" class="p-meta"></div>
     <div class="p-meta">${TR('Deux clics, aucun mot de passe. Nous ne conservons ni votre adresse e-mail, ni votre nom : seulement de quoi reconnaître votre compte. Vous pouvez le supprimer à tout moment depuis cet écran.')}

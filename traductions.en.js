@@ -967,6 +967,26 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "Disponible sur":"Get it on",
 "Télécharger dans l’":"Download on the",
 
+/* ── du site vers l'application (appli.js) ── */
+"L'APPLI":"THE APP",
+"Emportez votre carrière":"Take your career with you",
+"Sauvegardez-la ici, puis retrouvez-la dans l'appli avec le même compte.":"Save it here, then pick it up in the app with the same account.",
+"Continuer sans ma carrière":"Continue without my career",
+"Votre carrière est prête":"Your career is ready",
+"Dans l'appli, touchez « Retrouver ma carrière » et connectez-vous avec {f}.":"In the app, tap “Find my career” and sign in with {f}.",
+"TÉLÉCHARGER L'APPLI":"DOWNLOAD THE APP",
+"Continuez dans l'appli":"Carry on in the app",
+"Votre carrière vous suit, avec des coups de pouce en plus : rejouer une défaite, doubler une séance.":"Your career comes with you, plus extra boosts: replay a defeat, double a training session.",
+"Jouez dans l'appli":"Play in the app",
+"Gratuite, avec des coups de pouce en plus : rejouer une défaite, doubler une séance.":"Free, with extra boosts: replay a defeat, double a training session.",
+"Deux clics, aucun mot de passe. Nous ne conservons ni votre adresse e-mail, ni votre nom.":"Two taps, no password. We keep neither your email address nor your name.",
+"Retrouver ma carrière":"Find my career",
+"Dans l'appli, une défaite peut se rejouer":"In the app, you can replay a defeat",
+"Et d'autres coups de pouce vous y attendent.":"And other boosts are waiting for you there.",
+"Continuez votre carrière dans l'appli":"Continue your career in the app",
+"Elle vous suit, avec des coups de pouce en plus.":"It comes with you, plus extra boosts.",
+"Fermer":"Close",
+
 /* ── référencement : présentation de l'accueil ── */
 "home.seo.t":"A FREE TENNIS GAME, FROM AGE 16 TO RETIREMENT",
 "home.seo":"<b>Vamonos Tennis</b> is a <b>free tennis game</b> where you live a whole career as a professional player. This <b>tennis simulator</b> blends matches and management, like a <b>tennis manager</b>: you choose your tournaments, your training and your team, then play your matches against 1,150 opponents on clay, hard courts and grass. Aim for the top 100, the Grand Slams and the world number 1 spot. The game runs right in your browser, with no download and no sign-up, and is also available as an <b>Android</b> and <b>iPhone</b> app."

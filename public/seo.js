@@ -118,6 +118,7 @@ ${autres.map(k => `<link rel="alternate" hreflang="${k}" href="${urlPage(k, C[k]
 ${C.en && C.en.pages[id] ? `<link rel="alternate" hreflang="x-default" href="${urlPage('en', C.en.pages[id])}">` : ''}
 <link rel="icon" type="image/png" href="/icone.png">
 <meta name="theme-color" content="#0E2A1E">
+<meta name="apple-itunes-app" content="app-id=6844173767">
 <meta property="og:type" content="${GUIDES.includes(id) ? 'article' : 'website'}">
 <meta property="og:site_name" content="Vamonos Tennis">
 <meta property="og:locale" content="${TEXTES[l].locale}">
