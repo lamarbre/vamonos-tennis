@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0E2A1E">
 <!-- Le bandeau officiel d'Apple, dans Safari sur iPhone et iPad. Il ne s'affiche pas dans l'application. -->
 <meta name="apple-itunes-app" content="app-id=6844173767">
-<link rel="icon" type="image/png" href="icone.png?v=72">
-<link rel="apple-touch-icon" href="icone-512.png?v=72">
+<link rel="icon" type="image/png" href="icone.png?v=73">
+<link rel="apple-touch-icon" href="icone-512.png?v=73">
 <link rel="canonical" href="https://www.vamonostennis.com/">
 
 <!-- Aperçu au partage. Sans ces balises, un lien envoyé sur WhatsApp, X ou Discord
@@ -46,12 +46,30 @@
   }
   window.__LANGUE=l;
   if(l!=='fr'){
-    document.write('<scr'+'ipt src="traductions.'+l+'.js?v=72"></scr'+'ipt>');
-    document.write('<scr'+'ipt src="traductions2.'+l+'.js?v=72"></scr'+'ipt>');
+    document.write('<scr'+'ipt src="traductions.'+l+'.js?v=73"></scr'+'ipt>');
+    document.write('<scr'+'ipt src="traductions2.'+l+'.js?v=73"></scr'+'ipt>');
   }
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=72">
+<script>
+/* Un nouveau visiteur (ni carrière, ni défi joué, ni compte sur cet appareil) a son propre
+   accueil, réduit à l'essentiel (appli.js). Décidé ici, avant l'affichage : la page n'apparaît pas pour changer ensuite. */
+window.__NOUVEAU=function(){
+  if(window.ReactNativeWebView || /VamonosApp/.test(navigator.userAgent)) return false;
+  try{
+    var L=localStorage, o=JSON.parse(L.getItem('matchpoint_v2')||'{}')||{};
+    if(L.getItem('matchpoint_save_v1') || L.getItem('vamonos_session') || (o.pantheon||[]).length || (o.badges||[]).length) return false;
+    if(sessionStorage.getItem('vamonos_ligue_vue')) return false;      // invité dans une ligue
+    for(var i=0;i<L.length;i++) if(String(L.key(i)).indexOf('vamonos_defi_')===0) return false;
+  }catch(e){}
+  return true;
+};
+if(window.__NOUVEAU()) document.documentElement.classList.add('neuf');
+/* Sur un téléphone, le jeu se joue dans l'application : pas de bouton « navigateur » (appli.js). */
+if(/iPhone|iPod|Android.*Mobile/i.test(navigator.userAgent) && !window.ReactNativeWebView && !/VamonosApp/.test(navigator.userAgent))
+  document.documentElement.classList.add('tel');
+</script>
+<link rel="stylesheet" href="style.css?v=73">
 </head>
 <body>
 <div id="app">
@@ -68,14 +86,16 @@
       <button id="btn-son" type="button" aria-label="Son">🔊</button>
     </div>
     <div class="home-hero">
-      <h1 class="home-mark"><img src="logo.png?v=72" alt="Vamonos Tennis — jeu de tennis gratuit et simulateur de carrière"></h1>
+      <h1 class="home-mark"><img src="logo.png?v=73" alt="Vamonos Tennis — jeu de tennis gratuit et simulateur de carrière"></h1>
       <p class="home-tag" data-tr="home.tag">Un circuit vivant de 1 150 joueurs. Un classement sur 46 semaines glissantes.
         Des matchs joués jeu par jeu.<br><b>De vos 16 ans à la retraite, une semaine après l'autre.</b></p>
+      <p class="neuf-phrase" data-tr="neuf.phrase">Créez votre joueur à 16 ans.<br><b>Devenez numéro 1 mondial.</b></p>
     </div>
     <p id="home-serie" class="home-serie"></p>
     <button id="btn-start" class="btn btn-primary" data-tr="COMMENCER UNE CARRIÈRE">COMMENCER UNE CARRIÈRE</button>
     <button id="btn-continue" class="btn btn-ghost hidden" data-tr="REPRENDRE LA CARRIÈRE EN COURS">REPRENDRE LA CARRIÈRE EN COURS</button>
     <div id="home-appli"></div>
+    <p class="neuf-bas"><span data-tr="Gratuit, sans inscription">Gratuit, sans inscription</span> · <button id="btn-deja" type="button" data-tr="J'ai déjà une carrière">J'ai déjà une carrière</button></p>
     <div class="home-row">
       <button id="btn-badges" class="btn btn-ghost" data-tr="🏅 Badges">🏅 Badges</button>
       <button id="btn-pantheon" class="btn btn-ghost" data-tr="🏆 Palmarès">🏆 Palmarès</button>
@@ -107,8 +127,8 @@
         toute une carrière de joueur professionnel. Ce <b>simulateur de tennis</b> mêle matchs et gestion, comme un
         <b>tennis manager</b> : vous choisissez vos tournois, votre entraînement et votre équipe, puis vous jouez vos
         matchs face à 1 150 adversaires, sur terre battue, dur et gazon. Visez le top 100, les Grands Chelems et la
-        place de numéro 1 mondial. Le jeu se lance directement dans le navigateur, sans téléchargement ni inscription,
-        et existe aussi en application <b>Android</b> et <b>iPhone</b>.</div>
+        place de numéro 1 mondial. Sur ordinateur, le jeu se lance directement dans le navigateur, sans téléchargement
+        ni inscription ; sur téléphone, il se joue dans l'application gratuite <b>Android</b> ou <b>iPhone</b>.</div>
     </div>
     <p class="home-meta"></p>
     <p class="home-legal"><a href="legal.html" data-tr="Mentions légales et confidentialité">Mentions légales et confidentialité</a></p>
@@ -167,27 +187,27 @@
 
 </div>
 
-<script src="alea.js?v=72"></script>
-<script src="data.js?v=72"></script>
-<script src="events.js?v=72"></script>
-<script src="events2.js?v=72"></script>
-<script src="tour.js?v=72"></script>
-<script src="match.js?v=72"></script>
-<script src="world.js?v=72"></script>
-<script src="career.js?v=72"></script>
-<script src="save.js?v=72"></script>
-<script src="langue.js?v=72"></script>
-<script src="share.js?v=72"></script>
-<script src="suivi.js?v=72"></script>
-<script src="mesure.js?v=72"></script>
-<script src="compte.js?v=72"></script>
-<script src="pub.js?v=72"></script>
-<script src="appli.js?v=72"></script>
-<script src="graphisme.js?v=72"></script>
-<script src="direct.js?v=72"></script>
-<script src="moderation.js?v=72"></script>
-<script src="ligues.js?v=72"></script>
-<script src="game.js?v=72"></script>
-<script src="icones.js?v=72"></script>
+<script src="alea.js?v=73"></script>
+<script src="data.js?v=73"></script>
+<script src="events.js?v=73"></script>
+<script src="events2.js?v=73"></script>
+<script src="tour.js?v=73"></script>
+<script src="match.js?v=73"></script>
+<script src="world.js?v=73"></script>
+<script src="career.js?v=73"></script>
+<script src="save.js?v=73"></script>
+<script src="langue.js?v=73"></script>
+<script src="share.js?v=73"></script>
+<script src="suivi.js?v=73"></script>
+<script src="mesure.js?v=73"></script>
+<script src="compte.js?v=73"></script>
+<script src="pub.js?v=73"></script>
+<script src="appli.js?v=73"></script>
+<script src="graphisme.js?v=73"></script>
+<script src="direct.js?v=73"></script>
+<script src="moderation.js?v=73"></script>
+<script src="ligues.js?v=73"></script>
+<script src="game.js?v=73"></script>
+<script src="icones.js?v=73"></script>
 </body>
 </html>

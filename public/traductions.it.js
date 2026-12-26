@@ -996,7 +996,14 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "Elle vous suit, avec des coups de pouce en plus.":"Ti segue, con aiuti in più.",
 "Fermer":"Chiudi",
 
+/* ── accueil d'une première visite ── */
+"neuf.phrase":"Inizia la tua carriera a 16 anni.<br><b>Diventa numero 1 del mondo.</b>",
+"Gratuit, sans inscription":"Gratis, senza registrazione",
+"J'ai déjà une carrière":"Ho già una carriera",
+"Vous avez déjà joué sur un autre téléphone ou un autre navigateur ?":"Hai già giocato su un altro telefono o in un altro browser?",
+"AVEC MON COMPTE":"CON IL MIO ACCOUNT",
+
 /* ── référencement : présentation de l'accueil ── */
 "home.seo.t":"UN GIOCO DI TENNIS GRATIS, DAI 16 ANNI AL RITIRO",
-"home.seo":"<b>Vamonos Tennis</b> è un <b>gioco di tennis gratis</b> in cui vivi un'intera carriera da tennista professionista. Questo <b>simulatore di tennis</b> unisce partite e gestione, come un <b>tennis manager</b>: scegli i tuoi tornei, il tuo allenamento e il tuo staff, poi giochi le tue partite contro 1.150 avversari su terra rossa, cemento ed erba. Punta alla top 100, agli Slam e al numero 1 del mondo. Il gioco si avvia direttamente nel browser, senza download né registrazione, ed è disponibile anche come app per <b>Android</b> e <b>iPhone</b>."
+"home.seo":"<b>Vamonos Tennis</b> è un <b>gioco di tennis gratis</b> in cui vivi un'intera carriera da tennista professionista. Questo <b>simulatore di tennis</b> unisce partite e gestione, come un <b>tennis manager</b>: scegli i tuoi tornei, il tuo allenamento e il tuo staff, poi giochi le tue partite contro 1.150 avversari su terra rossa, cemento ed erba. Punta alla top 100, agli Slam e al numero 1 del mondo. Su computer il gioco si avvia direttamente nel browser, senza download né registrazione; sul telefono si gioca con l'app gratuita per <b>Android</b> o <b>iPhone</b>."
 });

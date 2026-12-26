@@ -206,27 +206,14 @@ function home(){
      ne peut rien retenir — le pire scénario est de découvrir la perte après coup. */
   const zone = $('home-io');
   if (zone){
+    zone.classList.toggle('alerte', !Save.storageOk());
     zone.innerHTML = Save.storageOk()
       ? `<button class="btn btn-ghost" id="btn-import">📂 ${TR('REPRENDRE DEPUIS UN FICHIER')}</button>`
       : `<div class="panel" style="border-left:3px solid var(--bad)">
            <div class="r-t">⚠️ ${TR('Ce navigateur ne peut pas enregistrer votre partie')}</div>
            <div class="r-s">${TR('Navigation privée, stockage désactivé, ou page ouverte depuis un fichier local. Vous pouvez jouer, mais rien ne sera conservé en fermant l\'onglet.')}</div></div>
          <button class="btn btn-ghost" id="btn-import">📂 ${TR('REPRENDRE DEPUIS UN FICHIER')}</button>`;
-    $('btn-import').onclick = () => {
-      const inp = document.createElement('input');
-      inp.type = 'file'; inp.accept = '.mpsave,application/json,.json';
-      inp.onchange = () => {
-        const f = inp.files && inp.files[0]; if (!f) return;
-        const fr = new FileReader();
-        fr.onload = () => {
-          const res = Save.importText(String(fr.result));
-          if (typeof res === 'string'){ alert(res); return; }
-          home();
-        };
-        fr.readAsText(f);
-      };
-      inp.click();
-    };
+    $('btn-import').onclick = importerCarriere;
   }
   if (window.Stats){ Stats.bonjour(); }
   rappels(se, !!defiFait);
@@ -234,6 +221,23 @@ function home(){
   const invitation = window.Ligues && Ligues.invitationEnAttente();
   if (invitation) return Ligues.ecran(null, home, invitation);
   show('sc-home');
+}
+
+/* Reprendre une carrière enregistrée dans un fichier. */
+function importerCarriere(){
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = '.mpsave,application/json,.json';
+  inp.onchange = () => {
+    const f = inp.files && inp.files[0]; if (!f) return;
+    const fr = new FileReader();
+    fr.onload = () => {
+      const res = Save.importText(String(fr.result));
+      if (typeof res === 'string'){ alert(res); return; }
+      home();
+    };
+    fr.readAsText(f);
+  };
+  inp.click();
 }
 
 /* ══════════════════ CRÉATION ══════════════════ */

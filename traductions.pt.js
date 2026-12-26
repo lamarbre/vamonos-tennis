@@ -996,7 +996,14 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "Elle vous suit, avec des coups de pouce en plus.":"Ela vai com você, com ajudas a mais.",
 "Fermer":"Fechar",
 
+/* ── accueil d'une première visite ── */
+"neuf.phrase":"Comece sua carreira aos 16 anos.<br><b>Vire o número 1 do mundo.</b>",
+"Gratuit, sans inscription":"Grátis, sem cadastro",
+"J'ai déjà une carrière":"Já tenho uma carreira",
+"Vous avez déjà joué sur un autre téléphone ou un autre navigateur ?":"Já jogou em outro celular ou em outro navegador?",
+"AVEC MON COMPTE":"COM MINHA CONTA",
+
 /* ── référencement : présentation de l'accueil ── */
 "home.seo.t":"UM JOGO DE TÊNIS GRÁTIS, DOS 16 ANOS À APOSENTADORIA",
-"home.seo":"<b>Vamonos Tennis</b> é um <b>jogo de tênis grátis</b> em que você vive uma carreira inteira de tenista profissional. Este <b>simulador de tênis</b> mistura partidas e gestão, como um <b>tennis manager</b>: você escolhe seus torneios, seu treino e sua equipe, e depois joga suas partidas contra 1.150 adversários no saibro, na quadra dura e na grama. Mire no top 100, nos Grand Slams e no número 1 do mundo. O jogo roda direto no navegador, sem download nem cadastro, e também está disponível como app para <b>Android</b> e <b>iPhone</b>."
+"home.seo":"<b>Vamonos Tennis</b> é um <b>jogo de tênis grátis</b> em que você vive uma carreira inteira de tenista profissional. Este <b>simulador de tênis</b> mistura partidas e gestão, como um <b>tennis manager</b>: você escolhe seus torneios, seu treino e sua equipe, e depois joga suas partidas contra 1.150 adversários no saibro, na quadra dura e na grama. Mire no top 100, nos Grand Slams e no número 1 do mundo. No computador, o jogo roda direto no navegador, sem download nem cadastro; no celular, você joga no aplicativo gratuito para <b>Android</b> ou <b>iPhone</b>."
 });

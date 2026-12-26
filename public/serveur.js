@@ -6,7 +6,7 @@
    Lancer :  node serveur.js [port]
    Admin  :  http://localhost:8124/admin   (mot de passe : voir ADMIN_MDP)
    ═══════════════════════════════════════════════════════════════════════════ */
-const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
+const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto'), zlib = require('zlib');
 const { DatabaseSync } = require('node:sqlite');
 const SEO = require('./seo');
 
@@ -987,6 +987,17 @@ function autorise(req){
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
+/* Le jeu pèse 1 Mo de texte, trois fois moins une fois compressé : c'est l'attente d'une
+   première visite au téléphone. Chaque fichier n'est compressé qu'une fois. */
+const comprimes = new Map();
+function compresse(f, data){
+  const c = comprimes.get(f);
+  if (c && c.source.equals(data)) return c.gz;
+  const gz = zlib.gzipSync(data);
+  comprimes.set(f, { source: data, gz });
+  return gz;
+}
+
 http.createServer((req, res) => {
   const url = decodeURIComponent(req.url.split('?')[0]);
 
@@ -1069,10 +1080,15 @@ http.createServer((req, res) => {
   fs.readFile(f, (err, data) => {
     if (err){ res.writeHead(404, { 'Content-Type':'text/plain; charset=utf-8' })
                  .end('Introuvable : ' + rel); return; }
-    res.writeHead(200, {
-      'Content-Type': MIME[path.extname(f).toLowerCase()] || 'application/octet-stream',
-      'Cache-Control': 'no-cache'
-    });
+    const type = MIME[path.extname(f).toLowerCase()] || 'application/octet-stream';
+    const tetes = { 'Content-Type': type, 'Cache-Control': 'no-cache' };
+    if (/^(text|application\/(json|xml))/.test(type) && data.length > 1024){
+      tetes.Vary = 'Accept-Encoding';
+      if (/\bgzip\b/.test(req.headers['accept-encoding'] || '')){
+        tetes['Content-Encoding'] = 'gzip'; data = compresse(f, data);
+      }
+    }
+    res.writeHead(200, tetes);
     res.end(data);
   });
 }).listen(PORT, () => {

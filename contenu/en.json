@@ -41,7 +41,7 @@
       ],
       "faq": [
         { "q": "Is Vamonos Tennis really a tennis manager game?", "a": "Yes. Instead of a club, you manage one player's entire career: schedule, training, staff, money, body and match tactics, from age 16 all the way to retirement." },
-        { "q": "Is it free to play?", "a": "Yes. On the website it's free with no ads, no download and no account. The Android app is free with ads, and a one-time <b>No ads</b> purchase removes the forced ads. The iPhone app is available on the App Store." },
+        { "q": "Is it free to play?", "a": "Yes. On a computer, in your browser, it's free with no ads, no download and no account. The Android app is free with ads, and a one-time <b>No ads</b> purchase removes the forced ads. The iPhone app is available on the App Store." },
         { "q": "Can I play on the women's tour?", "a": "Yes. You choose the men's tour, where Grand Slam matches are best of five sets, or the women's tour, where they are best of three." },
         { "q": "Do I need to create an account?", "a": "No. An account is optional (sign in with Apple or Google) and only used to save your progress online and pick it up on several devices." },
         { "q": "How long does a career take?", "a": "About twenty seasons: 10 to 15 minutes in Express mode, several hours in full career mode." }
@@ -90,11 +90,11 @@
       "description": "Play a free tennis game online, right in your browser: no download, no account, no ads. Build a pro career from age 16 to world No. 1 in Vamonos Tennis.",
       "h1": "A Free Tennis Game You Can Play Online, No Download",
       "nav": "Free online tennis game",
-      "intro": "<p>Vamonos Tennis is a <b>free tennis game</b> you play straight in your browser at www.vamonostennis.com. No download, no sign-up, and no ads on the website. Open the page, create your player and start a pro career at 16. Climb from small ITF events to the Grand Slams, manage your body and your bank account, and see how high you can go.</p>",
+      "intro": "<p>Vamonos Tennis is a <b>free tennis game</b> you play straight in your browser at www.vamonostennis.com. On a computer: no download, no sign-up and no ads. On your phone: a free app. Create your player and start a pro career at 16. Climb from small ITF events to the Grand Slams, manage your body and your bank account, and see how high you can go.</p>",
       "sections": [
         {
           "h2": "A free online tennis game, right in your browser",
-          "html": "<p>There's nothing to install. The browser version runs on the website, so you can start a career on a laptop during lunch or in your phone's browser on the couch. You don't need an account either: just play. If you want to keep your progress across devices, you can sign in with Apple or Google, but that's entirely optional.</p><p>It's a career game, not an arcade one. You make the calls that shape a pro's life: which tournaments to enter, what to train, who to hire, when to rest, and how to play the big points.</p>"
+          "html": "<p>On a computer, there's nothing to install: the browser version runs on the website, so you can start a career on your laptop during lunch. On your phone, you play in the free Android or iPhone app. You don't need an account either: just play. If you want to keep your progress across devices, you can sign in with Apple or Google, but that's entirely optional.</p><p>It's a career game, not an arcade one. You make the calls that shape a pro's life: which tournaments to enter, what to train, who to hire, when to rest, and how to play the big points.</p>"
         },
         {
           "h2": "Everything is included for free",
@@ -115,9 +115,9 @@
       ],
       "faq": [
         { "q": "Is Vamonos Tennis really free?", "a": "Yes. The browser version is completely free, with no ads. The Android app is free with ads, and an optional one-time purchase removes them." },
-        { "q": "Do I have to download anything?", "a": "No. You can play directly in your browser at www.vamonostennis.com. The Android and iPhone apps are there if you prefer them." },
+        { "q": "Do I have to download anything?", "a": "Not on a computer: you play directly in your browser at www.vamonostennis.com. On your phone, you play in the free Android or iPhone app." },
         { "q": "Do I need to sign up?", "a": "No account is required. Signing in with Apple or Google is optional and only used to save your progress online and continue on another device." },
-        { "q": "Does it work on mobile?", "a": "Yes. You can play in your phone's browser, download the free Android app from Google Play, or get the free iPhone app from the App Store." },
+        { "q": "Does it work on mobile?", "a": "Yes. Download the free Android app from Google Play or the free iPhone app from the App Store." },
         { "q": "Are there ads?", "a": "Not on the website. The mobile apps show ads, and a one-time <b>No ads</b> purchase removes the forced ones." }
       ]
     },
@@ -274,10 +274,10 @@
       "intro": "<p>Everything you need to know before starting your pro career in <b>Vamonos Tennis</b>: price, accounts, saves, platforms, game modes and how to compete with other players.</p>",
       "sections": [],
       "faq": [
-        { "q": "Is Vamonos Tennis free?", "a": "Yes. The browser version at www.vamonostennis.com is free, with no download, no account and no ads. The mobile apps are free with ads." },
+        { "q": "Is Vamonos Tennis free?", "a": "Yes. The browser version for computers, at www.vamonostennis.com, is free, with no download, no account and no ads. The mobile apps are free with ads." },
         { "q": "Do I need an account to play?", "a": "No. You can start playing right away. An account is optional." },
         { "q": "How does saving work?", "a": "If you sign in with Apple or Google, your progress is saved online so you can pick it up on several devices. Signing in is optional and used only for that." },
-        { "q": "Which platforms can I play on?", "a": "In any web browser on the website, on Android through Google Play, and on iPhone through the App Store." },
+        { "q": "Which platforms can I play on?", "a": "On a computer in any web browser, on Android through Google Play, and on iPhone through the App Store." },
         { "q": "Which languages are available?", "a": "English, French, Spanish, German, Italian and Portuguese." },
         { "q": "How long does a career last?", "a": "A career runs from age 16 to retirement, about twenty seasons. In Express mode that takes 10 to 15 minutes; in full career mode, several hours." },
         { "q": "What is the daily challenge?", "a": "Every day, everyone gets the same player and the same tour, and results go on that day's leaderboard." },

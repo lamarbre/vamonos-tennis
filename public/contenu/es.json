@@ -42,7 +42,7 @@
       "faq": [
         {
           "q": "¿Vamonos Tennis es un tennis manager gratis?",
-          "a": "Sí. En la web se juega gratis en el navegador, sin descargas, sin cuenta y sin anuncios. Las apps de Android e iPhone también son gratuitas, con anuncios que puedes quitar con una compra única."
+          "a": "Sí. En el ordenador se juega gratis en el navegador, sin descargas, sin cuenta y sin anuncios. Las apps de Android e iPhone también son gratuitas, con anuncios que puedes quitar con una compra única."
         },
         {
           "q": "¿Gestiono un club o un jugador?",
@@ -106,7 +106,7 @@
         },
         {
           "q": "¿Se puede jugar desde el móvil?",
-          "a": "Sí. Puedes jugar en el navegador del teléfono o del ordenador, y también hay apps para Android y para iPhone."
+          "a": "Sí, con la app gratuita para Android o para iPhone. En el ordenador se juega directamente en el navegador."
         },
         {
           "q": "¿Hay multijugador?",
@@ -120,15 +120,15 @@
       "description": "Juego de tenis gratis y online: juega en el navegador sin descargar nada, sin cuenta y sin anuncios. Crea tu jugador y llega al número 1 mundial.",
       "h1": "Juego de tenis gratis: juega online y sin descargar",
       "nav": "Juego de tenis gratis",
-      "intro": "<p>¿Quieres un <strong>juego de tenis gratis</strong> al que puedas jugar ahora mismo? Abre Vamonos Tennis en tu navegador y en unos segundos estarás creando a tu jugador. Sin instalaciones, sin registro y sin anuncios en la web. Solo tú, tu raqueta y una carrera entera por delante.</p>",
+      "intro": "<p>¿Quieres un <strong>juego de tenis gratis</strong> al que puedas jugar ahora mismo? Abre Vamonos Tennis en tu navegador y en unos segundos estarás creando a tu jugador. En el ordenador, sin instalaciones, sin registro y sin anuncios; en el móvil, con la app gratuita. Solo tú, tu raqueta y una carrera entera por delante.</p>",
       "sections": [
         {
           "h2": "Un juego de tenis gratis de verdad",
-          "html": "<p>En <b>www.vamonostennis.com</b> el juego es completamente gratuito: no hay que descargar nada, no hace falta crear una cuenta y no verás publicidad. Entras, eliges el nombre de tu jugador y empiezas tu carrera.</p><p>Si prefieres una app, Vamonos Tennis también está en <b>Android (Google Play)</b> y en <b>iPhone (App Store)</b>. Las apps son gratuitas con anuncios, y una <b>compra única \"Sin anuncios\"</b> elimina los anuncios obligatorios para siempre.</p>"
+          "html": "<p>En <b>www.vamonostennis.com</b> el juego es completamente gratuito: en el ordenador no hay que descargar nada, no hace falta crear una cuenta y no verás publicidad. Entras, eliges el nombre de tu jugador y empiezas tu carrera.</p><p>En el móvil, Vamonos Tennis está en <b>Android (Google Play)</b> y en <b>iPhone (App Store)</b>. Las apps son gratuitas con anuncios, y una <b>compra única \"Sin anuncios\"</b> elimina los anuncios obligatorios para siempre.</p>"
         },
         {
           "h2": "Juego de tenis online en tu navegador, sin descargar",
-          "html": "<p>Funciona en el navegador del ordenador, de la tablet o del teléfono. Ideal para una partida rápida en el descanso o para una sesión larga por la noche. Y si quieres seguir tu carrera en otro dispositivo, puedes iniciar sesión con Apple o Google para guardar tu progreso en línea. La cuenta es opcional: solo sirve para eso.</p><p>El juego está disponible en español, inglés, francés, alemán, italiano y portugués.</p>"
+          "html": "<p>Funciona en el navegador del ordenador o de la tablet; en el teléfono, se juega con la app gratuita. Ideal para una partida rápida en el descanso o para una sesión larga por la noche. Y si quieres seguir tu carrera en otro dispositivo, puedes iniciar sesión con Apple o Google para guardar tu progreso en línea. La cuenta es opcional: solo sirve para eso.</p><p>El juego está disponible en español, inglés, francés, alemán, italiano y portugués.</p>"
         },
         {
           "h2": "Qué te espera en este juego de tenis online",
@@ -150,7 +150,7 @@
         },
         {
           "q": "¿Tengo que descargar algo?",
-          "a": "No. En la web juegas directamente en el navegador, sin descargar ni instalar nada."
+          "a": "En el ordenador, no: juegas directamente en el navegador, sin descargar ni instalar nada. En el móvil, se juega con la app gratuita para Android o iPhone."
         },
         {
           "q": "¿Necesito crear una cuenta?",
@@ -158,7 +158,7 @@
         },
         {
           "q": "¿Puedo jugar en el móvil?",
-          "a": "Sí, en el navegador del teléfono o con la app de Android. La app de iPhone ya está disponible en la App Store."
+          "a": "Sí, con la app gratuita para Android (Google Play) o para iPhone (App Store)."
         },
         {
           "q": "¿Puedo jugar con amigos?",
@@ -365,7 +365,7 @@
       "faq": [
         {
           "q": "¿Vamonos Tennis es gratis?",
-          "a": "Sí. En la web se juega gratis en el navegador, sin descargas, sin cuenta y sin anuncios. Las apps de Android e iPhone también son gratuitas."
+          "a": "Sí. En el ordenador se juega gratis en el navegador, sin descargas, sin cuenta y sin anuncios. Las apps de Android e iPhone también son gratuitas."
         },
         {
           "q": "¿Necesito una cuenta para jugar?",
@@ -377,7 +377,7 @@
         },
         {
           "q": "¿En qué plataformas está disponible?",
-          "a": "En el navegador de cualquier dispositivo en www.vamonostennis.com, en Android (Google Play) y en iPhone (App Store)."
+          "a": "En el navegador del ordenador (www.vamonostennis.com), en Android (Google Play) y en iPhone (App Store)."
         },
         {
           "q": "¿En qué idiomas está el juego?",

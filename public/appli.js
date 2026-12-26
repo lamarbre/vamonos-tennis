@@ -1,7 +1,8 @@
 /* ═══════════════════════ DU SITE VERS L'APPLICATION ═══════════════════════
-   Sur téléphone, le grand bouton vert de l'accueil mène à la boutique. Jouer dans le
-   navigateur reste possible, juste en dessous et en plus discret : rien ne recouvre l'écran
-   (Google pénalise les pages qui cachent leur contenu, et un joueur bloqué s'en va).
+   Sur téléphone, on joue dans l'application : le grand bouton vert de l'accueil mène à la
+   boutique, et il n'y a pas de bouton pour jouer dans le navigateur. Seul celui qui a déjà une
+   carrière dans son navigateur garde « Reprendre » : il la perdrait. Sur tablette, où
+   l'application n'est pas faite pour l'écran, le navigateur reste proposé juste en dessous.
 
    Quatre choses, sur le site seulement :
    - le bouton principal de l'accueil, vers la boutique du téléphone ;
@@ -24,6 +25,9 @@ const boutique = ios ? 'App Store' : 'Google Play';
 /* Sur le site, avec un téléphone ou une tablette. Le mode test des publicités se fait
    passer pour l'application : on n'y propose donc rien. */
 const proposer = () => !Pub.actif && (ios || android);
+/* Au téléphone, « Commencer » et « Jouer dans le navigateur » disparaissent (classe « tel »,
+   posée dès l'en-tête de la page pour que le bouton n'apparaisse pas un instant). */
+const telephone = () => proposer() && !tablette;
 
 /* Google Play garde la trace du bouton d'où vient l'installation (Play Console,
    « Acquisition ») : le lien ne porte que le nom de l'écran, rien sur le joueur. */
@@ -122,6 +126,9 @@ function carte(lieu, titre, detail){
 }
 function accueil(){
   const z = $('home-appli'); if (!z) return;
+  document.documentElement.classList.toggle('tel', telephone());
+  document.documentElement.classList.toggle('neuf', nouveau());
+  $('btn-deja').onclick = dejaJoue;
   if (Pub.actif){ z.innerHTML = dansAppli(); brancherAppli(); return; }
   if (!proposer()){ z.innerHTML = ''; return; }
   const suite = aEmporter(), bs = $('btn-start');
@@ -138,6 +145,22 @@ function accueil(){
   bs.dataset.tr = Save.peek() ? 'COMMENCER UNE CARRIÈRE' : 'JOUER DANS LE NAVIGATEUR';
   bs.textContent = TR(bs.dataset.tr);
   vu('accueil');
+}
+
+/* ───────────── Une première visite ─────────────
+   Celui qui n'a encore rien joué ne voit que l'essentiel : une phrase, le bouton pour jouer et
+   « J'ai déjà une carrière ». Les badges, le palmarès ou le défi du jour ne lui servent à rien
+   encore. Qui est nouveau se décide dans l'en-tête de la page (window.__NOUVEAU). */
+const nouveau = () => !Pub.actif && !!window.__NOUVEAU && window.__NOUVEAU();
+function dejaJoue(){
+  fullScreen(`<div class="week-hero"><div class="week-when">${TR('Retrouver ma carrière')}</div>
+      <div class="week-why" style="margin-top:8px">${TR('Vous avez déjà joué sur un autre téléphone ou un autre navigateur ?')}</div></div>
+    <button class="btn btn-ghost hidden" id="rt-compte" style="margin-top:14px">💾 ${TR('AVEC MON COMPTE')}</button>
+    <button class="btn btn-ghost" id="rt-fichier" style="margin-top:14px">📂 ${TR('REPRENDRE DEPUIS UN FICHIER')}</button>`, home);
+  $('rt-compte').onclick = () => compteScreen(dejaJoue);
+  $('rt-fichier').onclick = importerCarriere;
+  Compte.charger().then(k => { if ($('rt-compte') && (k.google || k.apple)){
+    $('rt-compte').classList.remove('hidden'); $('rt-fichier').style.marginTop = '0'; } }).catch(() => {});
 }
 
 /* Dans l'application : retrouver la carrière commencée sur le site. */

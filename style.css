@@ -1095,3 +1095,19 @@ h1.home-mark{ font-size:inherit; font-weight:inherit; line-height:normal; paddin
 .appli-rappel .appli-t{ flex:1 1 180px; }
 .appli-rappel .appli-b{ margin-left:56px; }
 .appli-x{ position:absolute; top:0; right:0; width:44px; height:44px; border:0; background:none; color:var(--txt2); font-size:22px; line-height:1; cursor:pointer; }
+
+/* ─────────── L'accueil d'une première visite (appli.js) ───────────
+   La classe « neuf » est posée sur la page avant l'affichage : le logo, une phrase, le bouton
+   pour jouer. « tel » : un téléphone, où l'on joue dans l'application et pas ici. */
+.neuf-phrase, .neuf-bas{ display:none; }
+.neuf .neuf-phrase, .neuf .neuf-bas{ display:block; }
+.neuf #home-serie, .neuf #sc-home > .home-row, .neuf #home-compte, .neuf #home-io:not(.alerte),
+.neuf .home-meta, .neuf .home-tag, .neuf .appli-sous{ display:none; }
+.tel #btn-start{ display:none; }
+.tel.neuf #home-appli{ min-height:66px; }
+.neuf .home-hero{ padding-bottom:20px; }
+.neuf-phrase{ font-family:var(--disp); font-size:25px; line-height:1.25; color:var(--txt2); margin:20px 0 0; }
+.neuf-phrase b{ color:var(--txt); font-weight:600; }
+.neuf-bas{ text-align:center; font-size:13.5px; color:var(--txt2); margin:4px 0 22px; }
+.neuf-bas button{ background:none; border:0; padding:12px 4px; font:inherit; color:var(--marque-clair); text-decoration:underline; cursor:pointer; }
+@media (max-width:340px){ .neuf-phrase{ font-size:22px; } }

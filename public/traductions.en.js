@@ -996,7 +996,14 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "Elle vous suit, avec des coups de pouce en plus.":"It comes with you, plus extra boosts.",
 "Fermer":"Close",
 
+/* ── accueil d'une première visite ── */
+"neuf.phrase":"Start your career at 16.<br><b>Become world No. 1.</b>",
+"Gratuit, sans inscription":"Free, no sign-up",
+"J'ai déjà une carrière":"I already have a career",
+"Vous avez déjà joué sur un autre téléphone ou un autre navigateur ?":"Already played on another phone or in another browser?",
+"AVEC MON COMPTE":"WITH MY ACCOUNT",
+
 /* ── référencement : présentation de l'accueil ── */
 "home.seo.t":"A FREE TENNIS GAME, FROM AGE 16 TO RETIREMENT",
-"home.seo":"<b>Vamonos Tennis</b> is a <b>free tennis game</b> where you live a whole career as a professional player. This <b>tennis simulator</b> blends matches and management, like a <b>tennis manager</b>: you choose your tournaments, your training and your team, then play your matches against 1,150 opponents on clay, hard courts and grass. Aim for the top 100, the Grand Slams and the world number 1 spot. The game runs right in your browser, with no download and no sign-up, and is also available as an <b>Android</b> and <b>iPhone</b> app."
+"home.seo":"<b>Vamonos Tennis</b> is a <b>free tennis game</b> where you live a whole career as a professional player. This <b>tennis simulator</b> blends matches and management, like a <b>tennis manager</b>: you choose your tournaments, your training and your team, then play your matches against 1,150 opponents on clay, hard courts and grass. Aim for the top 100, the Grand Slams and the world number 1 spot. On a computer, the game runs right in your browser, with no download and no sign-up; on your phone, play it in the free <b>Android</b> or <b>iPhone</b> app."
 });

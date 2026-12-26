@@ -193,7 +193,7 @@ function page(dir, l){
   rem('</head>', `<script type="application/ld+json">${donneesStructurees(l)}</script>\n</head>`);
   h = h.replace(/(<h1 class="home-mark"><img [^>]*alt=")[^"]*"/, (t, a) => a + esc(x.alt) + '"');
   // Les textes de l'accueil, déjà dans la langue de la page (le jeu les traduirait de toute façon).
-  for (const [cle, fin] of [['home.tag', '</p>'], ['home.deux', '</div>'], ['home.seo.t', '</h2>'], ['home.seo', '</div>']]){
+  for (const [cle, fin] of [['home.tag', '</p>'], ['neuf.phrase', '</p>'], ['home.deux', '</div>'], ['home.seo.t', '</h2>'], ['home.seo', '</div>']]){
     if (!D[cle]) continue;
     const debut = `data-tr="${cle}">`, i = h.indexOf(debut);
     if (i < 0) continue;

@@ -996,7 +996,14 @@ window.__DICO = Object.assign(window.__DICO || {}, {
 "Elle vous suit, avec des coups de pouce en plus.":"Sie kommt mit, dazu gibt es extra Boosts.",
 "Fermer":"Schließen",
 
+/* ── accueil d'une première visite ── */
+"neuf.phrase":"Starte deine Karriere mit 16.<br><b>Werde die Nummer 1 der Welt.</b>",
+"Gratuit, sans inscription":"Kostenlos, ohne Anmeldung",
+"J'ai déjà une carrière":"Ich habe schon eine Karriere",
+"Vous avez déjà joué sur un autre téléphone ou un autre navigateur ?":"Hast du schon auf einem anderen Handy oder in einem anderen Browser gespielt?",
+"AVEC MON COMPTE":"MIT MEINEM KONTO",
+
 /* ── référencement : présentation de l'accueil ── */
 "home.seo.t":"EIN KOSTENLOSES TENNISSPIEL, VON 16 BIS ZUM RÜCKTRITT",
-"home.seo":"<b>Vamonos Tennis</b> ist ein <b>kostenloses Tennisspiel</b>, in dem du eine ganze Karriere als Tennisprofi erlebst. Dieser <b>Tennis-Simulator</b> verbindet Matches und Management wie ein <b>Tennis-Manager</b>: Du wählst deine Turniere, dein Training und dein Team und spielst deine Matches gegen 1.150 Gegner auf Sand, Hartplatz und Rasen. Ziel: die Top 100, die Grand Slams und Platz 1 der Weltrangliste. Das Spiel läuft direkt im Browser, ohne Download und ohne Anmeldung, und gibt es auch als App für <b>Android</b> und <b>iPhone</b>."
+"home.seo":"<b>Vamonos Tennis</b> ist ein <b>kostenloses Tennisspiel</b>, in dem du eine ganze Karriere als Tennisprofi erlebst. Dieser <b>Tennis-Simulator</b> verbindet Matches und Management wie ein <b>Tennis-Manager</b>: Du wählst deine Turniere, dein Training und dein Team und spielst deine Matches gegen 1.150 Gegner auf Sand, Hartplatz und Rasen. Ziel: die Top 100, die Grand Slams und Platz 1 der Weltrangliste. Am Computer läuft das Spiel direkt im Browser, ohne Download und ohne Anmeldung; auf dem Handy spielst du in der kostenlosen App für <b>Android</b> oder <b>iPhone</b>."
 });

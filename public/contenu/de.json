@@ -90,11 +90,11 @@
       "description": "Kostenloses Tennisspiel online: direkt im Browser spielen, ohne Download, ohne Konto und ohne Werbung. Starte deine Profikarriere in wenigen Sekunden.",
       "h1": "Kostenloses Tennisspiel: online spielen, ohne Download",
       "nav": "Kostenloses Tennisspiel",
-      "intro": "<p>Ein <strong>kostenloses Tennisspiel</strong>, das du sofort starten kannst? Öffne www.vamonostennis.com, und nach ein paar Klicks bist du ein 16-jähriges Talent mit großen Träumen. Kein Download, kein Konto, keine Werbung – nur du, dein Schläger und eine Tour voller Gegner, die dir nichts schenken.</p>",
+      "intro": "<p>Ein <strong>kostenloses Tennisspiel</strong>, das du sofort starten kannst? Öffne www.vamonostennis.com, und nach ein paar Klicks bist du ein 16-jähriges Talent mit großen Träumen. Am Computer ohne Download, ohne Konto und ohne Werbung, auf dem Handy in der kostenlosen App: nur du, dein Schläger und eine Tour voller Gegner, die dir nichts schenken.</p>",
       "sections": [
         {
           "h2": "Tennisspiel online: direkt im Browser loslegen",
-          "html": "<p>Vamonos Tennis läuft komplett im Browser, auf dem Rechner genauso wie auf Tablet oder Smartphone. Du musst nichts installieren und dich nirgends registrieren. Wähle einen Namen, entscheide dich für die Herren- oder Damen-Tour und such dir ein Tempo aus. Wer es eilig hat, startet eine Express-Karriere und spielt nach wenigen Sekunden.</p><ul><li>Ohne Download</li><li>Ohne Konto</li><li>Ohne Werbung im Browser</li><li>Auf Deutsch und fünf weiteren Sprachen</li></ul>"
+          "html": "<p>Auf Computer und Tablet läuft Vamonos Tennis komplett im Browser: Du musst nichts installieren und dich nirgends registrieren. Auf dem Handy spielst du in der kostenlosen App. Wähle einen Namen, entscheide dich für die Herren- oder Damen-Tour und such dir ein Tempo aus. Wer es eilig hat, startet eine Express-Karriere und spielt nach wenigen Sekunden.</p><ul><li>Ohne Download am Computer</li><li>Ohne Konto</li><li>Ohne Werbung im Browser</li><li>Auf Deutsch und fünf weiteren Sprachen</li></ul>"
         },
         {
           "h2": "Was dich in diesem Browserspiel erwartet",
@@ -115,10 +115,10 @@
       ],
       "faq": [
         { "q": "Ist das Tennisspiel wirklich kostenlos?", "a": "Ja. Im Browser zahlst du nichts und siehst keine Werbung. Die Apps sind gratis mit Werbung, die du per einmaligem Kauf entfernen kannst." },
-        { "q": "Muss ich etwas herunterladen?", "a": "Nein. Im Browser startest du ohne Download. Nur wer die App möchte, lädt sie bei Google Play oder im App Store herunter." },
+        { "q": "Muss ich etwas herunterladen?", "a": "Am Computer nicht: Im Browser startest du ohne Download. Auf dem Handy spielst du in der kostenlosen App von Google Play oder aus dem App Store." },
         { "q": "Brauche ich ein Konto?", "a": "Nein. Ein Konto über Apple oder Google ist freiwillig und dient nur dazu, deinen Fortschritt online zu sichern und auf mehreren Geräten zu nutzen." },
         { "q": "Kann ich gegen Freunde spielen?", "a": "Es gibt keinen Echtzeit-Mehrspielermodus, aber du kannst mit Freunden eine Liga gründen und dich in der Tages-Challenge messen." },
-        { "q": "Läuft das Spiel auf dem Handy?", "a": "Ja, im mobilen Browser und als App auf Android. Die iPhone-App gibt es im App Store." }
+        { "q": "Läuft das Spiel auf dem Handy?", "a": "Ja, als kostenlose App: für Android bei Google Play, für das iPhone im App Store." }
       ]
     },
     "numero1": {
@@ -281,7 +281,7 @@
         { "q": "Ist Vamonos Tennis kostenlos?", "a": "Ja. Im Browser auf www.vamonostennis.com ist das Spiel kostenlos und werbefrei. Die Apps für Android und iPhone sind ebenfalls kostenlos und werden durch Werbung finanziert." },
         { "q": "Brauche ich ein Konto?", "a": "Nein. Du kannst sofort ohne Konto spielen. Eine Anmeldung mit Apple oder Google ist freiwillig." },
         { "q": "Wie wird mein Fortschritt gespeichert?", "a": "Mit einem freiwilligen Konto über Apple oder Google sicherst du deinen Fortschritt online und spielst auf mehreren Geräten weiter." },
-        { "q": "Auf welchen Plattformen kann ich spielen?", "a": "Im Browser auf Computer, Tablet und Smartphone, als App bei Google Play für Android und im App Store für das iPhone." },
+        { "q": "Auf welchen Plattformen kann ich spielen?", "a": "Im Browser auf Computer und Tablet, als App bei Google Play für Android und im App Store für das iPhone." },
         { "q": "In welchen Sprachen gibt es das Spiel?", "a": "Auf Deutsch, Englisch, Französisch, Spanisch, Italienisch und Portugiesisch." },
         { "q": "Wie lange dauert eine Karriere?", "a": "Sie läuft von 16 Jahren bis zum Rücktritt, rund zwanzig Saisons. Im Express-Modus sind das 10 bis 15 Minuten, in der vollen Karriere mehrere Stunden." },
         { "q": "Was ist die Tages-Challenge?", "a": "Jeden Tag bekommen alle denselben Spieler und dieselbe Tour. Du spielst eine Express-Saison und vergleichst dein Ergebnis in der Tagesrangliste." },
