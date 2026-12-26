@@ -706,6 +706,94 @@ function stats(){
   };
 }
 
+/* ───────────── Rétention ─────────────
+   Combien reviennent, et qui. On ne garde de chaque joueur que sa première et sa dernière
+   trace : « revenu après N jours » veut dire « vu au moins une fois N jours ou plus après
+   son arrivée ». Un joueur arrivé il y a trois jours n'entre pas dans le calcul à 7 jours.
+   Avant le 12/12/2026, des robots comptaient comme des visiteurs : le parcours des nouveaux
+   ne remonte pas plus loin. */
+const ROBOTS_FILTRES = Date.UTC(2026, 11, 12, 15, 10), JOUR = 864e5, LENDEMAIN = 20 * 3600e3;
+function retention(){
+  const depuis = Math.max(now() - 30 * JOUR, ROBOTS_FILTRES);
+  const js = q(`SELECT j.cree_le c, MAX(j.vu_le, COALESCE(p.maj, 0), COALESCE(e.q, 0)) v,
+        COALESCE(NULLIF(j.appareil, ''), '?') appareil, LOWER(SUBSTR(COALESCE(j.langue, ''), 1, 2)) langue,
+        COALESCE(p.n, 0) n, COALESCE(p.sec, 0) sec, COALESCE(p.saisons, 0) saisons, COALESCE(p.mj, 0) mj,
+        (SELECT mode FROM parties WHERE joueur_id = j.id ORDER BY debut LIMIT 1) mode,
+        e.rapide, e.issue, f.q fin, f.valeur ecran
+      FROM joueurs j
+      LEFT JOIN (SELECT joueur_id, COUNT(*) n, MAX(maj) maj, SUM(secondes) sec, MAX(saisons) saisons, MAX(match_joue) mj
+                   FROM parties GROUP BY joueur_id) p ON p.joueur_id = j.id
+      LEFT JOIN (SELECT joueur_id, MAX(quand) q, MAX(type = 'depart_rapide') rapide,
+                        MIN(CASE WHEN type = 'premier_match' THEN quand || ':' || valeur END) issue
+                   FROM evenements GROUP BY joueur_id) e ON e.joueur_id = j.id
+      LEFT JOIN (SELECT e.joueur_id, e.valeur, MAX(e.quand) q FROM evenements e JOIN joueurs k ON k.id = e.joueur_id
+                  WHERE e.type = 'ecran' AND e.quand < k.cree_le + 108e5 GROUP BY e.joueur_id) f ON f.joueur_id = j.id`);
+  const pct = (a, n) => n ? Math.round(a / n * 100) : null;
+  const revenus = (l, delai) => { const m = l.filter(j => now() - j.c >= delai);
+    return { n: m.length, r: m.filter(j => j.v - j.c >= delai).length }; };
+  const lances = js.filter(j => j.n > 0);
+  const ligne = (nom, l) => ({ nom, n: l.length, j1: revenus(l, LENDEMAIN), j7: revenus(l, 7 * JOUR), j30: revenus(l, 30 * JOUR) });
+
+  /* Par semaine d'arrivée (du lundi au dimanche). */
+  const lundi = t => { const d = new Date(t); d.setUTCHours(0, 0, 0, 0); return d.getTime() - ((d.getUTCDay() + 6) % 7) * JOUR; };
+  const semaines = [];
+  for (let k = 0, s = lundi(now()); k < 8; k++, s -= 7 * JOUR){
+    const l = lances.filter(j => j.c >= s && j.c < s + 7 * JOUR);
+    if (l.length) semaines.push(ligne('semaine du ' + new Date(s).toLocaleDateString('fr-FR', { day:'2-digit', month:'2-digit', timeZone:'UTC' }), l));
+  }
+
+  /* Le parcours des nouveaux : à chaque étape, combien restent. */
+  const nv = js.filter(j => j.c >= depuis), nvl = nv.filter(j => j.n > 0);
+  const etapes = [['sont arrivés sur le site', nv.length], ['ont lancé une carrière', nvl.length],
+    ['ont joué un match', nvl.filter(j => j.mj).length], ['ont joué 2 minutes', nvl.filter(j => j.sec >= 120).length],
+    ['ont joué 5 minutes', nvl.filter(j => j.sec >= 300).length], ['ont fini une saison', nvl.filter(j => j.saisons >= 1).length],
+    ['ont joué 15 minutes', nvl.filter(j => j.sec >= 900).length], ['ont fini 5 saisons', nvl.filter(j => j.saisons >= 5).length]];
+
+  /* Qui revient ? Selon ce qu'on sait du joueur dès sa première visite. */
+  const mur = nvl.filter(j => now() - j.c >= LENDEMAIN);
+  const duree = j => j.fin ? (j.fin - j.c) / 6e4 : 0;
+  const issue = j => j.issue ? String(j.issue).split(':')[1] : null;
+  const groupes = [
+    ['Première visite', [['moins de 2 min', j => duree(j) < 2], ['2 à 10 min', j => duree(j) >= 2 && duree(j) < 10],
+      ['10 à 30 min', j => duree(j) >= 10 && duree(j) < 30], ['plus de 30 min', j => duree(j) >= 30]]],
+    ['Premier match', [['gagné', j => issue(j) === 'gagne'], ['perdu', j => issue(j) === 'perdu'],
+      ['commencé, pas fini', j => !issue(j) && j.mj], ['pas joué', j => !issue(j) && !j.mj]]],
+    ['Rythme', [['express', j => j.mode === 'express'], ['carrière complète', j => j.mode === 'full'], ['autre', j => !['express', 'full'].includes(j.mode)]]],
+    ['Création', [['départ rapide', j => j.rapide], ['choix détaillés', j => !j.rapide]]],
+    ['Appareil', ['mobile', 'tablette', 'ordinateur'].map(a => [a, j => j.appareil === a])],
+    ['Langue', ['fr', 'en', 'es', 'it', 'pt', 'de'].map(a => [a, j => j.langue === a]).concat([['autres', j => !['fr', 'en', 'es', 'it', 'pt', 'de'].includes(j.langue)]])]
+  ].map(([titre, l]) => ({ titre, l: l.map(([nom, f]) => { const g = mur.filter(f); return { nom, n: g.length, r: g.filter(j => j.v - j.c >= LENDEMAIN).length }; }).filter(x => x.n) }));
+
+  /* Où s'arrête la première visite de ceux qu'on n'a jamais revus. */
+  const compter = l => { const o = {}; l.forEach(j => { const k = j.ecran || '(aucun écran)'; o[k] = (o[k] || 0) + 1; });
+    return Object.entries(o).map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n).slice(0, 12); };
+  const partis = nv.filter(j => now() - j.c >= LENDEMAIN && j.v - j.c < LENDEMAIN);
+  const jours = q(`SELECT d, COUNT(*) n FROM (SELECT COUNT(DISTINCT CAST((quand + 36e5) / 864e5 AS INTEGER)) d FROM evenements
+                     WHERE quand > ? AND joueur_id != '' GROUP BY joueur_id) GROUP BY d`, depuis);
+  const parJours = [['1 seul jour', 1, 1], ['2 jours', 2, 2], ['3 à 5 jours', 3, 5], ['6 jours et plus', 6, 99]]
+    .map(([k, a, b]) => ({ k, n: jours.filter(r => r.d >= a && r.d <= b).reduce((s, r) => s + r.n, 0) }));
+
+  return { pct, depuis, total: ligne('depuis le début', lances), semaines, etapes, groupes, parJours,
+           sansCarriere: compter(partis.filter(j => !j.n)), avecCarriere: compter(partis.filter(j => j.n && j.sec < 300)),
+           nbSans: partis.filter(j => !j.n).length, nbAvec: partis.filter(j => j.n && j.sec < 300).length };
+}
+function retentionHtml(barres){
+  const r = retention(), le = t => new Date(t).toLocaleDateString('fr-FR', { day:'2-digit', month:'2-digit' });
+  const part = x => x.n ? `<b>${r.pct(x.r, x.n)} %</b> <span style="color:#7C9A8A">${x.r} / ${x.n}</span>` : '<span style="color:#7C9A8A">trop tôt</span>';
+  const max = Math.max(1, r.etapes[0][1]), totalJ = r.parJours.reduce((s, x) => s + x.n, 0);
+  return `<h2 id="retention">Rétention — combien reviennent (joueurs ayant lancé une carrière)</h2>
+<table><tr><th>Arrivés</th><th>Joueurs</th><th>Revenus le lendemain ou après</th><th>Après 7 jours ou plus</th><th>Après 30 jours ou plus</th></tr>
+${[...r.semaines, r.total].map(l => `<tr><td>${l.nom}</td><td>${l.n}</td><td>${part(l.j1)}</td><td>${part(l.j7)}</td><td>${part(l.j30)}</td></tr>`).join('')}</table>
+<h2>Le parcours des nouveaux (arrivés depuis le ${le(r.depuis)})</h2>
+${r.etapes.map(([k, n]) => `<div class="l"><span>${k}</span><span class="b"><i style="width:${Math.round(n / max * 100)}%"></i></span><span class="v">${n} · ${Math.round(n / max * 100)} %</span></div>`).join('')}
+<h2>Qui revient un autre jour ? (mêmes nouveaux)</h2>
+<table><tr><th></th><th></th><th>Joueurs</th><th>Revenus un autre jour</th></tr>
+${r.groupes.map(g => g.l.map((x, i) => `<tr><td>${i ? '' : '<b>' + g.titre + '</b>'}</td><td>${x.nom}</td><td>${x.n}</td><td>${part(x)}</td></tr>`).join('')).join('')}</table>
+<h2>Sur combien de jours différents ils jouent (depuis le ${le(r.depuis)})</h2>${barres(r.parJours, 'k', totalJ)}
+<h2>Jamais revus, sans avoir lancé de carrière : leur dernier écran (${r.nbSans})</h2>${barres(r.sansCarriere, 'k', r.nbSans)}
+<h2>Jamais revus, partis avant 5 minutes de jeu : leur dernier écran (${r.nbAvec})</h2>${barres(r.avecCarriere, 'k', r.nbAvec)}`;
+}
+
 /* ───────────── Tableau de bord ───────────── */
 function dureeTxt(s){
   s = Math.round(s || 0);
@@ -812,6 +900,8 @@ ${moderationHtml()}
   <div class="k"><b>${ctr} %</b><span>taux de clic</span></div>
   <div class="k"><b>${s.partages}</b><span>partages</span></div>
 </div>
+
+${retentionHtml(barres)}
 
 <h2>Du site vers les applis (30 jours, en personnes)</h2>
 ${versAppliHtml(s)}
