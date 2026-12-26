@@ -743,6 +743,7 @@ function versAppliHtml(s){
       return `<tr><td>${nom}</td><td>${l === 'ordinateur' ? '—' : v}</td><td>${l === 'ordinateur' ? '—' : c + (v ? ' · ' + Math.round(c / v * 100) + ' %' : '')}</td>
         <td><b class="ok">${b}</b></td><td>${n('boutique', l, 'ios')}</td><td>${n('boutique', l, 'android')}</td></tr>`; }).join('')}</table>
   <div class="grid" style="margin-top:12px">
+    <div class="k"><b>${n('navigateur')}</b><span>sur téléphone, ont préféré le navigateur</span></div>
     <div class="k"><b>${n('sauve')}</b><span>carrières sauvegardées pour l'appli</span></div>
     <div class="k"><b>${n('retrouver')}</b><span>« retrouver ma carrière » dans l'appli</span></div>
     <div class="k"><b>${n('ferme')}</b><span>rappels fermés</span></div>

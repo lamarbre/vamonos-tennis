@@ -1,10 +1,10 @@
 /* ═══════════════════════ DU SITE VERS L'APPLICATION ═══════════════════════
-   Sur téléphone, le site propose l'application sans jamais barrer la route : on peut
-   toujours jouer dans le navigateur, et rien ne recouvre l'écran (Google pénalise les
-   pages qui cachent leur contenu, et un joueur bloqué s'en va).
+   Sur téléphone, le grand bouton vert de l'accueil mène à la boutique. Jouer dans le
+   navigateur reste possible, juste en dessous et en plus discret : rien ne recouvre l'écran
+   (Google pénalise les pages qui cachent leur contenu, et un joueur bloqué s'en va).
 
    Quatre choses, sur le site seulement :
-   - un bouton sur l'accueil, vers la boutique du téléphone ;
+   - le bouton principal de l'accueil, vers la boutique du téléphone ;
    - un rappel après une défaite ou en fin de saison : une fois par jour au plus, et
      le fermer suffit à ne plus le voir de la journée ;
    - « emporter sa carrière » : la sauvegarder sur un compte avant d'aller à la boutique ;
@@ -19,6 +19,7 @@ const ua = navigator.userAgent || '';
 const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const android = !ios && /Android/i.test(ua);
 const os = ios ? 'ios' : android ? 'android' : 'autre';
+const tablette = ios ? !/iPhone|iPod/.test(ua) : android && !/Mobile/i.test(ua);
 const boutique = ios ? 'App Store' : 'Google Play';
 /* Sur le site, avec un téléphone ou une tablette. Le mode test des publicités se fait
    passer pour l'application : on n'y propose donc rien. */
@@ -36,7 +37,8 @@ const ecrire = (k, v) => { try { localStorage.setItem(k, v); } catch (e){} };
 const jour = () => new Date().toLocaleDateString('sv');
 
 /* ───────────── Comptage ─────────────
-   vu : une fois par écran et par visite ; clic : bouton touché ; boutique : parti vers la boutique. */
+   vu : une fois par écran et par visite ; clic : bouton touché ; boutique : parti vers la
+   boutique ; navigateur : a préféré jouer sur le site. */
 const dejaVu = {};
 function note(quoi, lieu){ try { if (window.Stats) Stats.evt('appli', quoi + ':' + lieu + ':' + os, quoi !== 'vu'); } catch (e){} }
 function vu(lieu){ if (!dejaVu[lieu]){ dejaVu[lieu] = 1; note('vu', lieu); } }
@@ -111,20 +113,30 @@ function synchro(retour){
   });
 }
 
-/* ───────────── Le bouton de l'accueil ───────────── */
+/* ───────────── Le rappel, et le bouton de l'accueil ───────────── */
 function carte(lieu, titre, detail){
   return `<a class="appli-carte" href="${lien(lieu)}" data-appli="${lieu}">
       <img src="icone.png" alt="" width="44" height="44">
       <span class="appli-t"><b>${titre}</b><span>${detail}</span></span>
-      <span class="appli-b">${boutique}</span></a>`;
+      <span class="appli-b">${TR('Télécharger')} · ${boutique}</span></a>`;
 }
 function accueil(){
   const z = $('home-appli'); if (!z) return;
   if (Pub.actif){ z.innerHTML = dansAppli(); brancherAppli(); return; }
   if (!proposer()){ z.innerHTML = ''; return; }
-  z.innerHTML = aEmporter()
-    ? carte('accueil', TR("Continuez dans l'appli"), TR('Votre carrière vous suit, avec des coups de pouce en plus : rejouer une défaite, doubler une séance.'))
-    : carte('accueil', TR("Jouez dans l'appli"), TR('Gratuite, avec des coups de pouce en plus : rejouer une défaite, doubler une séance.'));
+  const suite = aEmporter(), bs = $('btn-start');
+  z.innerHTML = `<a class="btn btn-primary store-lien appli-jouer" href="${lien('accueil')}" data-appli="accueil">
+      <span class="store-ico" aria-hidden="true">📱</span>
+      <span>${suite ? TR("Continuez dans l'appli") : tablette ? TR("Jouez dans l'appli") : TR('JOUER SUR LE TÉLÉPHONE')}
+        <small>${TR('Télécharger gratuitement')} · ${boutique}</small></span></a>
+    <p class="appli-sous">${suite
+      ? TR('Votre carrière vous suit, avec des coups de pouce en plus : rejouer une défaite, doubler une séance.')
+      : TR('Avec des coups de pouce en plus : rejouer une défaite, doubler une séance.')}</p>`;
+  /* L'appli d'abord, puis la partie en cours, puis le jeu dans le navigateur. */
+  bs.parentNode.insertBefore(z, bs); bs.parentNode.insertBefore($('btn-continue'), bs);
+  bs.classList.remove('btn-primary'); bs.classList.add('btn-ghost');
+  bs.dataset.tr = Save.peek() ? 'COMMENCER UNE CARRIÈRE' : 'JOUER DANS LE NAVIGATEUR';
+  bs.textContent = TR(bs.dataset.tr);
   vu('accueil');
 }
 
@@ -175,6 +187,7 @@ document.addEventListener('click', e => {
     if (b.id === 'ap-go'){ autosave(true); G.c = null; G.match = null; if ($('fb')) $('fb').onclick = home; }
     return;
   }
+  if (proposer() && e.target.closest && e.target.closest('#btn-start, #btn-continue')) note('navigateur', 'accueil');
   const a = e.target.closest && e.target.closest('[data-appli]');
   if (!a) return;
   const lieu = a.dataset.appli;

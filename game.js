@@ -163,7 +163,7 @@ function home(){
   }
   /* Les liens vers les guides : utiles sur le site, inutiles dans l'application. */
   const hg = document.querySelector('.home-guides'); if (hg) hg.classList.toggle('hidden', !!Pub.natif);
-  /* Sur téléphone : un seul bouton, vers la bonne boutique, juste sous « Commencer » (appli.js).
+  /* Sur téléphone : le bouton principal mène à la bonne boutique (appli.js).
      Sur ordinateur, les deux boutiques, plus bas. Dans l'appli, ce serait absurde. */
   Appli.accueil();
   const zst = $('home-stores');
