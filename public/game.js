@@ -1173,7 +1173,7 @@ function exSeasonEnd(r){
   if (c && c.defi && s) return finDefi(c, s);     // un défi = une saison, point.
   if (window.Stats) Stats.voir('bilan-saison');
   if (!s) return exPlan();
-  if (s.titles && s.titles.length && c.seasons.length >= 2) Pub.avis();
+  if (s.titles && s.titles.length) Pub.avis();
   const prev = c.seasons.length > 1 ? c.seasons[c.seasons.length-2] : null;
   const move = prev ? (s.rank < prev.rank
       ? `<span style="color:var(--good)">▲ ${prev.rank - s.rank} ${TR('places')}</span>`
@@ -1891,7 +1891,7 @@ function drawScreen(){
     fullScreen(h);
     bindDraw();
     if (fete){
-      if (!st._fete){ st._fete = true; Son.jouer('victoire'); vibre([40, 60, 40, 60, 120]); }
+      if (!st._fete){ st._fete = true; Son.jouer('victoire'); vibre([40, 60, 40, 60, 120]); Pub.avis(); }
       $('fete-partage').onclick = async () => {
         if (window.Stats) Stats.evt('partage', 'titre');
         const etat = await Graph.partagerTitre(fete);
@@ -2437,7 +2437,7 @@ function fxHtml(log){
 /* ══════════════════ BILAN DE SAISON ══════════════════ */
 function seasonScreen(s){
   const c = G.c;
-  if (s && s.titles && s.titles.length && c.seasons.length >= 2) Pub.avis();
+  if (s && s.titles && s.titles.length) Pub.avis();
   const prev = c.seasons[c.seasons.length-2];
   const move = prev ? (s.rank < prev.rank ? `<span style="color:var(--good)">▲ ${prev.rank-s.rank} ${TR('places')}</span>`
     : s.rank > prev.rank ? `<span style="color:var(--bad)">▼ ${s.rank-prev.rank} ${TR('places')}</span>` : TR('— stable')) : '';

@@ -161,16 +161,23 @@ function banniere(ecran){
 }
 
 /* ───────────── Demande d'avis sur la boutique ─────────────
-   Seulement dans l'application, à un moment heureux (un titre, une belle carrière), au
-   plus trois fois et jamais deux fois en 45 jours. Apple et Google limitent eux-mêmes
-   l'affichage ; on évite simplement de gaspiller ces occasions sur un mauvais moment. */
+   Seulement dans l'application, à un moment heureux (dès le premier titre, devant la coupe ;
+   une belle carrière), au plus trois fois et jamais deux fois en 45 jours. Apple et Google
+   limitent eux-mêmes l'affichage ; on évite simplement de gaspiller ces occasions sur un
+   mauvais moment : une demande qui tomberait pendant une publicité n'est ni faite ni comptée. */
+let avisPrevu = false;
 function avis(){
-  if (!natif) return;
+  if (!natif || avisPrevu) return;
   let o = null; try { o = JSON.parse(lire('vamonos_avis') || 'null'); } catch (e){}
   o = o || { n: 0, t: 0 };
   if (o.n >= 3 || Date.now() - o.t < 45 * 864e5) return;
-  ecrire('vamonos_avis', JSON.stringify({ n: o.n + 1, t: Date.now() }));
-  setTimeout(() => appel('avis', {}, 5e3), 1500);   // après l'animation de l'écran
+  avisPrevu = true;
+  setTimeout(() => {                                // après l'animation de l'écran
+    avisPrevu = false;
+    if (enCours) return;
+    ecrire('vamonos_avis', JSON.stringify({ n: o.n + 1, t: Date.now() }));
+    appel('avis', {}, 5e3);
+  }, 1500);
 }
 
 /* ───────────── Achat « sans pub » ───────────── */
