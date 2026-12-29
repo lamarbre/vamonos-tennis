@@ -637,6 +637,8 @@ body[data-surf] .mh-top{ letter-spacing:.16em; }
 @media (max-width: 640px){
   #consent{ top:10px; bottom:auto; }
   @keyframes consent-in{ from{ opacity:0; transform:translateY(-14px) } to{ opacity:1; transform:none } }
+  /* Sauf sur l'accueil : en haut il cachait le logo, les langues et la phrase d'accueil. */
+  body:has(#sc-home.active) #consent{ top:auto; bottom:calc(10px + env(safe-area-inset-bottom)); }
 }
 
 /* ─────────── Série de jours et pastille du défi ─────────── */
